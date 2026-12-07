@@ -1,4 +1,5 @@
-// Fills in the latest release (from GitHub) and the changelog (changelog.json, next to this page).
+// Fills in the latest release (from GitHub) and the changelog (changelog.json, next to this page),
+// and sets up the share buttons.
 // Without JavaScript the download button still points at the latest release's Dashology.apk.
 "use strict";
 
@@ -91,6 +92,33 @@ function showChangelog(versions, latest) {
     box.append(older);
   }
 }
+
+// Sharing: the phone's own share sheet where the browser has one, and copying the link.
+function setUpSharing() {
+  const url = "https://dashology.vercel.app/";
+  const text = "Dashology puts Google Maps' turns on your Kawasaki's TFT dash and records rides with the bike's own data.";
+  const native = document.getElementById("share-native");
+  if (native && navigator.share) {
+    native.hidden = false;
+    native.addEventListener("click", () => navigator.share({ title: "Dashology", text, url }).catch(() => {}));
+  }
+  const copy = document.getElementById("share-copy");
+  const label = document.getElementById("share-copy-label");
+  if (copy) {
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        label.textContent = "Link copied";
+      } catch {
+        label.textContent = url;
+      }
+      copy.classList.add("done");
+      setTimeout(() => { label.textContent = "Copy link"; copy.classList.remove("done"); }, 2500);
+    });
+  }
+}
+
+setUpSharing();
 
 (async () => {
   const [release, versions] = await Promise.all([latestRelease(), changelog()]);

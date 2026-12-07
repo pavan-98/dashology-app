@@ -222,6 +222,28 @@ section { padding: 88px 0; }
 .older summary { cursor: pointer; color: var(--ink-2); font-weight: 600; padding: 8px 0; }
 
 /* footer */
+/* share */
+#share { padding: 64px 0; }
+.share { display: grid; gap: 24px; }
+.share h2 { margin-bottom: 8px; line-height: 1.15; }
+.share .sub { margin-bottom: 0; }
+.share-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.share-btn {
+  display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 18px;
+  border-radius: 999px; border: 0; cursor: pointer; text-decoration: none;
+  font: 600 0.95rem var(--text); color: var(--ink); background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.share-btn:hover { transform: translateY(-1px); background: var(--surface-2); }
+.share-btn svg { width: 19px; height: 19px; fill: currentColor; flex: none; }
+.share-btn svg.line { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.share-btn.native { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.share-btn.wa svg { color: #25D366; }
+.share-btn.fb svg { color: #1877F2; }
+.share-btn.tg svg { color: #29A9EB; }
+.share-btn.copy.done { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); }
+
 footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 0.88rem; color: var(--ink-3); }
 footer .wrap { display: grid; gap: 10px; max-width: 820px; margin-inline: auto; }
 .safety { color: var(--ink-2); }
