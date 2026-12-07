@@ -1,0 +1,99 @@
+// Fills in the latest release (from GitHub) and the changelog (changelog.json, next to this page).
+// Without JavaScript the download button still points at the latest release's Dashology.apk.
+"use strict";
+
+const REPO = "pavan-98/dashology-app";
+
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+  for (const c of children) node.append(c);
+  return node;
+}
+
+function megabytes(bytes) {
+  return (bytes / 1048576).toFixed(1) + " MB";
+}
+
+function date(iso) {
+  return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+}
+
+async function latestRelease() {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (res.status === 404) return null; // nothing released yet
+    if (!res.ok) return undefined; // unknown (rate limit, offline): keep the defaults
+    return await res.json();
+  } catch {
+    return undefined;
+  }
+}
+
+async function changelog() {
+  try {
+    const res = await fetch("/changelog.json", { cache: "no-cache" });
+    return res.ok ? (await res.json()).versions || [] : [];
+  } catch {
+    return [];
+  }
+}
+
+function showRelease(release) {
+  const label = document.getElementById("download-label");
+  const meta = document.getElementById("release-meta");
+  const button = document.getElementById("download");
+  if (release === null) {
+    button.classList.add("off");
+    button.removeAttribute("href");
+    button.setAttribute("aria-disabled", "true");
+    label.textContent = "Coming soon";
+    meta.textContent = "The first version is on its way. Android 13 or newer.";
+    return null;
+  }
+  if (!release) return null;
+  const version = String(release.tag_name || "").replace(/^v/, "");
+  const apk = (release.assets || []).find((a) => a.name === `Dashology-v${version}.apk`)
+    || (release.assets || []).find((a) => a.name === "Dashology.apk");
+  if (apk) {
+    for (const link of document.querySelectorAll("[data-download]")) link.href = apk.browser_download_url;
+    label.textContent = `Download v${version}`;
+    meta.textContent = `${megabytes(apk.size)} · Android 13 or newer · Released ${date(release.published_at)} · Updates itself`;
+  }
+  return { version, published: release.published_at };
+}
+
+function showChangelog(versions, latest) {
+  const box = document.getElementById("versions");
+  box.replaceChildren();
+  if (!versions.length) {
+    box.append(el("p", { class: "sub" }, "The changelog couldn't be loaded. ",
+      el("a", { href: `https://github.com/${REPO}/releases` }, "See the releases on GitHub"), "."));
+    return;
+  }
+  const card = (v) => {
+    const header = el("header", {}, el("h3", {}, `Version ${v.version}`));
+    if (latest && v.version === latest.version) {
+      header.append(el("span", { class: "tag" }, "Latest"), el("span", { class: "when" }, date(latest.published)));
+    } else if (latest === null && v === versions[0]) {
+      header.append(el("span", { class: "tag soon" }, "Coming soon"));
+    }
+    return el("article", { class: "version" }, header, el("ul", {}, ...v.changes.map((c) => el("li", {}, c))));
+  };
+  const shown = versions.slice(0, 3);
+  box.append(...shown.map(card));
+  if (versions.length > shown.length) {
+    const older = el("details", { class: "older" }, el("summary", {}, `Older versions (${versions.length - shown.length})`));
+    const inner = el("div", { class: "versions" }, ...versions.slice(shown.length).map(card));
+    older.append(inner);
+    box.append(older);
+  }
+}
+
+(async () => {
+  const [release, versions] = await Promise.all([latestRelease(), changelog()]);
+  const latest = showRelease(release);
+  showChangelog(versions, release === null ? null : latest);
+})();

@@ -1,0 +1,25 @@
+{
+  "versions": [
+    {
+      "version": "1.0.0",
+      "changes": [
+        "Google Maps directions on the dash, ride recording, the bike's data and settings, and the fuel, battery and maintenance diaries",
+        "Set up for India: English, left-hand traffic for roundabouts and fuel economy in km/L",
+        "A new look: dark graphite with Kawasaki's lime green or another colour you pick, four tabs (Home, Rides, Bike, Settings) and Home built around your bike",
+        "Welcome pages on the first start: what Dashology does, your bike, how it connects (no Rideology needed), each permission with its reason, and pairing",
+        "Record a ride with the big button on Home; a Finish setup card lists anything still missing",
+        "Home and the notification show whether Google Maps is connected and whether the turn reaches the dash; one button starts and stops Dashology",
+        "The distance on the dash counts down smoothly to the turn, also in the last metres where Google Maps stops giving one, and a new turn reaches the dash at once",
+        "A new app icon: a dash gauge with a navigation arrow for its needle, also in the status bar while Dashology runs",
+        "Rides shows this month at a glance with a bar per day, and filters the list",
+        "The Bike tab has Bike data and Diary pages",
+        "Your bike's photo on Home, in its colour: the photos of the supported models come with the app",
+        "Settings lists the bikes Dashology works with, and so does the pairing step on Home",
+        "The diary links to KMSense, to track fuel costs, services and the rest",
+        "Share a ride as a picture made for stories, posts, square feeds or link previews: the track on a plain background or a dark, light or grey map with the line coloured and sized as you like, your bike and up to nine figures you pick and order",
+        "Backup to Google Drive or any folder: one file, updated after each ride, and restored on a new phone from the welcome page",
+        "Updates come from Dashology's own releases"
+      ]
+    }
+  ]
+}
