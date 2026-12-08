@@ -74,22 +74,40 @@ function showChangelog(versions, latest) {
       el("a", { href: `https://github.com/${REPO}/releases` }, "See the releases on GitHub"), "."));
     return;
   }
-  const card = (v) => {
-    const header = el("header", {}, el("h3", {}, `Version ${v.version}`));
-    if (latest && v.version === latest.version) {
-      header.append(el("span", { class: "tag" }, "Latest"), el("span", { class: "when" }, date(latest.published)));
-    } else if (latest === null && v === versions[0]) {
-      header.append(el("span", { class: "tag soon" }, "Coming soon"));
-    }
-    return el("article", { class: "version" }, header, el("ul", {}, ...v.changes.map((c) => el("li", {}, c))));
-  };
-  const shown = versions.slice(0, 3);
-  box.append(...shown.map(card));
-  if (versions.length > shown.length) {
-    const older = el("details", { class: "older" }, el("summary", {}, `Older versions (${versions.length - shown.length})`));
-    const inner = el("div", { class: "versions" }, ...versions.slice(shown.length).map(card));
-    older.append(inner);
-    box.append(older);
+  const changes = (n) => `${n} change${n === 1 ? "" : "s"}`;
+  const list = (v) => el("ul", {}, ...v.changes.map((c) => el("li", {}, c)));
+
+  // the newest version: its first few changes, the rest a tap away
+  const first = versions[0];
+  const header = el("header", {}, el("h3", {}, `Version ${first.version}`));
+  if (latest && first.version === latest.version) {
+    header.append(el("span", { class: "tag" }, "Latest"), el("span", { class: "when" }, date(latest.published)));
+  } else if (latest === null) {
+    header.append(el("span", { class: "tag soon" }, "Coming soon"));
+  }
+  const ul = list(first);
+  const card = el("article", { class: "version" }, header, ul);
+  const FEW = 4;
+  if (first.changes.length > FEW) {
+    ul.classList.add("folded");
+    const more = el("button", { type: "button", class: "more", "aria-expanded": "false" },
+      `Show all ${changes(first.changes.length)}`);
+    more.addEventListener("click", () => {
+      const open = ul.classList.toggle("folded") === false;
+      more.setAttribute("aria-expanded", String(open));
+      more.textContent = open ? "Show fewer" : `Show all ${changes(first.changes.length)}`;
+    });
+    card.append(more);
+  }
+  box.append(card);
+
+  // the versions before it: one line each, opened by a tap
+  const older = versions.slice(1);
+  if (older.length) {
+    box.append(el("div", { class: "history" }, ...older.map((v) =>
+      el("details", {},
+        el("summary", {}, el("span", { class: "v" }, `Version ${v.version}`), el("span", { class: "n" }, changes(v.changes.length))),
+        list(v)))));
   }
 }
 
