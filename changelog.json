@@ -1,6 +1,13 @@
 {
   "versions": [
     {
+      "version": "1.0.1",
+      "changes": [
+        "Home says plainly that Google Maps has to be navigating for the turns to show on the dash, with a button that opens Google Maps",
+        "Stop Dashology on Home is red, so it stands apart from the other buttons"
+      ]
+    },
+    {
       "version": "1.0.0",
       "changes": [
         "Google Maps directions on the dash, ride recording, the bike's data and settings, and a logbook of refuels, the battery and maintenance",
