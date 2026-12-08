@@ -102,8 +102,9 @@ pictures.** In short:
 results) and a supported Kawasaki with its TFT dash.
 
 **Updates:** when you open Dashology it checks this repository's releases, at most every 6 hours, and
-offers a new version with what changed. Updates keep your rides and settings. What changed in each
-version: the [changelog](https://dashology.vercel.app/#changelog).
+offers a new version with what changed; after Later, a banner on Home keeps it until you update. Updates
+keep your rides and settings. What changed in each version: Settings → About → What's new in the app, or
+the [changelog](https://dashology.vercel.app/#changelog).
 
 ## On the ride
 
