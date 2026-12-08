@@ -32,7 +32,8 @@ the battery and maintenance. It talks to the dash directly, without Rideology or
 
 - 🧭 **Directions on the dash.** Start navigation in Google Maps and the arrow and the distance appear
   on the dash, with roundabout exits and highway ramps. The distance counts down smoothly with your
-  speed, also in the last metres where Maps stops giving one.
+  speed, also in the last metres where Maps stops giving one. Keep left or keep right: pick the side you
+  ride on in Settings, so roundabouts turn the right way.
 - 🗺️ **Ride recording.** Once a second, the bike's own values with the phone's GPS track: a summary, the
   track on a map, charts of speed, revs and lean, the bends of the ride and your records. Export as
   Rideology's CSV or as GPX.
