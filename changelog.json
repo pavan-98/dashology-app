@@ -1,6 +1,13 @@
 {
   "versions": [
     {
+      "version": "1.0.2",
+      "changes": [
+        "Settings → About → What's new lists what changed in each version, also without internet",
+        "When a new version is out, Home shows it at the top until you update, also after Later"
+      ]
+    },
+    {
       "version": "1.0.1",
       "changes": [
         "Home says plainly that Google Maps has to be navigating for the turns to show on the dash, with a button that opens Google Maps",
