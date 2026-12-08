@@ -1,6 +1,12 @@
 {
   "versions": [
     {
+      "version": "1.0.3",
+      "changes": [
+        "Right-hand traffic: Settings → On the dash asks which side you ride on, Keep left or Keep right, with a picture of each; until you pick, it follows your phone's country"
+      ]
+    },
+    {
       "version": "1.0.2",
       "changes": [
         "Settings → About → What's new lists what changed in each version, also without internet",
