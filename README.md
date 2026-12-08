@@ -105,6 +105,19 @@ results) and a supported Kawasaki with its TFT dash.
 offers a new version with what changed. Updates keep your rides and settings. What changed in each
 version: the [changelog](https://dashology.vercel.app/#changelog).
 
+## On the ride
+
+The arrows come from Google Maps' navigation on your phone: Dashology passes Maps' next turn to the dash
+while Maps is navigating.
+
+1. **Switch the bike on.** Dashology connects by itself, or tap **Start Dashology** on Home.
+2. **Start navigation in Google Maps** on the same phone: pick where you're going and tap **Start**.
+   Opening Maps or looking at a route isn't enough; it has to be navigating. While Dashology waits, Home
+   has an **Open Google Maps** button.
+3. **Ride.** The arrow and the distance to the next turn show on the dash, and Home says *Google Maps
+   connected · on the dash*. The phone can be locked; when Maps' navigation ends, the arrow leaves the
+   dash.
+
 ## This repository
 
 This repository holds Dashology's releases and its website, not the app's code:
