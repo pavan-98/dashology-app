@@ -1,6 +1,13 @@
 {
   "versions": [
     {
+      "version": "1.0.6",
+      "changes": [
+        "On Android 16 with Live Updates and newer, a ride being recorded shows as a Live Update: its time ticks in the status bar and on the lock screen, with Pause, Continue and Stop ride buttons",
+        "The share card's Max lean now counts left-hand bends, and Lean left shows how far you leaned left"
+      ]
+    },
+    {
       "version": "1.0.5",
       "changes": [
         "Removing or changing your bike's photo now shows at once in Settings",
