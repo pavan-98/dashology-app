@@ -10,10 +10,15 @@
   <a href="https://dashology.vercel.app/download"><strong>Download the APK</strong></a> ·
   <a href="https://dashology.vercel.app">Website</a> ·
   <a href="https://dashology.vercel.app/#install">How to install</a> ·
+  <a href="https://dashology.vercel.app/ios">iPhone</a> ·
   <a href="https://github.com/pavan-98/dashology-app/releases">All releases</a>
 </p>
 
 <p align="center">Free · Android 13 or newer · Updates itself</p>
+
+<p align="center">On an iPhone (iOS 18 or newer): <a href="https://dashology.vercel.app/ios"><strong>Dashology for iPhone</strong></a>,
+installed with your own free Apple ID through SideStore, AltStore or Sideloadly. It plans the route with Apple
+Maps and shows the turns on the dash; its rides and backups open in the Android app too.</p>
 
 Dashology is an Android app for Kawasakis with a TFT dash. It mirrors Google Maps' turn-by-turn
 directions onto the dash, records every ride with the bike's own data, and keeps a logbook of refuels,

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashology for iPhone: install it with your own Apple ID</title>
+  <meta name="description" content="Dashology for iPhone puts Apple Maps directions on your Kawasaki's TFT dash and records your rides. It isn't on the App Store: install it with SideStore, AltStore or Sideloadly and your own free Apple ID.">
+  <meta name="theme-color" content="#0E1013">
+  <link rel="canonical" href="https://dashology.vercel.app/ios">
+  <meta property="og:site_name" content="Dashology">
+  <meta property="og:title" content="Dashology for iPhone">
+  <meta property="og:description" content="Apple Maps directions on your Kawasaki's TFT dash, rides recorded with the bike's own data, and a logbook for the bike.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dashology.vercel.app/ios">
+  <meta property="og:image" content="https://dashology.vercel.app/img/og.jpg">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icon-ios.png">
+  <link rel="preload" href="/fonts/space_grotesk_bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter_regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/" aria-label="Dashology, home">
+        <img src="/icon.svg" alt="" width="32" height="32">
+        <span class="word">Dash<b>ology</b></span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="/">Android</a>
+        <a href="#install">Install</a>
+        <a href="#updates">Updates</a>
+        <a href="/#changelog">Changelog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">For Kawasakis with a TFT dash · iPhone</p>
+        <h1>Apple Maps turns, <span class="accent">on your dash.</span></h1>
+        <p class="lead">Dashology for iPhone plans your route with Apple Maps and shows each turn on your
+          Kawasaki's TFT dash, records every ride with the bike's own data, and keeps a logbook of refuels
+          and maintenance. Its rides and backups open in the Android app too.</p>
+        <div class="cta">
+          <a class="button" id="download-ios" data-download-ios href="https://github.com/pavan-98/dashology-app/releases/latest/download/Dashology.ipa">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+            <span id="download-ios-label">Download the IPA</span>
+          </a>
+          <a class="button ghost" href="#install">How to install</a>
+        </div>
+        <p class="meta" id="release-meta-ios">Free · iOS 18 or newer · Installed with your own Apple ID</p>
+      </div>
+    </section>
+
+    <section id="install" class="band">
+      <div class="wrap">
+        <h2>Install</h2>
+        <p class="sub">Dashology isn't on the App Store. iPhones install such apps when they are signed with an
+          Apple ID: a free one does, and the apps below sign Dashology with yours. Apple lets a free Apple ID
+          sign an app for 7 days at a time, so they refresh it for you.</p>
+        <div class="install">
+          <ol class="steps">
+            <li>
+              <h3>Pick a way to sign it</h3>
+              <p><strong>SideStore</strong> (recommended) lives on the iPhone and refreshes Dashology by itself over
+                Wi-Fi; it needs a computer once, to set it up. <strong>AltStore</strong> refreshes it while AltServer
+                runs on your Mac or PC on the same Wi-Fi. <strong>Sideloadly</strong> installs it from a Mac or PC
+                with a cable, and again every 7 days.</p>
+              <p>Set up the one you pick with its own guide: <a href="https://sidestore.io" rel="noopener noreferrer">sidestore.io</a>,
+                <a href="https://altstore.io" rel="noopener noreferrer">altstore.io</a> or
+                <a href="https://sideloadly.io" rel="noopener noreferrer">sideloadly.io</a>.</p>
+            </li>
+            <li>
+              <h3>Add Dashology</h3>
+              <p>In SideStore or AltStore, add the source <code>https://dashology.vercel.app/altstore.json</code>
+                (Sources → +) and install Dashology from it: updates then show up there. Or download
+                <a href="https://github.com/pavan-98/dashology-app/releases/latest/download/Dashology.ipa" data-download-ios>the IPA</a>
+                and open it in SideStore or AltStore, or drop it on Sideloadly.</p>
+            </li>
+            <li>
+              <h3>Turn on Developer Mode</h3>
+              <p>The first time, iOS asks for it: Settings → Privacy &amp; Security → <strong>Developer Mode</strong> →
+                on, then restart the iPhone and confirm. Then Settings → General → VPN &amp; Device Management →
+                your Apple ID → <strong>Trust</strong>.</p>
+            </li>
+            <li>
+              <h3>Follow the welcome pages</h3>
+              <p>Allow Bluetooth and location, then find your bike: switch the ignition on and open the
+                Bluetooth pairing screen in the dash's settings, then allow the pairing iOS asks for. A backup from
+                the Android app can be restored on the first page.</p>
+            </li>
+            <li>
+              <h3>Ride</h3>
+              <p>Pick a destination in Navigate and the turns go to the dash, also with the phone locked in your
+                pocket. Dashology keeps running while it navigates or records; if you swipe it away, open it again
+                before the ride.</p>
+            </li>
+          </ol>
+          <aside class="needs" id="updates">
+            <h3>You need</h3>
+            <ul>
+              <li>An iPhone with iOS 18 or newer</li>
+              <li>A free Apple ID</li>
+              <li>A supported Kawasaki with its TFT dash</li>
+            </ul>
+            <h3>Good to know</h3>
+            <ul>
+              <li>Signed with a free Apple ID, an app runs for 7 days; SideStore and AltStore refresh it before that.</li>
+              <li>A free Apple ID signs at most 3 apps at a time, SideStore counting as one.</li>
+              <li>The rides, logbook and settings stay when Dashology is refreshed or updated.</li>
+            </ul>
+            <h3>Updates</h3>
+            <p>Dashology checks this site's changelog at most every 6 hours and says when a new version is out;
+              update it in SideStore or AltStore, or install the new IPA over it with Sideloadly.</p>
+            <p><a href="https://github.com/pavan-98/dashology-app/releases">All releases on GitHub</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="safety"><strong>Safety:</strong> Dashology is a riding aid, not a safety system. Directions can
+        be late, missing or wrong. Always ride by what you see on the road and keep your eyes on it. Use it at
+        your own risk; there is no warranty.</p>
+      <p>Not affiliated with or endorsed by Kawasaki or Apple. Kawasaki, Rideology, Apple Maps and the model
+        names belong to their owners.</p>
+      <p>© 2026 Pavan Kalyan Neerukonda</p>
+    </div>
+  </footer>
+</body>
+</html>

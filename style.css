@@ -95,6 +95,7 @@ nav a:hover { background: var(--surface); color: var(--ink); }
 .button.ghost:hover { background: var(--surface); }
 .button.off { background: var(--surface-2); color: var(--ink-3); box-shadow: none; pointer-events: none; }
 .meta { margin-top: 16px; font-size: 0.9rem; color: var(--ink-3); }
+.platform { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-3); vertical-align: 1px; }
 
 /* the dash mock-up */
 .dash { margin: 0; }

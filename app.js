@@ -1,6 +1,7 @@
 // Fills in the latest release (from GitHub) and the changelog (changelog.json, next to this page),
-// and sets up the share buttons.
-// Without JavaScript the download button still points at the latest release's Dashology.apk.
+// and sets up the share buttons. On the iPhone page (/ios) it fills in the IPA instead; on an iPhone, the
+// home page's download button leads there.
+// Without JavaScript the download buttons still point at the latest release's Dashology.apk / .ipa.
 "use strict";
 
 const REPO = "pavan-98/dashology-app";
@@ -42,10 +43,49 @@ async function changelog() {
   }
 }
 
+const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent)
+  || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+// On an iPhone the APK is of no use: the home page's button leads to the iPhone page.
+function iPhoneButton() {
+  const button = document.getElementById("download");
+  if (!IPHONE || !button) return;
+  button.removeAttribute("data-download");
+  button.href = "/ios";
+  document.getElementById("download-label").textContent = "Dashology for iPhone";
+  document.getElementById("release-meta").textContent = "Free · iOS 18 or newer · Installed with your own Apple ID";
+  document.getElementById("iphone-link").hidden = true;
+}
+
+function showIosRelease(release) {
+  const button = document.getElementById("download-ios");
+  if (!button || release === undefined) return;
+  const label = document.getElementById("download-ios-label");
+  const meta = document.getElementById("release-meta-ios");
+  const version = release ? String(release.tag_name || "").replace(/^v/, "") : "";
+  const ipa = release && ((release.assets || []).find((a) => a.name === `Dashology-v${version}.ipa`)
+    || (release.assets || []).find((a) => a.name === "Dashology.ipa"));
+  if (!ipa) {
+    button.classList.add("off");
+    button.removeAttribute("href");
+    button.setAttribute("aria-disabled", "true");
+    label.textContent = "Coming soon";
+    meta.textContent = "The first iPhone version is on its way. iOS 18 or newer.";
+    for (const link of document.querySelectorAll("[data-download-ios]")) link.removeAttribute("href");
+    return;
+  }
+  for (const link of document.querySelectorAll("[data-download-ios]")) link.href = ipa.browser_download_url;
+  label.textContent = `Download v${version}`;
+  meta.textContent = `${megabytes(ipa.size)} · iOS 18 or newer · Released ${date(release.published_at)} · Installed with your own Apple ID`;
+}
+
 function showRelease(release) {
   const label = document.getElementById("download-label");
   const meta = document.getElementById("release-meta");
   const button = document.getElementById("download");
+  if (!button || !button.hasAttribute("data-download")) {
+    return release ? { version: String(release.tag_name || "").replace(/^v/, ""), published: release.published_at } : null;
+  }
   if (release === null) {
     button.classList.add("off");
     button.removeAttribute("href");
@@ -68,6 +108,7 @@ function showRelease(release) {
 
 function showChangelog(versions, latest) {
   const box = document.getElementById("versions");
+  if (!box) return;
   box.replaceChildren();
   if (!versions.length) {
     box.append(el("p", { class: "sub" }, "The changelog couldn't be loaded. ",
@@ -75,7 +116,12 @@ function showChangelog(versions, latest) {
     return;
   }
   const changes = (n) => `${n} change${n === 1 ? "" : "s"}`;
-  const list = (v) => el("ul", {}, ...v.changes.map((c) => el("li", {}, c)));
+  // a line about one app only starts with "Android: " or "iOS: ", shown as a tag
+  const line = (c) => {
+    const m = /^(Android|iOS): (.*)$/.exec(c);
+    return m ? el("li", {}, el("span", { class: "platform" }, m[1] === "iOS" ? "iPhone" : "Android"), " ", m[2]) : el("li", {}, c);
+  };
+  const list = (v) => el("ul", {}, ...v.changes.map(line));
 
   // the newest version: its first few changes, the rest a tap away
   const first = versions[0];
@@ -137,9 +183,11 @@ function setUpSharing() {
 }
 
 setUpSharing();
+iPhoneButton();
 
 (async () => {
   const [release, versions] = await Promise.all([latestRelease(), changelog()]);
+  showIosRelease(release);
   const latest = showRelease(release);
   showChangelog(versions, release === null ? null : latest);
 })();
