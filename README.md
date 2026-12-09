@@ -71,8 +71,8 @@ turn in its notification.
 ## Which bikes work
 
 Any Kawasaki whose dash shows Rideology's turn-by-turn navigation (the BLE5 meter). Dashology asks the
-dash what it can show and tells you if it can't show arrows. A model not listed here: pick "Any other
-Kawasaki" and add a photo of your own bike.
+dash what it can show and tells you if it can't show arrows. A model not listed here: "My bike isn't
+listed" connects to it and shows what works, and you can use a photo of your own bike.
 
 | Directions on the dash | Bike data; directions not yet confirmed | Not supported |
 | --- | --- | --- |
