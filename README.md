@@ -42,8 +42,9 @@ the battery and maintenance. It talks to the dash directly, without Rideology or
   remembers where the bike is.
 - 🔧 **Settings on the bike.** Reads the ride settings and changes the riding mode, power, KTRC, quick
   shifter and shift lamp from the phone, each after a confirmation. Save your favourites as profiles.
-- ⛽ **Logbook.** Refuels noticed at the pump with your fuel economy in km/L, the 12 V battery over time
-  with a warning when it weakens, and a maintenance log with reminders of your own.
+- ⛽ **Logbook.** Refuels noticed at the pump with your fuel economy in km/L, L/100 km or MPG, the 12 V
+  battery over time with a warning when it weakens, and a maintenance log with reminders of your own.
+  Kilometres or miles, °C or °F: as in your country, or as you pick.
 - 📸 **Share a ride.** A picture made for stories, posts or link previews: the track on a map or a plain
   background, your bike, and the figures you pick, in the order you pick them.
 - 🔑 **Starts with the bike.** Switch the bike on and Dashology connects by itself, also with the phone
@@ -70,7 +71,8 @@ turn in its notification.
 ## Which bikes work
 
 Any Kawasaki whose dash shows Rideology's turn-by-turn navigation (the BLE5 meter). Dashology asks the
-dash what it can show and tells you if it can't show arrows.
+dash what it can show and tells you if it can't show arrows. A model not listed here: pick "Any other
+Kawasaki" and add a photo of your own bike.
 
 | Directions on the dash | Bike data; directions not yet confirmed | Not supported |
 | --- | --- | --- |
