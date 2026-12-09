@@ -1,6 +1,18 @@
 {
   "versions": [
     {
+      "version": "1.0.4",
+      "changes": [
+        "Kilometres or miles, and °C or °F, in Settings → Look and units: they start as in your phone's country, and the dash's distance to the next turn follows",
+        "Fuel economy starts in your country's unit (km/L, L/100 km or MPG), and the ride's notification, the ride page and your records now show the unit you picked",
+        "Times follow your phone's 12- or 24-hour clock",
+        "A photo of your own bike: tap the bike's picture on the Bike tab and choose \"Use a photo of my bike\"; Home, the Bike tab and the share cards show it, and it goes into your backup",
+        "Bike not in the list? \"My bike isn't listed\" checks it: Dashology connects, shows which bike it is checking, asks the dash what it can show and sets itself up to match",
+        "Check another bike, on the same page, pairs a different Kawasaki",
+        "Tapping \"Add your bike's photo\" on Home no longer closes the app"
+      ]
+    },
+    {
       "version": "1.0.3",
       "changes": [
         "Right-hand traffic: Settings → On the dash asks which side you ride on, Keep left or Keep right, with a picture of each; until you pick, it follows your phone's country"
