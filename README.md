@@ -134,23 +134,31 @@ while Maps is navigating.
 
 ## Install on an iPhone
 
-Dashology isn't on the App Store. iPhones install such apps when they are signed with an Apple ID: a free
-one does, and SideStore, AltStore or Sideloadly sign Dashology with yours. **The
-[website](https://dashology.vercel.app/#iphone) has the steps.** In short:
+Dashology isn't on the App Store. An iPhone runs it once it is signed with an Apple ID (a free one will
+do), and a signing app signs it with yours. You need a computer once. **The
+[website](https://dashology.vercel.app/#iphone) has every step and what to do when one fails.** In short:
 
-1. **Pick a way to sign it:** [SideStore](https://sidestore.io) (recommended; refreshes Dashology on the
-   iPhone by itself), [AltStore](https://altstore.io) (refreshes it while AltServer runs on your computer)
-   or [Sideloadly](https://sideloadly.io) (installs it from a computer, again every 7 days).
-2. **Add Dashology:** in SideStore or AltStore add the source `https://dashology.vercel.app/altstore.json`
-   and install it from there, so updates show up; or download the IPA from the
-   [releases](https://github.com/pavan-98/dashology-app/releases) (tagged `ios-v…`) and open it in one of them.
-3. **Turn on Developer Mode** (Settings → Privacy & Security) and trust your Apple ID (Settings →
-   General → VPN & Device Management).
-4. **Follow the welcome pages:** Bluetooth and location, then pair the bike with the dash's Bluetooth
-   pairing screen open. A backup from the Android app can be restored on the first page.
+1. **Get ready:** an iPhone with iOS 18 or newer and a passcode, a computer (Windows, Mac or Linux) with
+   the cable, a free Apple ID. On Windows, iTunes and iCloud from Apple's website, not the Microsoft Store.
+2. **Put a signing app on the iPhone.** [SideStore](https://docs.sidestore.io) (recommended): install
+   LocalDevVPN from the App Store and connect it, then install SideStore from the computer with
+   [iloader](https://iloader.app). Or [AltStore](https://faq.altstore.io) with AltServer on the computer,
+   or [Sideloadly](https://sideloadly.io), which installs Dashology's IPA directly.
+3. **Turn on Developer Mode.** The switch only appears once an app signed with your Apple ID is on the
+   iPhone: Settings → Privacy & Security → Developer Mode → on → Restart, then Turn On after the restart.
+4. **Trust your Apple ID** if iOS says *Untrusted Developer*: Settings → General → VPN & Device
+   Management → your Apple ID → Trust.
+5. **Add Dashology:** in SideStore or AltStore add the source `https://dashology.vercel.app/altstore.json`
+   (Sources → +) and install it from there, so updates show up; or install the IPA from the
+   [releases](https://github.com/pavan-98/dashology-app/releases) (tagged `ios-v…`). Keep its extensions:
+   the Live Activity is one.
+6. **Open Dashology** and follow the welcome pages; pair the bike with the dash's Bluetooth pairing screen
+   open. A backup from the Android app can be restored on the first page.
 
-**You need** an iPhone with iOS 18 or newer, a free Apple ID and a supported Kawasaki with its TFT dash.
-A free Apple ID signs an app for 7 days and at most 3 apps at a time (SideStore counts as one).
+**Every 7 days** the app has to be refreshed: SideStore does it on the iPhone with LocalDevVPN connected on
+Wi-Fi (or tap Refresh All in My Apps), AltStore while AltServer runs on your computer on the same Wi-Fi,
+Sideloadly when the computer is on with it running. Refreshing and updating keep your rides; deleting the
+app deletes them. A free Apple ID runs 3 such apps at a time and makes 10 app IDs a week (Dashology uses 2).
 
 **On the ride:** pick a destination in Navigate (search, a recent place, or press and hold the map), choose
 a route and tap Go. The turns go to the dash and can be spoken; the Live Activity shows the next turn on

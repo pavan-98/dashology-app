@@ -140,6 +140,11 @@ function showIosRelease(source) {
   if (!newest || !newest.downloadURL) {
     comingSoon(button, label, meta, "The first iPhone version is on its way.");
     for (const link of document.querySelectorAll("[data-download-ios]")) link.removeAttribute("href");
+    for (const link of document.querySelectorAll("[data-source]")) {
+      link.removeAttribute("href");
+      link.classList.add("off");
+      link.title = "Once the first iPhone version is out";
+    }
     return null;
   }
   for (const link of document.querySelectorAll("[data-download-ios]")) link.href = newest.downloadURL;

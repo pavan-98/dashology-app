@@ -351,65 +351,184 @@
         </div>
         </div>
         <div role="tabpanel" data-platform="ios" hidden>
-        <p class="sub">Dashology isn't on the App Store. iPhones install such apps when they are signed with an
-          Apple ID: a free one does, and the apps below sign Dashology with yours. Apple lets a free Apple ID
-          sign an app for 7 days at a time, so they refresh it for you.</p>
+        <p class="sub">Dashology isn't on the App Store. An iPhone runs such an app once it is signed with an
+          Apple ID: a free one will do, and a signing app (SideStore, AltStore or Sideloadly) signs Dashology with
+          yours. You need a computer once, for the first install. Plan about 30 minutes; after that, updates and
+          the weekly refresh take a tap.</p>
         <div class="install">
           <ol class="steps">
             <li>
-              <h3>Pick a way to sign it</h3>
-              <p><strong>SideStore</strong> (recommended) lives on the iPhone and refreshes Dashology by itself over
-                Wi-Fi; it needs a computer once, to set it up. <strong>AltStore</strong> refreshes it while AltServer
-                runs on your Mac or PC on the same Wi-Fi. <strong>Sideloadly</strong> installs it from a Mac or PC
-                with a cable, and again every 7 days.</p>
-              <p>Set up the one you pick with its own guide: <a href="https://sidestore.io" rel="noopener noreferrer">sidestore.io</a>,
-                <a href="https://altstore.io" rel="noopener noreferrer">altstore.io</a> or
-                <a href="https://sideloadly.io" rel="noopener noreferrer">sideloadly.io</a>.</p>
+              <h3>Get ready</h3>
+              <ul class="ticks">
+                <li>An iPhone with iOS 18 or newer, with a passcode, on Wi-Fi.</li>
+                <li>A computer for the first install: Windows, a Mac or Linux, and the iPhone's cable.</li>
+                <li>A free Apple ID. Your own works; some riders make a second one just for this.</li>
+                <li>On Windows: iTunes and iCloud <strong>from Apple's website</strong>
+                  (<a href="https://www.apple.com/itunes/" rel="noopener noreferrer">apple.com/itunes</a>), not the
+                  Microsoft Store versions, which AltStore and Sideloadly can't use.</li>
+              </ul>
             </li>
             <li>
-              <h3>Add Dashology</h3>
-              <p>In SideStore or AltStore, add the source <code>https://dashology.vercel.app/altstore.json</code>
-                (Sources → +) and install Dashology from it: updates then show up there. Or download
-                <a href="/download/ios" data-download-ios>the IPA</a>
-                and open it in SideStore or AltStore, or drop it on Sideloadly.</p>
+              <h3>Put a signing app on the iPhone</h3>
+              <p>Pick one. SideStore is the one to choose unless you keep a computer on at home: after the first
+                install it needs no computer again.</p>
+              <div class="methods">
+                <details class="method" open>
+                  <summary><span class="v">SideStore</span><span class="tag">Recommended</span><span class="n">Refreshes on the iPhone, no computer after setup</span></summary>
+                  <ol>
+                    <li>On the iPhone, install <strong>LocalDevVPN</strong> from the
+                      <a href="https://apps.apple.com/app/localdevvpn/id6755608044" rel="noopener noreferrer">App Store</a>,
+                      open it and tap <strong>Connect</strong>; allow the VPN configuration with your passcode. It is how
+                      SideStore reaches the iPhone itself to sign apps without a computer.</li>
+                    <li>On the computer, install <a href="https://iloader.app" rel="noopener noreferrer">iloader</a>
+                      (Windows needs iTunes first; Linux needs usbmuxd).</li>
+                    <li>Plug the iPhone in, unlock it and tap <strong>Trust</strong> on <em>Trust This Computer?</em>,
+                      then enter your passcode.</li>
+                    <li>In iloader, sign in with your Apple ID, pick your iPhone and choose
+                      <strong>Install SideStore (Stable)</strong>. iloader also puts the <em>pairing file</em> on the
+                      iPhone, which SideStore uses to sign apps on its own later.</li>
+                  </ol>
+                  <p>Full guide: <a href="https://docs.sidestore.io/docs/installation/prerequisites" rel="noopener noreferrer">docs.sidestore.io</a>.</p>
+                </details>
+                <details class="method">
+                  <summary><span class="v">AltStore</span><span class="n">Refreshes while AltServer runs on your computer, on the same Wi-Fi</span></summary>
+                  <ol>
+                    <li>On the computer, install <strong>AltServer</strong> from
+                      <a href="https://altstore.io" rel="noopener noreferrer">altstore.io</a> (on Windows, start it with
+                      <em>Run as administrator</em> and allow it on private networks).</li>
+                    <li>Plug the iPhone in, unlock it and tap <strong>Trust</strong>. Turn on Wi-Fi sync, so it can
+                      refresh without the cable: in Finder (Mac) <em>Show this iPhone when on Wi-Fi</em>, in iTunes
+                      (Windows) <em>Sync with this iPhone over Wi-Fi</em>.</li>
+                    <li>Click AltServer's icon (menu bar or taskbar) → <strong>Install AltStore</strong> → your iPhone,
+                      and sign in with your Apple ID.</li>
+                    <li>Let AltServer start with the computer and keep it running: that's what refreshes your apps.</li>
+                  </ol>
+                  <p>Full guide: <a href="https://faq.altstore.io" rel="noopener noreferrer">faq.altstore.io</a>.</p>
+                </details>
+                <details class="method">
+                  <summary><span class="v">Sideloadly</span><span class="n">Installs Dashology straight from your computer</span></summary>
+                  <ol>
+                    <li>Install <a href="https://sideloadly.io" rel="noopener noreferrer">Sideloadly</a> on the computer
+                      (on a Mac it uses the Mail app; allow it when asked).</li>
+                    <li>Download <a href="/download/ios" data-download-ios>Dashology's IPA</a> on the computer.</li>
+                    <li>Plug the iPhone in and tap <strong>Trust</strong>. Drag the IPA onto Sideloadly, enter your Apple
+                      ID, tick <strong>automatically refresh</strong> and start. Then go on with steps 3 and 4; step 5 is
+                      done.</li>
+                  </ol>
+                  <p>Full guide: <a href="https://sideloadly.io/faq" rel="noopener noreferrer">sideloadly.io</a>.</p>
+                </details>
+              </div>
             </li>
             <li>
               <h3>Turn on Developer Mode</h3>
-              <p>The first time, iOS asks for it: Settings → Privacy &amp; Security → <strong>Developer Mode</strong> →
-                on, then restart the iPhone and confirm. Then Settings → General → VPN &amp; Device Management →
-                your Apple ID → <strong>Trust</strong>.</p>
+              <p><strong>The switch only shows up now</strong>, once an app signed with your Apple ID is on the
+                iPhone: before that, Settings has no Developer Mode at all. Go to Settings → <strong>Privacy &amp;
+                Security</strong>, scroll to the bottom → <strong>Developer Mode</strong> → on →
+                <strong>Restart</strong>. After the restart, unlock the iPhone, tap <strong>Turn On</strong> and
+                enter your passcode.</p>
+              <p>Still not there? Try to open SideStore (or AltStore): iOS says <em>Developer Mode Required</em>, and
+                the switch appears.</p>
             </li>
             <li>
-              <h3>Follow the welcome pages</h3>
-              <p>Allow Bluetooth and location, then find your bike: switch the ignition on and open the
-                Bluetooth pairing screen in the dash's settings, then allow the pairing iOS asks for. A backup from
-                the Android app can be restored on the first page.</p>
+              <h3>Trust your Apple ID</h3>
+              <p>If opening the app says <em>Untrusted Developer</em>: Settings → General → <strong>VPN &amp; Device
+                Management</strong> → under <em>Developer App</em>, your Apple ID → <strong>Trust</strong> →
+                <strong>Trust</strong>. You do this once per Apple ID; Dashology is then trusted too.</p>
             </li>
             <li>
-              <h3>Ride</h3>
-              <p>Pick a destination in Navigate and the turns go to the dash, also with the phone locked in your
-                pocket. Dashology keeps running while it navigates or records; if you swipe it away, open it again
-                before the ride.</p>
+              <h3>Add Dashology</h3>
+              <p><strong>SideStore:</strong> connect LocalDevVPN, open SideStore and sign in with the same Apple ID. If
+                it asks for the pairing file, pick <em>ALTPairingFile.mobiledevicepairing</em> under On My iPhone →
+                SideStore. In <strong>My Apps</strong>, tap the <strong>7 DAYS</strong> button next to SideStore once,
+                to finish its setup.</p>
+              <p><strong>AltStore:</strong> open it and sign in with the same Apple ID (Settings in AltStore).</p>
+              <p>Then add Dashology's source, so updates show up by themselves. On the iPhone, tap
+                <a class="source-link" href="sidestore://source?url=https://dashology.vercel.app/altstore.json" data-source>Add to SideStore</a>
+                or <a class="source-link" href="altstore://source?url=https://dashology.vercel.app/altstore.json" data-source>Add to AltStore</a>,
+                or add <code>https://dashology.vercel.app/altstore.json</code> under <strong>Sources</strong> →
+                <strong>+</strong>. Open Dashology in the source and tap <strong>Free</strong> to install it.</p>
+              <p>Dashology comes with its Live Activity, which counts as a second app ID. If you're asked whether to
+                keep the app's extensions, keep them, or the Live Activity won't be there.</p>
+              <p>Rather use the file? Download <a href="/download/ios" data-download-ios>the IPA</a> in Safari, then in
+                SideStore or AltStore: My Apps → <strong>+</strong> → pick it from Downloads.</p>
+            </li>
+            <li>
+              <h3>Open Dashology</h3>
+              <p>Follow the welcome pages: allow Bluetooth and location, switch the bike on, open the Bluetooth pairing
+                screen in the dash's settings and allow the pairing iOS asks for. A backup from the Android app can be
+                restored on the first page.</p>
             </li>
           </ol>
           <aside class="needs">
-            <h3>You need</h3>
-            <ul>
-              <li>An iPhone with iOS 18 or newer</li>
-              <li>A free Apple ID</li>
-              <li>A supported Kawasaki with its TFT dash</li>
-            </ul>
             <h3>Good to know</h3>
             <ul>
-              <li>Signed with a free Apple ID, an app runs for 7 days; SideStore and AltStore refresh it before that.</li>
-              <li>A free Apple ID signs at most 3 apps at a time, SideStore counting as one.</li>
-              <li>The rides, logbook and settings stay when Dashology is refreshed or updated.</li>
+              <li>Signed with a free Apple ID, an app runs for <strong>7 days</strong>; the signing app refreshes it
+                before then.</li>
+              <li>A free Apple ID runs at most <strong>3 such apps</strong> at a time, SideStore or AltStore counting
+                as one.</li>
+              <li>And it makes at most <strong>10 app IDs a week</strong>; Dashology uses 2 (the app and its Live
+                Activity). Refreshing and updating use no new ones.</li>
+              <li>Refreshing and updating keep your rides, logbook and settings. Deleting the app deletes them: keep a
+                backup (Settings → Backup in Dashology).</li>
             </ul>
+            <h3>Every 7 days: refresh</h3>
+            <p><strong>SideStore</strong> refreshes in the background when LocalDevVPN is connected on Wi-Fi. To be
+              sure, open SideStore every few days, connect LocalDevVPN and tap <strong>Refresh All</strong> in My Apps
+              (or the days counter next to an app).</p>
+            <p><strong>AltStore</strong> refreshes in the background while AltServer runs on your computer on the
+              same Wi-Fi; Refresh All in My Apps does it now.</p>
+            <p><strong>Sideloadly</strong> refreshes it when the computer is on, with Sideloadly running and the
+              iPhone on the same Wi-Fi (or plugged in).</p>
+            <p>Missed it? Dashology won't open, but nothing is lost: refresh it, and it opens as before.</p>
             <h3>Updates</h3>
-            <p>Dashology checks this site's changelog at most every 6 hours and says when a new version is out;
-              update it in SideStore or AltStore, or install the new IPA over it with Sideloadly.</p>
+            <p>Dashology checks this site at most every 6 hours and says when a new version is out. In SideStore or
+              AltStore, an <strong>Update</strong> button shows in My Apps (pull down to check). With Sideloadly,
+              install the new IPA over the old one with the same Apple ID. Never delete Dashology to update it.</p>
             <p><a href="https://github.com/pavan-98/dashology-app/releases">All releases on GitHub</a></p>
           </aside>
+        </div>
+        <div class="trouble">
+          <h3>If something goes wrong</h3>
+          <div class="history">
+            <details>
+              <summary><span class="v">There's no Developer Mode in Settings</span></summary>
+              <p>It appears only after an app signed with your Apple ID is installed (step 2). Install the signing app
+                first, then try to open it: iOS says <em>Developer Mode Required</em> and the switch shows up under
+                Privacy &amp; Security.</p>
+            </details>
+            <details>
+              <summary><span class="v">“Untrusted Developer” when opening an app</span></summary>
+              <p>Settings → General → VPN &amp; Device Management → your Apple ID → Trust (step 4).</p>
+            </details>
+            <details>
+              <summary><span class="v">Dashology won't open after a week</span></summary>
+              <p>Its 7 days ran out. Refresh it in SideStore or AltStore (Refresh All in My Apps) or with Sideloadly.
+                Don't delete it: your rides are inside.</p>
+            </details>
+            <details>
+              <summary><span class="v">SideStore can't install or refresh</span></summary>
+              <p>Be on Wi-Fi, open LocalDevVPN and tap Connect, then try again; switch off other VPNs and DNS ad
+                blockers. Still failing? Make a new pairing file: in iloader, <em>Delete Stored Pairing</em>, then
+                <em>Manage Pairing File</em> → <em>Place</em> next to SideStore. iOS updates can make the old one
+                stop working.</p>
+            </details>
+            <details>
+              <summary><span class="v">“Maximum number of apps” or no app IDs left</span></summary>
+              <p>A free Apple ID runs 3 apps at once: remove or deactivate another sideloaded app. App IDs (10 a week)
+                come back 7 days after they were made; until then a different Apple ID works.</p>
+            </details>
+            <details>
+              <summary><span class="v">AltStore or Sideloadly can't find the iPhone</span></summary>
+              <p>Unlock the iPhone and keep its screen on, be on the same Wi-Fi as the computer, and check that Wi-Fi
+                sync is on (Finder or iTunes). On Windows, use iTunes and iCloud from Apple's website and let
+                AltServer through the firewall. Plugging the cable in always works.</p>
+            </details>
+            <details>
+              <summary><span class="v">The swiped-away app doesn't connect to the bike</span></summary>
+              <p>iOS doesn't start an app that was swiped away. Open Dashology once before the ride; it then connects
+                by itself, also with the phone locked.</p>
+            </details>
+          </div>
         </div>
         </div>
       </div>
