@@ -20,6 +20,11 @@
 installed with your own free Apple ID through SideStore, AltStore or Sideloadly. It plans the route with Apple
 Maps and shows the turns on the dash; its rides and backups open in the Android app too.</p>
 
+<p align="center">
+  <img src="img/ios-ride.webp" width="160" alt="A recorded ride on the iPhone: its track on Apple Maps and the ride's figures">
+  <img src="img/ios-bike.webp" width="160" alt="The Bike tab on the iPhone: the bike's photo, the odometer, trips, fuel and range">
+</p>
+
 Dashology is an Android app for Kawasakis with a TFT dash. It mirrors Google Maps' turn-by-turn
 directions onto the dash, records every ride with the bike's own data, and keeps a logbook of refuels,
 the battery and maintenance. It talks to the dash directly, without Rideology or a Kawasaki account.
