@@ -1,7 +1,13 @@
-// Fills in the latest release (from GitHub) and the changelog (changelog.json, next to this page),
-// and sets up the share buttons. On the iPhone page (/ios) it fills in the IPA instead; on an iPhone, the
-// home page's download button leads there.
-// Without JavaScript the download buttons still point at the latest release's Dashology.apk / .ipa.
+// Fills in the two apps' downloads and changelogs, switches the page between Android and iPhone, and
+// sets up the share buttons.
+//  - Android: the latest GitHub release (tag v…, its Dashology-v….apk) and changelog.json.
+//  - iPhone: altstore.json (the SideStore / AltStore source, newest version first, with its IPA) and
+//    changelog-ios.json. Both are written here by the app's release workflow; until the first iPhone
+//    release they are missing and the iPhone button says "Coming soon".
+// The tabs (Android / iPhone) are kept in step across the sections. They start on the iPhone on an
+// iPhone or with /#iphone (where /ios leads), otherwise on Android.
+// Without JavaScript the Android tabs show and the download buttons still point at /download and
+// /download/ios.
 "use strict";
 
 const REPO = "pavan-98/dashology-app";
@@ -21,114 +27,147 @@ function date(iso) {
   return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 }
 
+// undefined: unknown (rate limit, offline), keep the defaults; null: nothing released yet
 async function latestRelease() {
   try {
     const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
       headers: { Accept: "application/vnd.github+json" },
     });
-    if (res.status === 404) return null; // nothing released yet
-    if (!res.ok) return undefined; // unknown (rate limit, offline): keep the defaults
-    return await res.json();
+    if (res.status === 404) return null;
+    if (!res.ok) return undefined;
+    const release = await res.json();
+    // iPhone releases are never marked latest; should one be, it says nothing about Android
+    return /^v\d/.test(release.tag_name || "") ? release : undefined;
   } catch {
     return undefined;
   }
 }
 
-async function changelog() {
+async function json(path) {
   try {
-    const res = await fetch("/changelog.json", { cache: "no-cache" });
-    return res.ok ? (await res.json()).versions || [] : [];
+    const res = await fetch(path, { cache: "no-cache" });
+    if (res.status === 404) return null;
+    return res.ok ? await res.json() : undefined;
   } catch {
-    return [];
+    return undefined;
   }
 }
 
 const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent)
   || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-// On an iPhone the APK is of no use: the home page's button leads to the iPhone page.
-function iPhoneButton() {
-  const button = document.getElementById("download");
-  if (!IPHONE || !button) return;
-  button.removeAttribute("data-download");
-  button.href = "/ios";
-  document.getElementById("download-label").textContent = "Dashology for iPhone";
-  document.getElementById("release-meta").textContent = "Free · iOS 18 or newer · Installed with your own Apple ID";
-  document.getElementById("iphone-link").hidden = true;
-}
+// --- tabs
 
-function showIosRelease(release) {
-  const button = document.getElementById("download-ios");
-  if (!button || release === undefined) return;
-  const label = document.getElementById("download-ios-label");
-  const meta = document.getElementById("release-meta-ios");
-  const version = release ? String(release.tag_name || "").replace(/^v/, "") : "";
-  const ipa = release && ((release.assets || []).find((a) => a.name === `Dashology-v${version}.ipa`)
-    || (release.assets || []).find((a) => a.name === "Dashology.ipa"));
-  if (!ipa) {
-    button.classList.add("off");
-    button.removeAttribute("href");
-    button.setAttribute("aria-disabled", "true");
-    label.textContent = "Coming soon";
-    meta.textContent = "The first iPhone version is on its way. iOS 18 or newer.";
-    for (const link of document.querySelectorAll("[data-download-ios]")) link.removeAttribute("href");
-    return;
+function pick(platform) {
+  for (const tab of document.querySelectorAll("[data-pick]")) {
+    const on = tab.dataset.pick === platform;
+    tab.setAttribute("aria-selected", String(on));
+    tab.tabIndex = on ? 0 : -1;
   }
-  for (const link of document.querySelectorAll("[data-download-ios]")) link.href = ipa.browser_download_url;
-  label.textContent = `Download v${version}`;
-  meta.textContent = `${megabytes(ipa.size)} · iOS 18 or newer · Released ${date(release.published_at)} · Installed with your own Apple ID`;
+  for (const panel of document.querySelectorAll("[role=tabpanel][data-platform]")) {
+    panel.hidden = panel.dataset.platform !== platform;
+  }
 }
 
+function setUpTabs() {
+  for (const tab of document.querySelectorAll("[data-pick]")) {
+    tab.addEventListener("click", () => {
+      // keep the tab bar where it is on the screen while the content above it changes height
+      const before = tab.getBoundingClientRect().top;
+      pick(tab.dataset.pick);
+      window.scrollBy(0, tab.getBoundingClientRect().top - before);
+    });
+    tab.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const next = tab.dataset.pick === "android" ? "ios" : "android";
+      pick(next);
+      tab.parentElement.querySelector(`[data-pick="${next}"]`).focus();
+    });
+  }
+  const hash = location.hash.toLowerCase();
+  const start = hash === "#iphone" || hash === "#ios" ? "ios" : hash === "#android" ? "android" : IPHONE ? "ios" : "android";
+  pick(start);
+  if (start === "ios") {
+    document.getElementById("platforms")?.classList.add("ios-first");
+    const shot = document.getElementById("hero-shot");
+    if (shot) {
+      shot.src = "/img/ios-home.webp";
+      shot.height = 1304;
+      shot.alt = "Dashology's Home on the iPhone: the bike connected, directions, phone and bike battery, fuel economy and the last ride";
+    }
+  }
+}
+
+// --- downloads
+
+function comingSoon(button, label, meta, text) {
+  button.classList.add("off");
+  button.removeAttribute("href");
+  button.setAttribute("aria-disabled", "true");
+  label.textContent = "Coming soon";
+  meta.textContent = text;
+}
+
+// returns { version, published } of the latest Android release, null if none, undefined if unknown
 function showRelease(release) {
+  const button = document.getElementById("download");
   const label = document.getElementById("download-label");
   const meta = document.getElementById("release-meta");
-  const button = document.getElementById("download");
-  if (!button || !button.hasAttribute("data-download")) {
-    return release ? { version: String(release.tag_name || "").replace(/^v/, ""), published: release.published_at } : null;
-  }
   if (release === null) {
-    button.classList.add("off");
-    button.removeAttribute("href");
-    button.setAttribute("aria-disabled", "true");
-    label.textContent = "Coming soon";
-    meta.textContent = "The first version is on its way. Android 13 or newer.";
+    comingSoon(button, label, meta, "The first version is on its way.");
+    for (const link of document.querySelectorAll("[data-download]")) link.removeAttribute("href");
     return null;
   }
-  if (!release) return null;
-  const version = String(release.tag_name || "").replace(/^v/, "");
+  if (!release) return undefined;
+  const version = String(release.tag_name).replace(/^v/, "");
   const apk = (release.assets || []).find((a) => a.name === `Dashology-v${version}.apk`)
     || (release.assets || []).find((a) => a.name === "Dashology.apk");
   if (apk) {
     for (const link of document.querySelectorAll("[data-download]")) link.href = apk.browser_download_url;
     label.textContent = `Download v${version}`;
-    meta.textContent = `${megabytes(apk.size)} · Android 13 or newer · Released ${date(release.published_at)} · Updates itself`;
+    meta.textContent = `${megabytes(apk.size)} · Released ${date(release.published_at)} · Updates itself`;
   }
   return { version, published: release.published_at };
 }
 
-function showChangelog(versions, latest) {
-  const box = document.getElementById("versions");
+// the same for the iPhone, from the SideStore / AltStore source
+function showIosRelease(source) {
+  const button = document.getElementById("download-ios");
+  const label = document.getElementById("download-ios-label");
+  const meta = document.getElementById("release-meta-ios");
+  if (source === undefined) return undefined;
+  const newest = source && (((source.apps || [])[0] || {}).versions || [])[0];
+  if (!newest || !newest.downloadURL) {
+    comingSoon(button, label, meta, "The first iPhone version is on its way.");
+    for (const link of document.querySelectorAll("[data-download-ios]")) link.removeAttribute("href");
+    return null;
+  }
+  for (const link of document.querySelectorAll("[data-download-ios]")) link.href = newest.downloadURL;
+  label.textContent = `Download v${newest.version}`;
+  const size = newest.size ? `${megabytes(newest.size)} · ` : "";
+  meta.textContent = `${size}Released ${date(newest.date)} · Signed with your own Apple ID`;
+  return { version: newest.version, published: newest.date };
+}
+
+// --- changelogs
+
+function showChangelog(box, versions, latest, file) {
   if (!box) return;
   box.replaceChildren();
-  if (!versions.length) {
+  if (!versions || !versions.length) {
     box.append(el("p", { class: "sub" }, "The changelog couldn't be loaded. ",
       el("a", { href: `https://github.com/${REPO}/releases` }, "See the releases on GitHub"), "."));
     return;
   }
   const changes = (n) => `${n} change${n === 1 ? "" : "s"}`;
-  // a line about one app only starts with "Android: " or "iOS: ", shown as a tag
-  const line = (c) => {
-    const m = /^(Android|iOS): (.*)$/.exec(c);
-    return m ? el("li", {}, el("span", { class: "platform" }, m[1] === "iOS" ? "iPhone" : "Android"), " ", m[2]) : el("li", {}, c);
-  };
-  const list = (v) => el("ul", {}, ...v.changes.map(line));
+  const list = (v) => el("ul", {}, ...v.changes.map((c) => el("li", {}, c)));
 
   // the newest version: its first few changes, the rest a tap away
   const first = versions[0];
   const header = el("header", {}, el("h3", {}, `Version ${first.version}`));
   if (latest && first.version === latest.version) {
     header.append(el("span", { class: "tag" }, "Latest"), el("span", { class: "when" }, date(latest.published)));
-  } else if (latest === null) {
+  } else if (latest === null || (latest && first.version !== latest.version)) {
     header.append(el("span", { class: "tag soon" }, "Coming soon"));
   }
   const ul = list(first);
@@ -155,12 +194,14 @@ function showChangelog(versions, latest) {
         el("summary", {}, el("span", { class: "v" }, `Version ${v.version}`), el("span", { class: "n" }, changes(v.changes.length))),
         list(v)))));
   }
+  box.append(el("p", { class: "meta" }, el("a", { href: file }, "The changelog as a file")));
 }
 
-// Sharing: the phone's own share sheet where the browser has one, and copying the link.
+// --- sharing: the phone's own share sheet where the browser has one, and copying the link
+
 function setUpSharing() {
   const url = "https://dashology.vercel.app/";
-  const text = "Dashology puts Google Maps' turns on your Kawasaki's TFT dash and records rides with the bike's own data.";
+  const text = "Dashology puts turn-by-turn directions on your Kawasaki's TFT dash and records rides with the bike's own data. For Android and iPhone.";
   const native = document.getElementById("share-native");
   if (native && navigator.share) {
     native.hidden = false;
@@ -183,11 +224,21 @@ function setUpSharing() {
 }
 
 setUpSharing();
-iPhoneButton();
+setUpTabs();
 
 (async () => {
-  const [release, versions] = await Promise.all([latestRelease(), changelog()]);
-  showIosRelease(release);
+  const [release, versions] = await Promise.all([latestRelease(), json("/changelog.json")]);
   const latest = showRelease(release);
-  showChangelog(versions, release === null ? null : latest);
+  showChangelog(document.getElementById("versions"), versions && versions.versions, latest, "/changelog.json");
+})();
+
+(async () => {
+  const [source, versions] = await Promise.all([json("/altstore.json"), json("/changelog-ios.json")]);
+  const latest = showIosRelease(source);
+  const box = document.getElementById("versions-ios");
+  if (versions === null) {
+    box.replaceChildren(el("p", { class: "sub" }, "The first iPhone version is on its way; its changes will show here."));
+  } else {
+    showChangelog(box, versions && versions.versions, latest, "/changelog-ios.json");
+  }
 })();

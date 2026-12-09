@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashology: Google Maps turns on your Kawasaki's dash</title>
-  <meta name="description" content="An Android app for Kawasakis with a TFT dash: Google Maps directions on the dash, ride recording with the bike's own data, the bike's data and settings, and a logbook of refuels, battery and maintenance.">
+  <title>Dashology: turn-by-turn on your Kawasaki's dash, for Android and iPhone</title>
+  <meta name="description" content="An app for Android and iPhone for Kawasakis with a TFT dash: turn-by-turn directions on the dash (Google Maps on Android, Apple Maps on iPhone), ride recording with the bike's own data, the bike's data and settings, and a logbook of refuels, battery and maintenance.">
   <meta name="theme-color" content="#0E1013">
   <link rel="canonical" href="https://dashology.vercel.app/">
   <meta property="og:site_name" content="Dashology">
-  <meta property="og:title" content="Dashology: Google Maps turns on your Kawasaki's dash">
-  <meta property="og:description" content="Google Maps turns on your Kawasaki's TFT dash, rides recorded with the bike's own data, and a logbook for the bike.">
+  <meta property="og:title" content="Dashology: turn-by-turn on your Kawasaki's dash">
+  <meta property="og:description" content="Turn-by-turn directions on your Kawasaki's TFT dash, rides recorded with the bike's own data, and a logbook for the bike. For Android and iPhone.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dashology.vercel.app/">
   <meta property="og:image" content="https://dashology.vercel.app/img/og.jpg">
@@ -19,8 +19,8 @@
   <meta property="og:image:alt" content="Dashology: Google Maps turns, on your dash. The app's Home with a Kawasaki Z900 and the next turn.">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dashology: Google Maps turns on your Kawasaki's dash">
-  <meta name="twitter:description" content="Google Maps turns on your Kawasaki's TFT dash, rides recorded with the bike's own data, and a logbook for the bike.">
+  <meta name="twitter:title" content="Dashology: turn-by-turn on your Kawasaki's dash">
+  <meta name="twitter:description" content="Turn-by-turn directions on your Kawasaki's TFT dash, rides recorded with the bike's own data, and a logbook for the bike. For Android and iPhone.">
   <meta name="twitter:image" content="https://dashology.vercel.app/img/og.jpg">
   <meta name="twitter:image:alt" content="Dashology: Google Maps turns, on your dash.">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -43,7 +43,6 @@
         <a href="#install">Install</a>
         <a href="#ride">On the ride</a>
         <a href="#changelog">Changelog</a>
-        <a href="/ios">iPhone</a>
       </nav>
     </div>
   </header>
@@ -52,20 +51,32 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">For Kawasakis with a TFT dash · Android and iPhone</p>
-          <h1>Google Maps turns, <span class="accent">on your dash.</span></h1>
-          <p class="lead">Dashology mirrors Google Maps' turn-by-turn directions onto your Kawasaki's TFT
-            dash, records every ride with the bike's own data, and keeps a logbook of refuels, the battery
-            and maintenance. It talks to the dash directly, without Rideology or a Kawasaki account.</p>
-          <div class="cta">
-            <a class="button" id="download" data-download href="https://github.com/pavan-98/dashology-app/releases/latest/download/Dashology.apk">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
-              <span id="download-label">Download the APK</span>
-            </a>
-            <a class="button ghost" href="#install">How to install</a>
-            <a class="button ghost" id="iphone-link" href="/ios">iPhone</a>
+          <p class="eyebrow">For Kawasakis with a TFT dash</p>
+          <h1>Turn-by-turn, <span class="accent">on your dash.</span></h1>
+          <p class="lead">Dashology puts the next turn on your Kawasaki's TFT dash, records every ride with the
+            bike's own data, and keeps a logbook of refuels, the battery and maintenance. It talks to the dash
+            directly, without Rideology or a Kawasaki account. Rides and backups move between the two apps.</p>
+          <div class="platforms" id="platforms">
+            <div class="platform-card" data-for="android">
+              <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v7H5z"/><path d="M8 4 6.5 2M16 4l1.5-2"/></svg>Android</h3>
+              <p>Google Maps' turns on the dash. Android 13 or newer.</p>
+              <a class="button" id="download" data-download href="https://github.com/pavan-98/dashology-app/releases/latest/download/Dashology.apk">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+                <span id="download-label">Download the APK</span>
+              </a>
+              <p class="meta" id="release-meta">Free · Updates itself</p>
+            </div>
+            <div class="platform-card" data-for="ios">
+              <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 5h3"/></svg>iPhone</h3>
+              <p>Apple Maps directions, planned in the app. iOS 18 or newer.</p>
+              <a class="button" id="download-ios" data-download-ios href="/download/ios">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+                <span id="download-ios-label">Download the IPA</span>
+              </a>
+              <p class="meta" id="release-meta-ios">Free · Signed with your own Apple ID</p>
+            </div>
           </div>
-          <p class="meta" id="release-meta">Free · Android 13 or newer · Updates itself</p>
+          <p class="meta"><a href="#install">How to install</a> · <a href="#changelog">What's new</a></p>
         </div>
 
         <div class="hero-visual">
@@ -88,10 +99,10 @@
               <div class="dash-gear">3</div>
             </div>
           </div>
-          <figcaption>What the dash shows while Google Maps navigates</figcaption>
+          <figcaption>What the dash shows while you navigate</figcaption>
         </figure>
         <div class="phone hero-phone">
-          <img src="/img/screen-home.webp" width="600" height="1301" alt="Dashology's Home: connected to the dash, Google Maps' next turn, the bike's battery and fuel economy">
+          <img id="hero-shot" src="/img/screen-home.webp" width="600" height="1301" alt="Dashology's Home: connected to the dash, the next turn, the bike's battery and fuel economy">
         </div>
         </div>
       </div>
@@ -101,6 +112,11 @@
       <div class="wrap">
         <h2>A look inside</h2>
         <p class="sub">Dashology with a Z900 connected. The rides and the bike's values in these pictures are samples.</p>
+        <div class="tabs" role="tablist" aria-label="Phone">
+          <button type="button" role="tab" data-pick="android" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v7H5z"/><path d="M8 4 6.5 2M16 4l1.5-2"/><circle cx="9.5" cy="7.5" r=".6"/><circle cx="14.5" cy="7.5" r=".6"/></svg>Android</button>
+          <button type="button" role="tab" data-pick="ios" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 5h3"/></svg>iPhone</button>
+        </div>
+        <div role="tabpanel" data-platform="android">
         <div class="gallery">
           <figure>
             <div class="phone"><img src="/img/screen-ride.webp" width="600" height="1301" loading="lazy" alt="A recorded ride: its track coloured by speed, distance, time, top speed, fuel economy and a speed chart"></div>
@@ -119,6 +135,27 @@
             <figcaption><strong>Your riding, added up</strong>Kilometres per month, every ride at a glance, and records like your fastest and your deepest lean.</figcaption>
           </figure>
         </div>
+        </div>
+        <div role="tabpanel" data-platform="ios" hidden>
+        <div class="gallery">
+          <figure>
+            <div class="phone"><img src="/img/ios-ride.webp" width="600" height="1304" loading="lazy" alt="A recorded ride on the iPhone: its track on Apple Maps, distance, time, top speed, lean, fuel economy and a speed chart"></div>
+            <figcaption><strong>Every ride, recorded</strong>The track on Apple Maps, with the bike's speed, revs, gear, lean and temperatures for each second.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="/img/ios-live.webp" width="600" height="1304" loading="lazy" alt="Dashology's Live Activity on the Lock Screen: the next turn in 350 m, the arrival time, the bike's range, battery and coolant, and the ride's time"></div>
+            <figcaption><strong>On the Lock Screen</strong>A Live Activity with the next turn, the arrival time, the bike's range and the ride, also in the Dynamic Island.</figcaption>
+          </figure>
+          <figure>
+            <div class="story"><img src="/img/ios-share-card.webp" width="600" height="1067" loading="lazy" alt="A share card made on the iPhone: the ride's track coloured by speed, the bike, distance, top speed, max lean, riding time and more"></div>
+            <figcaption><strong>Made for your story</strong>A picture of the ride with your bike and the figures you pick, for stories, posts or a chat.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="/img/ios-bike.webp" width="600" height="1304" loading="lazy" alt="The Bike tab on the iPhone: the bike's photo, the odometer, trips, fuel bars, range and fuel economy"></div>
+            <figcaption><strong>Straight from the bike</strong>The odometer and trips, the fuel and range, the battery and coolant, the bike's settings, and a logbook of refuels and services.</figcaption>
+          </figure>
+        </div>
+        </div>
       </div>
     </section>
 
@@ -129,17 +166,17 @@
           <article class="card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 21l8-4 8 4z"/></svg>
             <h3>Directions on the dash</h3>
-            <p>Start navigation in Google Maps and the arrow and the distance appear on the dash, with
-              roundabout exits and highway ramps. The distance counts down smoothly with your speed,
-              also in the last metres where Maps stops giving one. Keep left or keep right: pick the side
-              you ride on in Settings, so roundabouts turn the right way.</p>
+            <p>The arrow and the distance to the next turn on the dash, with roundabout exits and highway
+              ramps. <span class="platform">Android</span> from Google Maps' navigation, counted down smoothly with
+              your speed. <span class="platform">iPhone</span> planned in the app with Apple Maps: search or drop
+              a pin, pick a route, and hear the turns if you like.</p>
           </article>
           <article class="card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-8 6 2 9-6s5-4 7-8"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="4" r="2"/></svg>
             <h3>Ride recording</h3>
             <p>Once a second, the bike's own values with the phone's GPS track: a summary, the track on a
-              map, charts of speed, revs and lean, the bends of the ride and your records. Export as
-              Rideology's CSV or as GPX.</p>
+              map, charts of speed, revs and lean, the bends of the ride and your records. Export as GPX, or
+              on Android also as Rideology's CSV.</p>
           </article>
           <article class="card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
@@ -169,14 +206,15 @@
           <article class="card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
             <h3>Starts with the bike</h3>
-            <p>Switch the bike on and Dashology connects by itself, also with the phone locked. The dash
-              also shows the phone's battery, your headset and incoming calls and messages.</p>
+            <p>Switch the bike on and Dashology connects by itself, also with the phone locked. The dash shows
+              the phone's battery and incoming calls. <span class="platform">iPhone</span> A Live Activity keeps
+              the next turn and the bike's range on the Lock Screen.</p>
           </article>
           <article class="card">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2M17 3h4v4"/></svg>
             <h3>Backup</h3>
-            <p>One file in Google Drive or any folder you choose, updated after each ride. On a new phone,
-              restore it from the first page and you're back where you were.</p>
+            <p>One file in Google Drive, iCloud Drive or any folder you choose, updated after each ride. On a
+              new phone, Android or iPhone, restore it from the first page and you're back where you were.</p>
           </article>
         </div>
 
@@ -184,14 +222,16 @@
           <div class="note">
             <h3>Your data stays on your phone</h3>
             <p>No account, no advertising, no analytics and no server of its own. Rides, the bike's data and
-              the logbook stay on the phone. The only things fetched by default are the map pictures under a
-              ride's track, from OpenStreetMap, and you can switch them off.</p>
+              the logbook stay on the phone. On Android, the map pictures under a ride's track come from
+              OpenStreetMap, and you can switch them off; on iPhone the maps are Apple's, and a destination
+              you search for goes to Apple Maps to plan the route. Both apps check this site for new versions.</p>
           </div>
           <div class="note">
             <h3>What it doesn't do</h3>
-            <p>Route planning or navigation of its own (Google Maps does that), offline maps, curve or speed
-              camera warnings, spoken warnings, or languages other than English. Waze can't be read: it
-              doesn't put the next turn in its notification.</p>
+            <p>Offline maps, curve or speed camera warnings, or languages other than English. On Android,
+              Google Maps plans the route (Waze can't be read: it doesn't put the next turn in its
+              notification). On iPhone, apps can't read Google Maps, so Dashology plans the route with Apple
+              Maps, and the dash shows no message icon.</p>
           </div>
         </div>
       </div>
@@ -237,6 +277,11 @@
     <section id="install" class="band">
       <div class="wrap">
         <h2>Install</h2>
+        <div class="tabs" role="tablist" aria-label="Phone">
+          <button type="button" role="tab" data-pick="android" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v7H5z"/><path d="M8 4 6.5 2M16 4l1.5-2"/><circle cx="9.5" cy="7.5" r=".6"/><circle cx="14.5" cy="7.5" r=".6"/></svg>Android</button>
+          <button type="button" role="tab" data-pick="ios" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 5h3"/></svg>iPhone</button>
+        </div>
+        <div role="tabpanel" data-platform="android">
         <p class="sub">Dashology isn't on the Play Store: you install the APK from this page once, and after that
           the app offers each new version itself.</p>
         <div class="install">
@@ -304,12 +349,80 @@
             <p><a href="https://github.com/pavan-98/dashology-app/releases">All releases on GitHub</a></p>
           </aside>
         </div>
+        </div>
+        <div role="tabpanel" data-platform="ios" hidden>
+        <p class="sub">Dashology isn't on the App Store. iPhones install such apps when they are signed with an
+          Apple ID: a free one does, and the apps below sign Dashology with yours. Apple lets a free Apple ID
+          sign an app for 7 days at a time, so they refresh it for you.</p>
+        <div class="install">
+          <ol class="steps">
+            <li>
+              <h3>Pick a way to sign it</h3>
+              <p><strong>SideStore</strong> (recommended) lives on the iPhone and refreshes Dashology by itself over
+                Wi-Fi; it needs a computer once, to set it up. <strong>AltStore</strong> refreshes it while AltServer
+                runs on your Mac or PC on the same Wi-Fi. <strong>Sideloadly</strong> installs it from a Mac or PC
+                with a cable, and again every 7 days.</p>
+              <p>Set up the one you pick with its own guide: <a href="https://sidestore.io" rel="noopener noreferrer">sidestore.io</a>,
+                <a href="https://altstore.io" rel="noopener noreferrer">altstore.io</a> or
+                <a href="https://sideloadly.io" rel="noopener noreferrer">sideloadly.io</a>.</p>
+            </li>
+            <li>
+              <h3>Add Dashology</h3>
+              <p>In SideStore or AltStore, add the source <code>https://dashology.vercel.app/altstore.json</code>
+                (Sources → +) and install Dashology from it: updates then show up there. Or download
+                <a href="/download/ios" data-download-ios>the IPA</a>
+                and open it in SideStore or AltStore, or drop it on Sideloadly.</p>
+            </li>
+            <li>
+              <h3>Turn on Developer Mode</h3>
+              <p>The first time, iOS asks for it: Settings → Privacy &amp; Security → <strong>Developer Mode</strong> →
+                on, then restart the iPhone and confirm. Then Settings → General → VPN &amp; Device Management →
+                your Apple ID → <strong>Trust</strong>.</p>
+            </li>
+            <li>
+              <h3>Follow the welcome pages</h3>
+              <p>Allow Bluetooth and location, then find your bike: switch the ignition on and open the
+                Bluetooth pairing screen in the dash's settings, then allow the pairing iOS asks for. A backup from
+                the Android app can be restored on the first page.</p>
+            </li>
+            <li>
+              <h3>Ride</h3>
+              <p>Pick a destination in Navigate and the turns go to the dash, also with the phone locked in your
+                pocket. Dashology keeps running while it navigates or records; if you swipe it away, open it again
+                before the ride.</p>
+            </li>
+          </ol>
+          <aside class="needs">
+            <h3>You need</h3>
+            <ul>
+              <li>An iPhone with iOS 18 or newer</li>
+              <li>A free Apple ID</li>
+              <li>A supported Kawasaki with its TFT dash</li>
+            </ul>
+            <h3>Good to know</h3>
+            <ul>
+              <li>Signed with a free Apple ID, an app runs for 7 days; SideStore and AltStore refresh it before that.</li>
+              <li>A free Apple ID signs at most 3 apps at a time, SideStore counting as one.</li>
+              <li>The rides, logbook and settings stay when Dashology is refreshed or updated.</li>
+            </ul>
+            <h3>Updates</h3>
+            <p>Dashology checks this site's changelog at most every 6 hours and says when a new version is out;
+              update it in SideStore or AltStore, or install the new IPA over it with Sideloadly.</p>
+            <p><a href="https://github.com/pavan-98/dashology-app/releases">All releases on GitHub</a></p>
+          </aside>
+        </div>
+        </div>
       </div>
     </section>
 
     <section id="ride">
       <div class="wrap">
         <h2>On the ride</h2>
+        <div class="tabs" role="tablist" aria-label="Phone">
+          <button type="button" role="tab" data-pick="android" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v7H5z"/><path d="M8 4 6.5 2M16 4l1.5-2"/><circle cx="9.5" cy="7.5" r=".6"/><circle cx="14.5" cy="7.5" r=".6"/></svg>Android</button>
+          <button type="button" role="tab" data-pick="ios" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 5h3"/></svg>iPhone</button>
+        </div>
+        <div role="tabpanel" data-platform="android">
         <p class="sub">The arrows come from Google Maps' navigation on your phone: Dashology passes Maps' next turn
           to the dash while Maps is navigating.</p>
         <div class="install">
@@ -343,16 +456,65 @@
             </ul>
           </aside>
         </div>
+        </div>
+        <div role="tabpanel" data-platform="ios" hidden>
+        <p class="sub">On the iPhone, Dashology plans the route itself with Apple Maps and sends each turn to the dash.</p>
+        <div class="install">
+          <ol class="steps">
+            <li>
+              <h3>Switch the bike on</h3>
+              <p>Dashology connects by itself, also with the phone locked, and Home says <em>Connected to the
+                dash</em>. If you swiped Dashology away, open it again: iOS doesn't start it for you then.</p>
+            </li>
+            <li>
+              <h3>Pick where you're going in Navigate</h3>
+              <p>Search for a place, pick a recent one, or press and hold the map to drop a pin. Choose one of up
+                to three routes, with <strong>No motorways</strong> or <strong>No tolls</strong> if you like, and tap
+                <strong>Go</strong>.</p>
+            </li>
+            <li>
+              <h3>Ride: the next turn is on the dash</h3>
+              <p>The arrow and the distance to the turn show on the dash, and Dashology can speak the turns in your
+                helmet. Lock the phone: the Live Activity on the Lock Screen and in the Dynamic Island shows the next
+                turn and the arrival time. Leave the route and a new one is planned; at the destination the arrow
+                leaves the dash.</p>
+            </li>
+          </ol>
+          <aside class="needs">
+            <h3>No arrow on the dash?</h3>
+            <ul>
+              <li>Is Navigate navigating, with <strong>Stop</strong> at the bottom?</li>
+              <li>Does Home say <em>Connected to the dash</em>?</li>
+              <li>Are Bluetooth and location allowed for Dashology in the iPhone's Settings?</li>
+              <li>Is Rideology closed, on every phone near the bike? The bike talks to one app at a time.</li>
+            </ul>
+            <h3>Map and voice</h3>
+            <p>Settings → Navigation has the map's style, traffic, the route's colour and the spoken turns.</p>
+          </aside>
+        </div>
+        </div>
       </div>
     </section>
 
     <section id="changelog">
       <div class="wrap">
         <h2>Changelog</h2>
-        <div id="versions" class="versions">
-          <p class="sub">Loading the changelog…</p>
+        <p class="sub">Each app has its own versions: Android and iPhone are released separately.</p>
+        <div class="tabs" role="tablist" aria-label="Phone">
+          <button type="button" role="tab" data-pick="android" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0v7H5z"/><path d="M8 4 6.5 2M16 4l1.5-2"/><circle cx="9.5" cy="7.5" r=".6"/><circle cx="14.5" cy="7.5" r=".6"/></svg>Android</button>
+          <button type="button" role="tab" data-pick="ios" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 5h3"/></svg>iPhone</button>
         </div>
-        <noscript><p class="sub"><a href="/changelog.json">The changelog as a file</a></p></noscript>
+        <div role="tabpanel" data-platform="android">
+          <div id="versions" class="versions">
+            <p class="sub">Loading the changelog…</p>
+          </div>
+          <noscript><p class="sub"><a href="/changelog.json">The changelog as a file</a></p></noscript>
+        </div>
+        <div role="tabpanel" data-platform="ios" hidden>
+          <div id="versions-ios" class="versions">
+            <p class="sub">Loading the changelog…</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -360,22 +522,22 @@
       <div class="wrap share">
         <div>
           <h2>Know a rider with a Kawasaki?</h2>
-          <p class="sub">Send them Dashology. The link opens this page, with the download and how to install it.</p>
+          <p class="sub">Send them Dashology. The link opens this page, with the downloads for Android and iPhone and how to install them.</p>
         </div>
         <div class="share-row">
             <button class="share-btn native" type="button" id="share-native" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true" class="line"><path d="M12 15V3m0 0-4 4m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Share</span>
             </button>
-            <a class="share-btn wa" href="https://wa.me/?text=Dashology%20puts%20Google%20Maps%27%20turns%20on%20your%20Kawasaki%27s%20TFT%20dash%20and%20records%20rides%20with%20the%20bike%27s%20own%20data.%20https%3A%2F%2Fdashology.vercel.app%2F" target="_blank" rel="noopener noreferrer">
+            <a class="share-btn wa" href="https://wa.me/?text=Dashology%20puts%20turn-by-turn%20directions%20on%20your%20Kawasaki%27s%20TFT%20dash%20and%20records%20rides%20with%20the%20bike%27s%20own%20data.%20For%20Android%20and%20iPhone.%20https%3A%2F%2Fdashology.vercel.app%2F" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37A9.86 9.86 0 0 1 2.16 11.9c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.89 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.16-3.48-8.4"/></svg><span>WhatsApp</span>
             </a>
-            <a class="share-btn x" href="https://x.com/intent/post?text=Dashology%20puts%20Google%20Maps%27%20turns%20on%20your%20Kawasaki%27s%20TFT%20dash%20and%20records%20rides%20with%20the%20bike%27s%20own%20data.&amp;url=https%3A%2F%2Fdashology.vercel.app%2F" target="_blank" rel="noopener noreferrer">
+            <a class="share-btn x" href="https://x.com/intent/post?text=Dashology%20puts%20turn-by-turn%20directions%20on%20your%20Kawasaki%27s%20TFT%20dash%20and%20records%20rides%20with%20the%20bike%27s%20own%20data.%20For%20Android%20and%20iPhone.&amp;url=https%3A%2F%2Fdashology.vercel.app%2F" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z"/></svg><span>X</span>
             </a>
             <a class="share-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdashology.vercel.app%2F" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.1 23.69v-7.98H6.63v-3.67H9.1v-1.58c0-4.09 1.85-5.98 5.86-5.98.4 0 .96.04 1.47.1.38.05.76.11 1.14.2v3.32l-.65-.03h-.73c-.71 0-1.26.1-1.68.31-.28.14-.52.36-.68.62-.26.42-.37 1-.37 1.75v1.3h3.92l-.39 2.1-.29 1.57h-3.25v8.24C19.4 23.24 24 18.18 24 12.04 24 5.42 18.63.04 12 .04S0 5.42 0 12.04c0 5.63 3.87 10.35 9.1 11.65"/></svg><span>Facebook</span>
             </a>
-            <a class="share-btn tg" href="https://t.me/share/url?url=https%3A%2F%2Fdashology.vercel.app%2F&amp;text=Dashology%20puts%20Google%20Maps%27%20turns%20on%20your%20Kawasaki%27s%20TFT%20dash%20and%20records%20rides%20with%20the%20bike%27s%20own%20data." target="_blank" rel="noopener noreferrer">
+            <a class="share-btn tg" href="https://t.me/share/url?url=https%3A%2F%2Fdashology.vercel.app%2F&amp;text=Dashology%20puts%20turn-by-turn%20directions%20on%20your%20Kawasaki%27s%20TFT%20dash%20and%20records%20rides%20with%20the%20bike%27s%20own%20data.%20For%20Android%20and%20iPhone." target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.94 0A12 12 0 1 0 12 24a12 12 0 0 0-.06-24m4.97 7.22c.1 0 .32.02.46.14.1.08.16.2.17.33.02.09.04.3.02.47-.18 1.9-.96 6.5-1.36 8.63-.17.9-.5 1.2-.82 1.23-.7.06-1.22-.46-1.9-.9-1.05-.7-1.65-1.13-2.68-1.8-1.18-.78-.41-1.21.26-1.91.18-.19 3.25-2.98 3.31-3.23 0-.03.01-.15-.06-.21s-.17-.04-.25-.03c-.1.03-1.8 1.14-5.06 3.35-.48.33-.91.49-1.3.48-.43 0-1.25-.24-1.87-.44-.75-.25-1.35-.37-1.3-.79.03-.22.33-.44.9-.66 3.5-1.53 5.83-2.53 7-3.02 3.33-1.38 4.02-1.62 4.48-1.63"/></svg><span>Telegram</span>
             </a>
             <button class="share-btn copy" type="button" id="share-copy" data-url="https://dashology.vercel.app/">
@@ -391,8 +553,8 @@
       <p class="safety"><strong>Safety:</strong> Dashology is a riding aid, not a safety system. Directions can
         be late, missing or wrong. Always ride by what you see on the road and keep your eyes on it. Use it at
         your own risk; there is no warranty.</p>
-      <p>Not affiliated with or endorsed by Kawasaki or Google. Kawasaki, Rideology, Google Maps and the model
-        names belong to their owners. Map data © OpenStreetMap contributors.</p>
+      <p>Not affiliated with or endorsed by Kawasaki, Google or Apple. Kawasaki, Rideology, Google Maps, Apple Maps,
+        iPhone and the model names belong to their owners. Map data © OpenStreetMap contributors.</p>
       <p>© 2026 Pavan Kalyan Neerukonda</p>
     </div>
   </footer>

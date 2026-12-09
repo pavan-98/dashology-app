@@ -9,7 +9,12 @@
     },
     {
       "source": "/download/ios",
-      "destination": "https://github.com/pavan-98/dashology-app/releases/latest/download/Dashology.ipa",
+      "destination": "/#iphone",
+      "permanent": false
+    },
+    {
+      "source": "/ios",
+      "destination": "/#iphone",
       "permanent": false
     },
     {
@@ -51,6 +56,19 @@
     },
     {
       "source": "/changelog.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/changelog-ios.json",
       "headers": [
         {
           "key": "Cache-Control",

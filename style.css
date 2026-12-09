@@ -98,6 +98,35 @@ nav a:hover { background: var(--surface); color: var(--ink); }
 .meta { margin-top: 16px; font-size: 0.9rem; color: var(--ink-3); }
 .platform { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-3); vertical-align: 1px; }
 
+/* the two apps: a download card each, and tabs that switch every section between them */
+.platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 620px; }
+.platforms.ios-first [data-for="ios"] { order: -1; }
+.platform-card {
+  background: rgb(23 26 31 / 0.85); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px;
+}
+.platform-card h3 { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; }
+.platform-card h3 svg, .tabs svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.platform-card > p:not(.meta) { font-size: 0.9rem; color: var(--ink-3); }
+.platform-card .button { justify-content: center; padding: 12px 18px; }
+.platform-card .meta { margin-top: 0; font-size: 0.82rem; }
+.hero .meta a { color: var(--ink-2); }
+.card .platform { color: var(--accent); border-color: rgb(120 190 32 / 0.4); }
+
+.tabs {
+  display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 28px;
+  border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+}
+.tabs button {
+  display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer;
+  padding: 9px 18px; border-radius: 999px; background: none;
+  font: 600 0.95rem var(--text); color: var(--ink-3);
+}
+.tabs button:hover { color: var(--ink); }
+.tabs button svg { stroke: currentColor; width: 18px; height: 18px; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+[role="tabpanel"] > .sub:first-child { margin-top: -8px; }
+
 /* the dash mock-up */
 .dash { margin: 0; }
 .dash-screen {
@@ -273,6 +302,7 @@ footer .wrap { display: grid; gap: 10px; max-width: 820px; margin-inline: auto; 
   .bikes, .install, .split { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
+  .platforms { grid-template-columns: 1fr; }
   .gallery {
     display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px;
     margin-inline: -20px; padding: 0 20px 12px; scrollbar-width: none;

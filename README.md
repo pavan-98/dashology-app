@@ -4,49 +4,46 @@
 
 <h1 align="center">Dashology</h1>
 
-<p align="center"><strong>Google Maps turns, on your Kawasaki's dash.</strong></p>
+<p align="center"><strong>Turn-by-turn, on your Kawasaki's dash. For Android and iPhone.</strong></p>
 
 <p align="center">
-  <a href="https://dashology.vercel.app/download"><strong>Download the APK</strong></a> ·
+  <a href="https://dashology.vercel.app/download"><strong>Android: download the APK</strong></a> ·
+  <a href="https://dashology.vercel.app/#iphone"><strong>iPhone</strong></a> ·
   <a href="https://dashology.vercel.app">Website</a> ·
   <a href="https://dashology.vercel.app/#install">How to install</a> ·
-  <a href="https://dashology.vercel.app/ios">iPhone</a> ·
   <a href="https://github.com/pavan-98/dashology-app/releases">All releases</a>
 </p>
 
-<p align="center">Free · Android 13 or newer · Updates itself</p>
+<p align="center">Free · Android 13 or newer, or iOS 18 or newer</p>
 
-<p align="center">On an iPhone (iOS 18 or newer): <a href="https://dashology.vercel.app/ios"><strong>Dashology for iPhone</strong></a>,
-installed with your own free Apple ID through SideStore, AltStore or Sideloadly. It plans the route with Apple
-Maps and shows the turns on the dash; its rides and backups open in the Android app too.</p>
+Dashology is an app for Kawasakis with a TFT dash. It puts the next turn on the dash, records every ride
+with the bike's own data, and keeps a logbook of refuels, the battery and maintenance. It talks to the dash
+directly, without Rideology or a Kawasaki account.
 
-<p align="center">
-  <img src="img/ios-ride.webp" width="160" alt="A recorded ride on the iPhone: its track on Apple Maps and the ride's figures">
-  <img src="img/ios-bike.webp" width="160" alt="The Bike tab on the iPhone: the bike's photo, the odometer, trips, fuel and range">
-</p>
+- **Android:** the arrows come from Google Maps' navigation. Installed from the APK; it updates itself.
+- **iPhone:** Dashology plans the route itself with Apple Maps, with spoken turns and a Live Activity on
+  the Lock Screen. Installed with your own free Apple ID through SideStore, AltStore or Sideloadly.
 
-Dashology is an Android app for Kawasakis with a TFT dash. It mirrors Google Maps' turn-by-turn
-directions onto the dash, records every ride with the bike's own data, and keeps a logbook of refuels,
-the battery and maintenance. It talks to the dash directly, without Rideology or a Kawasaki account.
+The two apps have their own versions and changelogs; rides and backups move between them.
 
 <p align="center">
-  <img src="img/screen-home.webp" width="200" alt="Dashology's Home: connected to the dash, Google Maps' next turn, the bike's battery and fuel economy">
-  <img src="img/screen-ride.webp" width="200" alt="A recorded ride: its track coloured by speed, distance, time, top speed, fuel economy and a speed chart">
-  <img src="img/screen-bike.webp" width="200" alt="The Bike tab: the fuel gauge with the range and litres left, the odometer, battery voltage and coolant temperature">
-  <img src="img/screen-rides.webp" width="200" alt="The rides list: kilometres this month, each ride with its distance and top speed, and your records">
+  <img src="img/screen-home.webp" width="200" alt="Dashology's Home on Android: connected to the dash, Google Maps' next turn, the bike's battery and fuel economy">
+  <img src="img/screen-ride.webp" width="200" alt="A recorded ride on Android: its track coloured by speed, distance, time, top speed, fuel economy and a speed chart">
+  <img src="img/ios-ride.webp" width="200" alt="A recorded ride on the iPhone: its track on Apple Maps and the ride's figures">
+  <img src="img/ios-live.webp" width="200" alt="Dashology's Live Activity on the iPhone's Lock Screen: the next turn, the arrival time and the bike's range">
 </p>
 
-<p align="center"><sub>Dashology with a Z900 connected. The rides and the bike's values in these pictures are samples.</sub></p>
+<p align="center"><sub>Dashology with a Z900 connected, on Android (left) and iPhone (right). The rides and the bike's values in these pictures are samples.</sub></p>
 
 ## What it does
 
-- 🧭 **Directions on the dash.** Start navigation in Google Maps and the arrow and the distance appear
-  on the dash, with roundabout exits and highway ramps. The distance counts down smoothly with your
-  speed, also in the last metres where Maps stops giving one. Keep left or keep right: pick the side you
-  ride on in Settings, so roundabouts turn the right way.
+- 🧭 **Directions on the dash.** The arrow and the distance to the next turn, with roundabout exits and
+  highway ramps. On Android from Google Maps' navigation, counted down smoothly with your speed; on the
+  iPhone planned in the app with Apple Maps (search or drop a pin, pick a route, hear the turns if you
+  like). Keep left or keep right: pick the side you ride on in Settings, so roundabouts turn the right way.
 - 🗺️ **Ride recording.** Once a second, the bike's own values with the phone's GPS track: a summary, the
-  track on a map, charts of speed, revs and lean, the bends of the ride and your records. Export as
-  Rideology's CSV or as GPX.
+  track on a map, charts of speed, revs and lean, the bends of the ride and your records. Export as GPX,
+  or on Android also as Rideology's CSV.
 - 📊 **The bike's data.** The fuel gauge with the range and the litres left, the odometer and trips, battery
   voltage, temperatures, maintenance reminders and live values while you ride. When you park, Dashology
   remembers where the bike is.
@@ -58,9 +55,10 @@ the battery and maintenance. It talks to the dash directly, without Rideology or
 - 📸 **Share a ride.** A picture made for stories, posts or link previews: the track on a map or a plain
   background, your bike, and the figures you pick, in the order you pick them.
 - 🔑 **Starts with the bike.** Switch the bike on and Dashology connects by itself, also with the phone
-  locked. The dash also shows the phone's battery, your headset and incoming calls and messages.
-- ☁️ **Backup.** One file in Google Drive or any folder you choose, updated after each ride. On a new
-  phone, restore it from the first page and you're back where you were.
+  locked. The dash shows the phone's battery and incoming calls (on Android also your headset and
+  messages). On the iPhone, a Live Activity keeps the next turn and the bike's range on the Lock Screen.
+- ☁️ **Backup.** One file in Google Drive, iCloud Drive or any folder you choose, updated after each ride.
+  On a new phone, Android or iPhone, restore it from the first page and you're back where you were.
 
 <p align="center">
   <img src="img/share-card.webp" width="240" alt="A share card: the ride's track, the bike, distance, top speed, max lean, riding time, average speed and fuel economy">
@@ -69,14 +67,16 @@ the battery and maintenance. It talks to the dash directly, without Rideology or
 ### Your data stays on your phone
 
 No account, no advertising, no analytics and no server of its own. Rides, the bike's data and the
-logbook stay on the phone. The only things fetched by default are the map pictures under a ride's track,
-from OpenStreetMap, and you can switch them off.
+logbook stay on the phone. On Android, the map pictures under a ride's track come from OpenStreetMap, and
+you can switch them off; on the iPhone the maps are Apple's, and a destination you search for goes to
+Apple Maps to plan the route. Both apps check this site for new versions.
 
 ### What it doesn't do
 
-Route planning or navigation of its own (Google Maps does that), offline maps, curve or speed camera
-warnings, spoken warnings, or languages other than English. Waze can't be read: it doesn't put the next
-turn in its notification.
+Offline maps, curve or speed camera warnings, or languages other than English. On Android, Google Maps
+plans the route (Waze can't be read: it doesn't put the next turn in its notification). On the iPhone,
+apps can't read Google Maps, so Dashology plans the route with Apple Maps, and the dash shows no message
+icon.
 
 ## Which bikes work
 
@@ -91,7 +91,7 @@ listed" connects to it and shows what works, and you can use a photo of your own
 | Ninja ZX-10R / ZX-10RR (2026 and newer) | KLE500 (2026 and newer) | Other Rideology bikes of 2019–2024 (older meters) |
 | | KLX300 / KLE650 (2027) | |
 
-## Install
+## Install on Android
 
 Dashology isn't on the Play Store: you install the APK once, and after that the app offers each new
 version itself. **The [website](https://dashology.vercel.app/#install) walks through each step with
@@ -119,7 +119,7 @@ offers a new version with what changed; after Later, a banner on Home keeps it u
 keep your rides and settings. What changed in each version: Settings → About → What's new in the app, or
 the [changelog](https://dashology.vercel.app/#changelog).
 
-## On the ride
+## On the ride with Android
 
 The arrows come from Google Maps' navigation on your phone: Dashology passes Maps' next turn to the dash
 while Maps is navigating.
@@ -132,26 +132,52 @@ while Maps is navigating.
    connected · on the dash*. The phone can be locked; when Maps' navigation ends, the arrow leaves the
    dash.
 
+## Install on an iPhone
+
+Dashology isn't on the App Store. iPhones install such apps when they are signed with an Apple ID: a free
+one does, and SideStore, AltStore or Sideloadly sign Dashology with yours. **The
+[website](https://dashology.vercel.app/#iphone) has the steps.** In short:
+
+1. **Pick a way to sign it:** [SideStore](https://sidestore.io) (recommended; refreshes Dashology on the
+   iPhone by itself), [AltStore](https://altstore.io) (refreshes it while AltServer runs on your computer)
+   or [Sideloadly](https://sideloadly.io) (installs it from a computer, again every 7 days).
+2. **Add Dashology:** in SideStore or AltStore add the source `https://dashology.vercel.app/altstore.json`
+   and install it from there, so updates show up; or download the IPA from the
+   [releases](https://github.com/pavan-98/dashology-app/releases) (tagged `ios-v…`) and open it in one of them.
+3. **Turn on Developer Mode** (Settings → Privacy & Security) and trust your Apple ID (Settings →
+   General → VPN & Device Management).
+4. **Follow the welcome pages:** Bluetooth and location, then pair the bike with the dash's Bluetooth
+   pairing screen open. A backup from the Android app can be restored on the first page.
+
+**You need** an iPhone with iOS 18 or newer, a free Apple ID and a supported Kawasaki with its TFT dash.
+A free Apple ID signs an app for 7 days and at most 3 apps at a time (SideStore counts as one).
+
+**On the ride:** pick a destination in Navigate (search, a recent place, or press and hold the map), choose
+a route and tap Go. The turns go to the dash and can be spoken; the Live Activity shows the next turn on
+the Lock Screen. If you swipe Dashology away, open it again before the ride.
+
 ## This repository
 
 This repository holds Dashology's releases and its website, not the app's code:
 
-- [Releases](https://github.com/pavan-98/dashology-app/releases): the APK of each version, which the
-  website's download link and the app's updater read.
-- `changelog.json`: what changed in each version, shown by the app when it offers an update and by the
-  website.
+- [Releases](https://github.com/pavan-98/dashology-app/releases): the Android APK of each version (tagged
+  `v…`, the latest release) and the iPhone IPA (tagged `ios-v…`, never marked latest), which the website's
+  download links and the apps' updaters read.
+- `changelog.json` (Android) and `changelog-ios.json` (iPhone): what changed in each version of each app,
+  shown by the apps and by the website.
+- `altstore.json`: the source SideStore and AltStore install and update the iPhone app from.
 - `index.html`, `style.css`, `app.js`, `img/`, `fonts/`: the website, served by Vercel at
   [dashology.vercel.app](https://dashology.vercel.app) (`vercel.json` sends `/download` to the latest
-  release's APK).
+  APK, `/download/ios` to the newest IPA and `/ios` to the iPhone tabs).
 
-The releases and the changelog are published here by the app's release workflow.
+The releases, the changelogs and the AltStore source are published here by the apps' release workflow.
 
 ## Safety
 
 Dashology is a riding aid, not a safety system. Directions can be late, missing or wrong. Always ride by
 what you see on the road and keep your eyes on it. Use it at your own risk; there is no warranty.
 
-Not affiliated with or endorsed by Kawasaki or Google. Kawasaki, Rideology, Google Maps and the model
-names belong to their owners. Map data © OpenStreetMap contributors.
+Not affiliated with or endorsed by Kawasaki, Google or Apple. Kawasaki, Rideology, Google Maps, Apple
+Maps, iPhone and the model names belong to their owners. Map data © OpenStreetMap contributors.
 
 Dashology © 2026 Pavan Kalyan Neerukonda
