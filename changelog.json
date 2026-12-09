@@ -1,6 +1,13 @@
 {
   "versions": [
     {
+      "version": "1.0.5",
+      "changes": [
+        "Removing or changing your bike's photo now shows at once in Settings",
+        "Check my bike ticks ride recording once the check is done, not before it has found the bike"
+      ]
+    },
+    {
       "version": "1.0.4",
       "changes": [
         "Kilometres or miles, and °C or °F, in Settings → Look and units: they start as in your phone's country, and the dash's distance to the next turn follows",
