@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashology for iPhone: alpha</title>
+  <meta name="description" content="A test build of Dashology for iPhone, for riders who want to try it before the first release.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0E1013">
+  <link rel="canonical" href="https://dashology.vercel.app/alpha">
+  <meta property="og:site_name" content="Dashology">
+  <meta property="og:title" content="Dashology for iPhone: alpha">
+  <meta property="og:description" content="Turn-by-turn directions on your Kawasaki's TFT dash, rides recorded with the bike's own data, and a logbook for the bike. For Android and iPhone.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dashology.vercel.app/alpha">
+  <meta property="og:image" content="https://dashology.vercel.app/img/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dashology: Google Maps turns, on your dash. The app's Home with a Kawasaki Z900 and the next turn.">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dashology for iPhone: alpha">
+  <meta name="twitter:description" content="Turn-by-turn directions on your Kawasaki's TFT dash, rides recorded with the bike's own data, and a logbook for the bike. For Android and iPhone.">
+  <meta name="twitter:image" content="https://dashology.vercel.app/img/og.jpg">
+  <meta name="twitter:image:alt" content="Dashology: Google Maps turns, on your dash.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space_grotesk_bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter_regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body data-page="alpha">
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/" aria-label="Dashology, home">
+        <img src="/icon.svg" alt="" width="32" height="32">
+        <span class="word">Dash<b>ology</b></span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#install">Install</a>
+        <a href="#update">Update</a>
+        <a href="#report">Report a problem</a>
+        <a href="#changelog">Changelog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero update-hero" id="download">
+      <div class="wrap update-grid">
+        <div>
+          <p class="eyebrow">Alpha · for testers</p>
+          <h1>Dashology for iPhone, <span class="accent">alpha.</span></h1>
+          <p class="lead">A test build ahead of the first release, for riders who want to try it on their bike.
+            Thank you for testing: what you find decides what gets fixed first.</p>
+          <div class="callout">
+            <h3>This is an alpha</h3>
+            <ul>
+              <li>Things can break or change between builds, and directions can be late or wrong: ride by what you
+                see on the road.</li>
+              <li>The app doesn't tell you about a new alpha. Come back to this page for the newest one, and install
+                it over the one you have.</li>
+              <li>Something not right? <a href="#report">Tell us below</a>; it takes a minute.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="platform-card update-card" id="alpha-card">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 12.6c0-1.7 1-2.9 2.2-3.5-.9-1.3-2.3-2-3.7-2-1.3 0-2 .6-2.9.6-1 0-1.8-.6-3-.6C6.2 7.1 4.5 9 4.5 11.9c0 3.9 2.7 8.6 4.6 8.6.9 0 1.6-.6 2.8-.6s1.8.6 2.8.6c1.4 0 3.2-2.6 3.9-4.6-1.8-.7-3-2.2-3-3.3z"/><path d="M12 6.9c-.1-1.9 1.2-3.6 3.1-3.9.2 1.9-1.2 3.7-3.1 3.9z"/></svg><span id="alpha-title">The newest alpha</span><span class="tag soon">Alpha</span></h3>
+          <p>For iOS 18 or newer. Signed by you, with your own Apple ID.</p>
+          <a class="button" id="alpha-download" href="/download/ios-alpha">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+            <span id="alpha-label">Download the alpha</span>
+          </a>
+          <p class="meta" id="alpha-meta">Free · Installs over the Dashology you have</p>
+          <p class="meta sha" id="alpha-sha" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="band">
+      <div class="wrap">
+        <h2>Install</h2>
+        <p class="sub">Dashology isn't on the App Store. An iPhone runs such an app once it is signed with an
+          Apple ID: a free one will do, and a signing app (SideStore, AltStore or Sideloadly) signs Dashology with
+          yours. You need a computer once, for the first install. Plan about 30 minutes.</p>
+        <div class="install">
+          <ol class="steps">
+            <li>
+              <h3>Get ready</h3>
+              <ul class="ticks">
+                <li>An iPhone with iOS 18 or newer, with a passcode, on Wi-Fi.</li>
+                <li>A computer for the first install: Windows, a Mac or Linux, and the iPhone's cable.</li>
+                <li>A free Apple ID. Your own works; some riders make a second one just for this.</li>
+                <li>On Windows: iTunes and iCloud <strong>from Apple's website</strong>
+                  (<a href="https://www.apple.com/itunes/" rel="noopener noreferrer">apple.com/itunes</a>), not the
+                  Microsoft Store versions, which AltStore and Sideloadly can't use.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Put a signing app on the iPhone</h3>
+              <p>Pick one. SideStore is the one to choose unless you keep a computer on at home: after the first
+                install it needs no computer again.</p>
+              <div class="methods">
+                <details class="method" open>
+                  <summary><span class="v">SideStore</span><span class="tag">Recommended</span><span class="n">Refreshes on the iPhone, no computer after setup</span></summary>
+                  <ol>
+                    <li>On the iPhone, install <strong>LocalDevVPN</strong> from the
+                      <a href="https://apps.apple.com/app/localdevvpn/id6755608044" rel="noopener noreferrer">App Store</a>,
+                      open it and tap <strong>Connect</strong>; allow the VPN configuration with your passcode. It is how
+                      SideStore reaches the iPhone itself to sign apps without a computer.</li>
+                    <li>On the computer, install <a href="https://iloader.app" rel="noopener noreferrer">iloader</a>
+                      (Windows needs iTunes first; Linux needs usbmuxd).</li>
+                    <li>Plug the iPhone in, unlock it and tap <strong>Trust</strong> on <em>Trust This Computer?</em>,
+                      then enter your passcode.</li>
+                    <li>In iloader, sign in with your Apple ID, pick your iPhone and choose
+                      <strong>Install SideStore (Stable)</strong>. iloader also puts the <em>pairing file</em> on the
+                      iPhone, which SideStore uses to sign apps on its own later.</li>
+                  </ol>
+                  <p>Full guide: <a href="https://docs.sidestore.io/docs/installation/prerequisites" rel="noopener noreferrer">docs.sidestore.io</a>.</p>
+                </details>
+                <details class="method">
+                  <summary><span class="v">AltStore</span><span class="n">Refreshes while AltServer runs on your computer, on the same Wi-Fi</span></summary>
+                  <ol>
+                    <li>On the computer, install <strong>AltServer</strong> from
+                      <a href="https://altstore.io" rel="noopener noreferrer">altstore.io</a> (on Windows, start it with
+                      <em>Run as administrator</em> and allow it on private networks).</li>
+                    <li>Plug the iPhone in, unlock it and tap <strong>Trust</strong>. Turn on Wi-Fi sync, so it can
+                      refresh without the cable: in Finder (Mac) <em>Show this iPhone when on Wi-Fi</em>, in iTunes
+                      (Windows) <em>Sync with this iPhone over Wi-Fi</em>.</li>
+                    <li>Click AltServer's icon (menu bar or taskbar) → <strong>Install AltStore</strong> → your iPhone,
+                      and sign in with your Apple ID.</li>
+                    <li>Let AltServer start with the computer and keep it running: that's what refreshes your apps.</li>
+                  </ol>
+                  <p>Full guide: <a href="https://faq.altstore.io" rel="noopener noreferrer">faq.altstore.io</a>.</p>
+                </details>
+                <details class="method">
+                  <summary><span class="v">Sideloadly</span><span class="n">Installs Dashology straight from your computer</span></summary>
+                  <ol>
+                    <li>Install <a href="https://sideloadly.io" rel="noopener noreferrer">Sideloadly</a> on the computer
+                      (on a Mac it uses the Mail app; allow it when asked).</li>
+                    <li>Download <a href="/download/ios" data-download-ios>Dashology's IPA</a> on the computer.</li>
+                    <li>Plug the iPhone in and tap <strong>Trust</strong>. Drag the IPA onto Sideloadly, enter your Apple
+                      ID, tick <strong>automatically refresh</strong> and start. Then go on with steps 3 and 4; step 5 is
+                      done.</li>
+                  </ol>
+                  <p>Full guide: <a href="https://sideloadly.io/faq" rel="noopener noreferrer">sideloadly.io</a>.</p>
+                </details>
+              </div>
+            </li>
+            <li>
+              <h3>Turn on Developer Mode</h3>
+              <p><strong>The switch only shows up now</strong>, once an app signed with your Apple ID is on the
+                iPhone: before that, Settings has no Developer Mode at all. Go to Settings → <strong>Privacy &amp;
+                Security</strong>, scroll to the bottom → <strong>Developer Mode</strong> → on →
+                <strong>Restart</strong>. After the restart, unlock the iPhone, tap <strong>Turn On</strong> and
+                enter your passcode.</p>
+              <p>Still not there? Try to open SideStore (or AltStore): iOS says <em>Developer Mode Required</em>, and
+                the switch appears.</p>
+            </li>
+            <li>
+              <h3>Trust your Apple ID</h3>
+              <p>If opening the app says <em>Untrusted Developer</em>: Settings → General → <strong>VPN &amp; Device
+                Management</strong> → under <em>Developer App</em>, your Apple ID → <strong>Trust</strong> →
+                <strong>Trust</strong>. You do this once per Apple ID; Dashology is then trusted too.</p>
+            </li>
+            <li>
+              <h3>Add Dashology</h3>
+              <p><strong>SideStore:</strong> connect LocalDevVPN, open SideStore and sign in with the same Apple ID. If
+                it asks for the pairing file, pick <em>ALTPairingFile.mobiledevicepairing</em> under On My iPhone →
+                SideStore. In <strong>My Apps</strong>, tap the <strong>7 DAYS</strong> button next to SideStore once,
+                to finish its setup. <strong>AltStore:</strong> open it and sign in with the same Apple ID.</p>
+              <p>Then, on the iPhone, download the alpha with the button at the top of this page (Safari saves it to
+                Files → Downloads), and in SideStore or AltStore go to My Apps → <strong>+</strong> → pick it.
+                <strong>Sideloadly:</strong> download it on the computer and drop it on Sideloadly.</p>
+              <p>Dashology comes with its Live Activity, which counts as a second app ID. If you're asked whether to
+                keep the app's extensions, keep them, or the Live Activity won't be there.</p>
+            </li>
+            <li>
+              <h3>Open Dashology</h3>
+              <p>Follow the welcome pages: allow Bluetooth and location, switch the bike on, open the Bluetooth pairing
+                screen in the dash's settings and allow the pairing iOS asks for. A backup from the Android app can be
+                restored on the first page.</p>
+            </li>
+          </ol>
+          <aside class="needs">
+            <h3>Good to know</h3>
+            <ul>
+              <li>Signed with a free Apple ID, an app runs for <strong>7 days</strong>; the signing app refreshes it
+                before then.</li>
+              <li>A free Apple ID runs at most <strong>3 such apps</strong> at a time, SideStore or AltStore counting
+                as one.</li>
+              <li>And it makes at most <strong>10 app IDs a week</strong>; Dashology uses 2 (the app and its Live
+                Activity). Refreshing and updating use no new ones.</li>
+              <li>Refreshing and updating keep your rides, logbook and settings. Deleting the app deletes them: keep a
+                backup (Settings → Backup in Dashology).</li>
+            </ul>
+            <h3>Every 7 days: refresh</h3>
+            <p><strong>SideStore</strong> refreshes in the background when LocalDevVPN is connected on Wi-Fi. To be
+              sure, open SideStore every few days, connect LocalDevVPN and tap <strong>Refresh All</strong> in My Apps
+              (or the days counter next to an app).</p>
+            <p><strong>AltStore</strong> refreshes in the background while AltServer runs on your computer on the
+              same Wi-Fi; Refresh All in My Apps does it now.</p>
+            <p><strong>Sideloadly</strong> refreshes it when the computer is on, with Sideloadly running and the
+              iPhone on the same Wi-Fi (or plugged in).</p>
+            <p>Missed it? Dashology won't open, but nothing is lost: refresh it, and it opens as before.</p>
+            <p><a href="/#iphone">The full guide, with troubleshooting</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="update">
+      <div class="wrap">
+        <h2>Update to a newer alpha</h2>
+        <p class="sub">Download the newest alpha from the top of this page and install it over the one you have,
+          with the same signing app and Apple ID. Your rides, logbook, settings and the pairing with the bike stay.
+          Never delete Dashology to update it.</p>
+        <div class="install">
+          <div>
+            <div class="methods">
+                <details class="method" open>
+                  <summary><span class="v">SideStore</span><span class="n">On the iPhone, no computer</span></summary>
+                  <ol>
+                    <li>Be on Wi-Fi. Open <strong>LocalDevVPN</strong> and tap <strong>Connect</strong>.</li>
+                    <li>Open SideStore and go to <strong>My Apps</strong>.</li>
+                    <li>Tap <strong>+</strong> (top left) and pick the new alpha in Downloads. SideStore signs it and
+                      installs it over Dashology.</li>
+                    <li>If it asks about the app's extensions, keep them: that's the Live Activity.</li>
+                  </ol>
+                </details>
+                <details class="method">
+                  <summary><span class="v">AltStore</span><span class="n">On the iPhone, with AltServer running on your computer</span></summary>
+                  <ol>
+                    <li>Start AltServer on the computer, with the iPhone on the same Wi-Fi (or plugged in).</li>
+                    <li>Open AltStore and go to <strong>My Apps</strong>.</li>
+                    <li>Tap <strong>+</strong> (top left) and pick the new alpha in Downloads.</li>
+                    <li>If it asks about the app's extensions, keep them: that's the Live Activity.</li>
+                  </ol>
+                </details>
+                <details class="method">
+                  <summary><span class="v">Sideloadly</span><span class="n">From your computer</span></summary>
+                  <ol>
+                    <li>Plug the iPhone in (or have it on the same Wi-Fi, with Wi-Fi sync on) and unlock it.</li>
+                    <li>Open Sideloadly and drop the new IPA on it.</li>
+                    <li>Enter the same Apple ID as before and click <strong>Start</strong>. The new version replaces the
+                      old one.</li>
+                  </ol>
+                </details>
+              </div>
+          </div>
+          <aside class="needs">
+            <h3>Good to know</h3>
+            <ul>
+              <li>Use the <strong>same Apple ID</strong>: with another one, iOS sees a different app, and it starts
+                empty.</li>
+              <li>An update uses no new app IDs, and its 7 days start again from the update.</li>
+              <li>Settings → About in Dashology shows the build you have.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="report" class="band">
+      <div class="wrap">
+        <h2>Report a problem or an idea</h2>
+        <p class="sub">What went wrong, what felt odd, what you'd like. The more you say about what you did and
+          what you saw, the quicker it gets fixed.</p>
+        <form class="feedback" data-form="alpha-release" novalidate>
+          <fieldset class="chips">
+            <legend>What is it about?</legend>
+            <label><input type="radio" name="kind" value="problem" checked><span>A problem</span></label>
+            <label><input type="radio" name="kind" value="idea"><span>An idea</span></label>
+            <label><input type="radio" name="kind" value="other"><span>Something else</span></label>
+          </fieldset>
+          <label class="field">
+            <span>What happened?</span>
+            <textarea name="message" rows="6" maxlength="4000" required
+              placeholder="For example: on the way home the dash showed a left arrow where the road went right, about 2 km after I started navigating."></textarea>
+          </label>
+          <div class="field-row">
+            <label class="field"><span>iPhone and iOS version <em>(optional)</em></span>
+              <input name="device" maxlength="120" placeholder="iPhone 15, iOS 18.4"></label>
+            <label class="field"><span>Bike <em>(optional)</em></span>
+              <input name="bike" maxlength="120" placeholder="Z900 2025"></label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span>Alpha build</span>
+              <input name="build" maxlength="60" data-build></label>
+            <label class="field"><span>How to reach you <em>(optional)</em></span>
+              <input name="contact" maxlength="160" placeholder="Email, Telegram or WhatsApp, for questions"></label>
+          </div>
+          <label class="trap" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="meta">Sent to Dashology's storage on Vercel, read only by the developer. Nothing else about you is
+            kept. Don't include anything private.</p>
+          <button class="button" type="submit">Send</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="changelog">
+      <div class="wrap">
+        <h2>Changelog</h2>
+        <p class="sub">What each alpha changed.</p>
+        <div class="versions" id="versions-alpha">
+          <p class="sub">Loading the changelog…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="safety"><strong>Safety:</strong> Dashology is a riding aid, not a safety system. Directions can
+        be late, missing or wrong. Always ride by what you see on the road and keep your eyes on it. Use it at
+        your own risk; there is no warranty.</p>
+      <p>Not affiliated with or endorsed by Kawasaki, Google or Apple. Kawasaki, Rideology, Google Maps, Apple Maps,
+        iPhone and the model names belong to their owners. Map data © OpenStreetMap contributors.</p>
+      <p>© 2026 Pavan Kalyan Neerukonda</p>
+    </div>
+  </footer>
+</body>
+</html>

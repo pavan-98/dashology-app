@@ -43,6 +43,7 @@
         <a href="#install">Install</a>
         <a href="#ride">On the ride</a>
         <a href="#changelog">Changelog</a>
+        <a href="#feedback">Ideas</a>
       </nav>
     </div>
   </header>
@@ -640,7 +641,47 @@
       </div>
     </section>
 
-    <section id="share" class="band">
+    <section id="feedback" class="band">
+      <div class="wrap">
+        <h2>Ideas and feedback</h2>
+        <p class="sub">What would make Dashology better for you? Something that could work better, or a feature you
+          miss. Every message is read, and ideas that help every rider go on the list.</p>
+        <form class="feedback" data-form="feedback" novalidate>
+          <div class="field-row">
+            <fieldset class="chips">
+              <legend>What is it?</legend>
+              <label><input type="radio" name="kind" value="improvement" checked><span>An improvement</span></label>
+              <label><input type="radio" name="kind" value="feature"><span>A new feature</span></label>
+              <label><input type="radio" name="kind" value="other"><span>Something else</span></label>
+            </fieldset>
+            <fieldset class="chips">
+              <legend>For which app?</legend>
+              <label><input type="radio" name="app" value="android"><span>Android</span></label>
+              <label><input type="radio" name="app" value="iphone"><span>iPhone</span></label>
+              <label><input type="radio" name="app" value="both" checked><span>Both</span></label>
+            </fieldset>
+          </div>
+          <label class="field">
+            <span>Your idea</span>
+            <textarea name="message" rows="5" maxlength="4000" required
+              placeholder="For example: show the fuel range on the dash when it drops below 50 km."></textarea>
+          </label>
+          <div class="field-row">
+            <label class="field"><span>Bike <em>(optional)</em></span>
+              <input name="bike" maxlength="120" placeholder="Z900 2025"></label>
+            <label class="field"><span>How to reach you <em>(optional)</em></span>
+              <input name="contact" maxlength="160" placeholder="Email, if you'd like a reply"></label>
+          </div>
+          <label class="trap" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="meta">Sent to Dashology's storage on Vercel, read only by the developer. Nothing else about you is
+            kept.</p>
+          <button class="button" type="submit">Send</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="share">
       <div class="wrap share">
         <div>
           <h2>Know a rider with a Kawasaki?</h2>

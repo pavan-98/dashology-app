@@ -10,7 +10,10 @@
 // /download/ios.
 // The iPhone update page (/ios-update, where the app's update sheet leads) shows the newest IPA from
 // altstore.json and, below the steps, changelog-ios.json; until the first iPhone release, "Coming soon".
-// Test builds before the first release are not offered anywhere on the site.
+// The alpha page (/alpha, shared with testers, linked from nowhere) offers the newest test build from
+// alpha/alpha.json. The test builds' changes also show, without a download, in the iPhone changelogs of
+// the home and update pages, so everyone sees what's in the works.
+// The feedback forms post to /api/feedback, which keeps each message in a private Vercel Blob store.
 "use strict";
 
 const REPO = "pavan-98/dashology-app";
@@ -174,7 +177,8 @@ function showChangelog(box, versions, latest, file) {
   const first = versions[0];
   const header = el("header", {}, el("h3", {}, `Version ${first.version}`));
   if (latest && first.version === latest.version) {
-    header.append(el("span", { class: "tag" }, "Latest"), el("span", { class: "when" }, date(latest.published)));
+    header.append(el("span", { class: latest.tag ? "tag soon" : "tag" }, latest.tag || "Latest"),
+      el("span", { class: "when" }, date(latest.published)));
   } else if (latest === null || (latest && first.version !== latest.version)) {
     header.append(el("span", { class: "tag soon" }, "Coming soon"));
   }
@@ -202,7 +206,37 @@ function showChangelog(box, versions, latest, file) {
         el("summary", {}, el("span", { class: "v" }, `Version ${v.version}`), el("span", { class: "n" }, changes(v.changes.length))),
         list(v)))));
   }
-  box.append(el("p", { class: "meta" }, el("a", { href: file }, "The changelog as a file")));
+  if (file) box.append(el("p", { class: "meta" }, el("a", { href: file }, "The changelog as a file")));
+}
+
+// the test builds, newest first, as changelog entries
+function alphaVersions(alpha) {
+  return ((alpha && alpha.builds) || []).map((b) => ({ version: b.name, changes: b.changes || [], date: b.date }));
+}
+
+// the iPhone's changelog on the home and update pages: the test builds (while there are any) above the
+// releases
+async function showIosChangelog(box, latest) {
+  const [versions, alpha] = await Promise.all([json("/changelog-ios.json"), json("/alpha/alpha.json")]);
+  const builds = alphaVersions(alpha);
+  const released = versions && versions.versions && versions.versions.length ? versions.versions : null;
+  box.replaceChildren();
+  if (builds.length) {
+    const part = el("div", { class: "versions" });
+    showChangelog(part, builds, { version: builds[0].version, published: builds[0].date, tag: "In testing" }, null);
+    box.append(el("p", { class: "meta lead-in" }, released
+      ? "In testing for the next version:"
+      : "The first iPhone version is in testing. What the test builds changed so far:"), part);
+  }
+  if (released) {
+    const part = el("div", { class: "versions" });
+    showChangelog(part, released, latest, "/changelog-ios.json");
+    box.append(part);
+  } else if (!builds.length) {
+    box.append(el("p", { class: "sub" }, versions === null
+      ? "The first iPhone version is on its way; its changes will show here."
+      : "The changelog couldn't be loaded."));
+  }
 }
 
 // --- sharing: the phone's own share sheet where the browser has one, and copying the link
@@ -234,7 +268,7 @@ function setUpSharing() {
 // --- the iPhone update page: the newest version from altstore.json, its changelog below the steps
 
 async function setUpIosUpdate() {
-  const [source, versions] = await Promise.all([json("/altstore.json"), json("/changelog-ios.json")]);
+  const source = await json("/altstore.json");
   const newest = source && (((source.apps || [])[0] || {}).versions || [])[0];
   const button = document.getElementById("update-download");
   const label = document.getElementById("update-label");
@@ -256,31 +290,95 @@ async function setUpIosUpdate() {
     comingSoon(button, label, meta, "The first iPhone version is on its way.");
   }
 
-  const box = document.getElementById("versions-update");
-  if (versions === null) {
-    box.replaceChildren(el("p", { class: "sub" }, "The first iPhone version is on its way; its changes will show here."));
+  await showIosChangelog(document.getElementById("versions-update"), latest);
+}
+
+// --- the alpha page: the newest test build, and the test builds' changes
+
+async function setUpAlpha() {
+  const alpha = await json("/alpha/alpha.json");
+  const builds = (alpha && alpha.builds) || [];
+  const build = builds.find((b) => b.file);
+  if (build) {
+    document.getElementById("alpha-title").textContent = `Dashology ${build.name}`;
+    document.getElementById("alpha-download").href = build.file;
+    document.getElementById("alpha-label").textContent = `Download ${build.name}`;
+    const size = build.size ? `${megabytes(build.size)} · ` : "";
+    document.getElementById("alpha-meta").textContent = `${size}Built ${date(build.date)} · Installs over the Dashology you have`;
+    if (build.sha256) {
+      const sha = document.getElementById("alpha-sha");
+      sha.hidden = false;
+      sha.replaceChildren("SHA-256 ", el("code", {}, build.sha256));
+    }
+    for (const input of document.querySelectorAll("[data-build]")) if (!input.value) input.value = build.name;
+  }
+  const versions = alphaVersions(alpha);
+  const box = document.getElementById("versions-alpha");
+  if (versions.length) {
+    showChangelog(box, versions, { version: versions[0].version, published: versions[0].date, tag: "Newest" }, null);
   } else {
-    showChangelog(box, versions && versions.versions, latest, "/changelog-ios.json");
+    showChangelog(box, null);
+  }
+}
+
+// --- feedback forms
+
+function setUpForms() {
+  for (const form of document.querySelectorAll("form.feedback")) {
+    const status = form.querySelector(".form-status");
+    const button = form.querySelector("button[type=submit]");
+    const say = (text, kind) => {
+      status.textContent = text;
+      status.className = `form-status ${kind || ""}`;
+    };
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      data.form = form.dataset.form;
+      if (!data.message || data.message.trim().length < 3) {
+        say("Please write a few words first.", "error");
+        form.querySelector("textarea").focus();
+        return;
+      }
+      button.disabled = true;
+      say("Sending…");
+      try {
+        const res = await fetch("/api/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const answer = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(answer.error || "It couldn't be sent.");
+        const build = form.querySelector("[data-build]");
+        const kept = build ? build.value : "";
+        form.reset();
+        if (build) build.value = kept;
+        say("Thank you, it's on its way to the developer.", "ok");
+      } catch (err) {
+        say(`${err.message || "It couldn't be sent."} Please try again in a moment.`, "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
   }
 }
 
 setUpSharing();
 setUpTabs();
+setUpForms();
 
-if (document.body.dataset.page === "ios-update") setUpIosUpdate();
-else (async () => {
+const PAGE = document.body.dataset.page || "home";
+if (PAGE === "ios-update") setUpIosUpdate();
+if (PAGE === "alpha") setUpAlpha();
+
+if (PAGE === "home") (async () => {
   const [release, versions] = await Promise.all([latestRelease(), json("/changelog.json")]);
   const latest = showRelease(release);
   showChangelog(document.getElementById("versions"), versions && versions.versions, latest, "/changelog.json");
 })();
 
-if (document.body.dataset.page !== "ios-update") (async () => {
-  const [source, versions] = await Promise.all([json("/altstore.json"), json("/changelog-ios.json")]);
-  const latest = showIosRelease(source);
-  const box = document.getElementById("versions-ios");
-  if (versions === null) {
-    box.replaceChildren(el("p", { class: "sub" }, "The first iPhone version is on its way; its changes will show here."));
-  } else {
-    showChangelog(box, versions && versions.versions, latest, "/changelog-ios.json");
-  }
+if (PAGE === "home") (async () => {
+  const latest = showIosRelease(await json("/altstore.json"));
+  await showIosChangelog(document.getElementById("versions-ios"), latest);
 })();

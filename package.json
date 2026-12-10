@@ -1,0 +1,9 @@
+{
+  "name": "dashology-website",
+  "private": true,
+  "type": "module",
+  "description": "Dashology's website: static pages, and api/feedback.js for its forms.",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

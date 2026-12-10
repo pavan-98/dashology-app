@@ -1,0 +1,29 @@
+{
+  "builds": [
+    {
+      "name": "1.0.0 alpha 2",
+      "version": "1.0.0",
+      "build": 10000,
+      "date": "2026-12-10T03:53:00Z",
+      "file": "/alpha/Dashology-ios-1.0.0-alpha.2.ipa",
+      "size": 3628157,
+      "sha256": "1cb8cbde44d1826c923c05cb939b76ffd6710a66b26c4d02074eeddd5b09b030",
+      "changes": [
+        "When a new version is out, tapping the banner on Home (or in Settings → About) shows what's new, with Update and Close",
+        "Update opens the website's update page: the new version, how to install it over the one you have, and the changelog"
+      ]
+    },
+    {
+      "name": "1.0.0 alpha",
+      "version": "1.0.0",
+      "build": 10000,
+      "date": "2026-12-09T12:00:00Z",
+      "changes": [
+        "The first test build of Dashology for iPhone",
+        "Plan a route with Apple Maps and each turn shows on your Kawasaki's dash, also with the phone locked",
+        "A Live Activity on the Lock Screen and in the Dynamic Island: the next turn, the bike's range and the ride you are recording",
+        "Rides recorded with the bike's own data, share cards, the bike's values and settings, the logbook, and backups shared with the Android app"
+      ]
+    }
+  ]
+}
