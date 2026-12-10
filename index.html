@@ -29,6 +29,133 @@
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
   <script src="/_vercel/insights/script.js" defer></script>
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Dashology",
+    "url": "https://dashology.vercel.app/",
+    "description": "Turn-by-turn directions on your Kawasaki's TFT dash, rides recorded with the bike's own data, and a logbook for the bike. For Android and iPhone."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Dashology",
+    "operatingSystem": "Android 13 or newer",
+    "applicationCategory": "TravelApplication",
+    "url": "https://dashology.vercel.app/",
+    "downloadUrl": "https://dashology.vercel.app/download",
+    "description": "Google Maps' turn-by-turn directions on the TFT dash of Kawasaki motorcycles, ride recording with the bike's own data, the bike's settings and a logbook of refuels, battery and maintenance. Works without Rideology or a Kawasaki account.",
+    "image": "https://dashology.vercel.app/img/og.jpg",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Pavan Kalyan Neerukonda"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Dashology for iPhone",
+    "operatingSystem": "iOS 18 or newer",
+    "applicationCategory": "TravelApplication",
+    "url": "https://dashology.vercel.app/#iphone",
+    "description": "Apple Maps directions planned in the app and shown on the TFT dash of Kawasaki motorcycles, with a Live Activity, ride recording and the bike's data. In testing; signed with your own free Apple ID.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Pavan Kalyan Neerukonda"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is Dashology?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A free app for Android and iPhone that puts turn-by-turn directions on the TFT dash of Kawasaki motorcycles over Bluetooth. It also records rides with the bike's own data, shows and changes the bike's settings, and keeps a logbook of refuels, the battery and maintenance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which Kawasaki motorcycles does it work with?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Directions show on the Z900 and Z900 SE (2025 and newer), the Z1100 and Z1100 SE (2026 and newer) and the Ninja ZX-10R and ZX-10RR (2026 and newer): any Kawasaki whose dash shows Rideology's turn-by-turn navigation. The Z500, Ninja 500, KLX230, KLE500, KLX300 and KLE650 send their data, and directions on them are not confirmed yet. The Z900RS and the older Rideology bikes of 2019 to 2024 are not supported."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need Rideology or a Kawasaki account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Dashology talks to the dash directly, without Rideology and without any account."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work with Google Maps?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On Android, yes: Dashology shows the next turn of Google Maps' navigation on the dash. Waze can't be read. On iPhone, apps can't read Google Maps, so Dashology plans the route itself with Apple Maps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there an iPhone version?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, it is in testing, and the first version is on its way. Apple's App Store isn't planned: you sign the app with your own free Apple ID through SideStore, AltStore or Sideloadly, and the website explains each step."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Dashology free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Download it from this website and use it for free, with no account and no advertising."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where does my data go?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It stays on your phone: rides, the bike's data and the logbook. On Android the map pictures under a ride come from OpenStreetMap, and you can switch them off; on iPhone a destination you search for goes to Apple Maps to plan the route. A backup goes only where you choose, such as Google Drive or iCloud Drive."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why isn't it on the Play Store?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dashology is installed from the APK on this website, and it updates itself when a new version is out."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is Dashology made by Kawasaki?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Dashology is an independent app, not affiliated with or endorsed by Kawasaki, Google or Apple."
+        }
+      }
+    ]
+  }
+]
+  </script>
 </head>
 <body>
   <header class="top">
@@ -44,6 +171,7 @@
         <a href="#install">Install</a>
         <a href="#ride">On the ride</a>
         <a href="#changelog">Changelog</a>
+        <a href="#faq">FAQ</a>
         <a href="#feedback">Ideas</a>
       </nav>
     </div>
@@ -638,6 +766,50 @@
             <p class="sub">Loading the changelog…</p>
           </div>
           <p class="meta"><a href="/ios-update">How to update Dashology on your iPhone</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <div class="faq history">
+            <details>
+              <summary><span class="v">What is Dashology?</span></summary>
+              <p>A free app for Android and iPhone that puts turn-by-turn directions on the TFT dash of Kawasaki motorcycles over Bluetooth. It also records rides with the bike's own data, shows and changes the bike's settings, and keeps a logbook of refuels, the battery and maintenance.</p>
+            </details>
+            <details>
+              <summary><span class="v">Which Kawasaki motorcycles does it work with?</span></summary>
+              <p>Directions show on the Z900 and Z900 SE (2025 and newer), the Z1100 and Z1100 SE (2026 and newer) and the Ninja ZX-10R and ZX-10RR (2026 and newer): any Kawasaki whose dash shows Rideology's turn-by-turn navigation. The Z500, Ninja 500, KLX230, KLE500, KLX300 and KLE650 send their data, and directions on them are not confirmed yet. The Z900RS and the older Rideology bikes of 2019 to 2024 are not supported.</p>
+            </details>
+            <details>
+              <summary><span class="v">Do I need Rideology or a Kawasaki account?</span></summary>
+              <p>No. Dashology talks to the dash directly, without Rideology and without any account.</p>
+            </details>
+            <details>
+              <summary><span class="v">Does it work with Google Maps?</span></summary>
+              <p>On Android, yes: Dashology shows the next turn of Google Maps' navigation on the dash. Waze can't be read. On iPhone, apps can't read Google Maps, so Dashology plans the route itself with Apple Maps.</p>
+            </details>
+            <details>
+              <summary><span class="v">Is there an iPhone version?</span></summary>
+              <p>Yes, it is in testing, and the first version is on its way. Apple's App Store isn't planned: you sign the app with your own free Apple ID through SideStore, AltStore or Sideloadly, and the website explains each step.</p>
+            </details>
+            <details>
+              <summary><span class="v">Is Dashology free?</span></summary>
+              <p>Yes. Download it from this website and use it for free, with no account and no advertising.</p>
+            </details>
+            <details>
+              <summary><span class="v">Where does my data go?</span></summary>
+              <p>It stays on your phone: rides, the bike's data and the logbook. On Android the map pictures under a ride come from OpenStreetMap, and you can switch them off; on iPhone a destination you search for goes to Apple Maps to plan the route. A backup goes only where you choose, such as Google Drive or iCloud Drive.</p>
+            </details>
+            <details>
+              <summary><span class="v">Why isn't it on the Play Store?</span></summary>
+              <p>Dashology is installed from the APK on this website, and it updates itself when a new version is out.</p>
+            </details>
+            <details>
+              <summary><span class="v">Is Dashology made by Kawasaki?</span></summary>
+              <p>No. Dashology is an independent app, not affiliated with or endorsed by Kawasaki, Google or Apple.</p>
+            </details>
         </div>
       </div>
     </section>

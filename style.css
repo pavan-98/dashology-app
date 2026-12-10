@@ -282,6 +282,14 @@ code { font-size: 0.86em; color: var(--ink-2); background: var(--surface-2); pad
 .form-status.error { color: var(--amber); }
 .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
+/* questions on the home page, and the 404 page's ways back */
+.faq { max-width: 860px; }
+.faq details > p { padding: 0 22px 16px; color: var(--ink-3); font-size: 0.95rem; }
+.notfound { min-height: 60vh; }
+.notfound-links { margin-top: 8px; }
+a.card { color: inherit; text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
+a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
 /* the app's screens: a phone with a thin bezel */
 .phone {
   border-radius: 34px; padding: 7px; background: #1B1E23;

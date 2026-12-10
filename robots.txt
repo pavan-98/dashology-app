@@ -1,0 +1,6 @@
+# Dashology's website: everyone is welcome, search engines and AI assistants alike.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://dashology.vercel.app/sitemap.xml

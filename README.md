@@ -189,6 +189,11 @@ This repository holds Dashology's releases and its website, not the app's code:
   changes; `alpha/alpha.json` lists the builds (newest first, only the newest with its file), and
   `/download/ios-alpha` serves the newest. The builds' changes also show, without a download, in the
   iPhone changelog on the home and update pages.
+- `404.html`: the page for addresses that don't exist.
+- For search engines and AI assistants: `robots.txt` (everyone may read the site, `/api/` excepted),
+  `sitemap.xml` (the home and update pages), `llms.txt` (the facts about Dashology in plain text, for
+  AI assistants), and structured data in `index.html` (the apps and the questions, schema.org JSON-LD)
+  next to its visible "Questions" section. The alpha page and the API answer with `noindex`.
 - Visits are counted with Vercel Web Analytics (Vercel → the project → Analytics): each page loads
   `/_vercel/insights/script.js`; no cookies. The footer says so.
 - `api/feedback.js` (with `package.json`): the forms (ideas and feedback on the home page, problems on the
