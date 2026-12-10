@@ -1,13 +1,24 @@
 {
   "builds": [
     {
+      "name": "1.0.0 alpha 3",
+      "version": "1.0.0",
+      "build": 10000,
+      "date": "2026-12-10T05:21:00Z",
+      "file": "/alpha/Dashology-ios-1.0.0-alpha.3.ipa",
+      "size": 3699221,
+      "sha256": "c02d71daf3cd19ae3bf6ee6a5393d9a9a6befbffc7a207bc58ff23eac63a5530",
+      "changes": [
+        "Save a route while you have signal (Save, next to Go) and ride it later without any: Navigate → Saved routes",
+        "With no signal, leaving the route no longer leaves the dash blank: it points you back to the route with the distance, until a new route can be had",
+        "Navigate says when the phone has no internet, and what still works"
+      ]
+    },
+    {
       "name": "1.0.0 alpha 2",
       "version": "1.0.0",
       "build": 10000,
       "date": "2026-12-10T03:53:00Z",
-      "file": "/alpha/Dashology-ios-1.0.0-alpha.2.ipa",
-      "size": 3628157,
-      "sha256": "1cb8cbde44d1826c923c05cb939b76ffd6710a66b26c4d02074eeddd5b09b030",
       "changes": [
         "When a new version is out, tapping the banner on Home (or in Settings → About) shows what's new, with Update and Close",
         "Update opens the website's update page: the new version, how to install it over the one you have, and the changelog"
