@@ -20,7 +20,8 @@ Dashology is an app for Kawasakis with a TFT dash. It puts the next turn on the 
 with the bike's own data, and keeps a logbook of refuels, the battery and maintenance. It talks to the dash
 directly, without Rideology or a Kawasaki account.
 
-- **Android:** the arrows come from Google Maps' navigation. Installed from the APK; it updates itself.
+- **Android:** the arrows come from Google Maps' navigation, or from Dashology's own navigation on
+  offline maps (beta). Installed from the APK; it updates itself.
 - **iPhone:** Dashology plans the route itself with Apple Maps, with spoken turns and a Live Activity on
   the Lock Screen. Installed with your own free Apple ID through SideStore, AltStore or Sideloadly.
 
@@ -38,7 +39,8 @@ The two apps have their own versions and changelogs; rides and backups move betw
 ## What it does
 
 - 🧭 **Directions on the dash.** The arrow and the distance to the next turn, with roundabout exits and
-  highway ramps. On Android from Google Maps' navigation, counted down smoothly with your speed; on the
+  highway ramps. On Android from Google Maps' navigation, counted down smoothly with your speed, or from
+  Dashology's own navigation (beta) on maps downloaded once, with no mobile data on the ride; on the
   iPhone planned in the app with Apple Maps (search or drop a pin, pick a route, hear the turns if you
   like). Keep left or keep right: pick the side you ride on in Settings, so roundabouts turn the right way.
 - 🗺️ **Ride recording.** Once a second, the bike's own values with the phone's GPS track: a summary, the
@@ -68,13 +70,14 @@ The two apps have their own versions and changelogs; rides and backups move betw
 
 No account, no advertising, no analytics and no server of its own. Rides, the bike's data and the
 logbook stay on the phone. On Android, the map pictures under a ride's track come from OpenStreetMap, and
-you can switch them off; on the iPhone the maps are Apple's, and a destination you search for goes to
+you can switch them off; offline maps come from Geofabrik and place search from Android's or
+OpenStreetMap's, each only once you allow it; on the iPhone the maps are Apple's, and a destination you search for goes to
 Apple Maps to plan the route. Both apps check this site for new versions.
 
 ### What it doesn't do
 
-Offline maps, curve or speed camera warnings, or languages other than English. On Android, Google Maps
-plans the route (Waze can't be read: it doesn't put the next turn in its notification). On the iPhone,
+Curve or speed camera warnings, or languages other than English. On Android, Waze can't be read: it
+doesn't put the next turn in its notification. On the iPhone,
 apps can't read Google Maps, so Dashology plans the route with Apple Maps, and the dash shows no message
 icon.
 
@@ -122,7 +125,8 @@ the [changelog](https://dashology.vercel.app/#changelog).
 ## On the ride with Android
 
 The arrows come from Google Maps' navigation on your phone: Dashology passes Maps' next turn to the dash
-while Maps is navigating.
+while Maps is navigating. Or let Dashology navigate by itself (beta): download your region once in
+Navigate, pick where you're going and tap **Go**; its turns then take the dash.
 
 1. **Switch the bike on.** Dashology connects by itself, or tap **Start Dashology** on Home.
 2. **Start navigation in Google Maps** on the same phone: pick where you're going and tap **Start**.

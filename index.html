@@ -109,7 +109,7 @@
         "name": "Does it work with Google Maps?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Android, yes: Dashology shows the next turn of Google Maps' navigation on the dash. Waze can't be read. On iPhone, apps can't read Google Maps, so Dashology plans the route itself with Apple Maps."
+          "text": "On Android, yes: Dashology shows the next turn of Google Maps' navigation on the dash, or navigates by itself from offline maps (in beta). Waze can't be read. On iPhone, apps can't read Google Maps, so Dashology plans the route itself with Apple Maps."
         }
       },
       {
@@ -299,7 +299,8 @@
             <h3>Directions on the dash</h3>
             <p>The arrow and the distance to the next turn on the dash, with roundabout exits and highway
               ramps. <span class="platform">Android</span> from Google Maps' navigation, counted down smoothly with
-              your speed. <span class="platform">iPhone</span> planned in the app with Apple Maps: search or drop
+              your speed, or from Dashology's own navigation (beta) on maps downloaded once, with no mobile data
+              on the ride. <span class="platform">iPhone</span> planned in the app with Apple Maps: search or drop
               a pin, pick a route, and hear the turns if you like.</p>
           </article>
           <article class="card">
@@ -354,14 +355,14 @@
             <h3>Your data stays on your phone</h3>
             <p>No account, no advertising, no analytics and no server of its own. Rides, the bike's data and
               the logbook stay on the phone. On Android, the map pictures under a ride's track come from
-              OpenStreetMap, and you can switch them off; on iPhone the maps are Apple's, and a destination
+              OpenStreetMap, and you can switch them off; offline maps come from Geofabrik and place search from
+              Android's or OpenStreetMap's, each only once you allow it; on iPhone the maps are Apple's, and a destination
               you search for goes to Apple Maps to plan the route. Both apps check this site for new versions.</p>
           </div>
           <div class="note">
             <h3>What it doesn't do</h3>
-            <p>Offline maps, curve or speed camera warnings, or languages other than English. On Android,
-              Google Maps plans the route (Waze can't be read: it doesn't put the next turn in its
-              notification). On iPhone, apps can't read Google Maps, so Dashology plans the route with Apple
+            <p>Curve or speed camera warnings, or languages other than English. On Android, Waze can't be
+              read: it doesn't put the next turn in its notification. On iPhone, apps can't read Google Maps, so Dashology plans the route with Apple
               Maps, and the dash shows no message icon.</p>
           </div>
         </div>
@@ -675,7 +676,8 @@
         </div>
         <div role="tabpanel" data-platform="android">
         <p class="sub">The arrows come from Google Maps' navigation on your phone: Dashology passes Maps' next turn
-          to the dash while Maps is navigating.</p>
+          to the dash while Maps is navigating. Or let Dashology navigate by itself (beta): download your region
+          once in Navigate, pick where you're going and tap <strong>Go</strong>; its turns then take the dash.</p>
         <div class="install">
           <ol class="steps">
             <li>
@@ -788,7 +790,7 @@
             </details>
             <details>
               <summary><span class="v">Does it work with Google Maps?</span></summary>
-              <p>On Android, yes: Dashology shows the next turn of Google Maps' navigation on the dash. Waze can't be read. On iPhone, apps can't read Google Maps, so Dashology plans the route itself with Apple Maps.</p>
+              <p>On Android, yes: Dashology shows the next turn of Google Maps' navigation on the dash, or navigates by itself from offline maps (in beta). Waze can't be read. On iPhone, apps can't read Google Maps, so Dashology plans the route itself with Apple Maps.</p>
             </details>
             <details>
               <summary><span class="v">Is there an iPhone version?</span></summary>
