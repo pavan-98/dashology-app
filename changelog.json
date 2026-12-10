@@ -1,6 +1,13 @@
 {
   "versions": [
     {
+      "version": "2.0.1",
+      "changes": [
+        "The tab bar at the bottom is now liquid glass, as on the iPhone: the page shows through it, blurred, as you scroll",
+        "Tapping the tab you are on takes you back to its first page, such as from a section of Settings back to Settings, or to its top"
+      ]
+    },
+    {
       "version": "2.0.0",
       "changes": [
         "Navigate, a new tab in beta: Dashology now navigates by itself, with no Google Maps and no mobile data on the ride. Find a place as you type, or drop a pin, pick the fastest, a curvy or an extra curvy route, and each turn shows on the dash",
