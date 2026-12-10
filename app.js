@@ -8,6 +8,9 @@
 // iPhone or with /#iphone (where /ios leads), otherwise on Android.
 // Without JavaScript the Android tabs show and the download buttons still point at /download and
 // /download/ios.
+// The iPhone update page (/ios-update, where the app's update sheet leads) shows the newest IPA: the
+// newest version in altstore.json, or until the first iPhone release the newest build in alpha/alpha.json;
+// and below the steps, changelog-ios.json (or the alpha builds' changes).
 "use strict";
 
 const REPO = "pavan-98/dashology-app";
@@ -228,16 +231,69 @@ function setUpSharing() {
   }
 }
 
+// --- the iPhone update page
+
+async function setUpIosUpdate() {
+  const [source, versions, alpha] = await Promise.all([json("/altstore.json"), json("/changelog-ios.json"), json("/alpha/alpha.json")]);
+  const newest = source && (((source.apps || [])[0] || {}).versions || [])[0];
+  const builds = (alpha && alpha.builds) || [];
+  const build = builds.find((b) => b.file);
+  let latest;
+  let file;
+  if (newest && newest.downloadURL) {
+    file = { name: `v${newest.version}`, url: newest.downloadURL, size: newest.size, date: newest.date, sha256: newest.sha256, alpha: false };
+    latest = { version: newest.version, published: newest.date };
+  } else if (build) {
+    file = { name: build.name, url: build.file, size: build.size, date: build.date, sha256: build.sha256, alpha: true };
+    latest = { version: build.name, published: build.date };
+  }
+
+  const title = document.getElementById("update-title");
+  const label = document.getElementById("update-label");
+  const meta = document.getElementById("update-meta");
+  const button = document.getElementById("update-download");
+  if (file) {
+    title.textContent = `Dashology ${file.name}`;
+    button.href = file.url;
+    label.textContent = `Download ${file.name}`;
+    const size = file.size ? `${megabytes(file.size)} · ` : "";
+    meta.textContent = `${size}${file.alpha ? "Built" : "Released"} ${date(file.date)} · Installs over the Dashology you have`;
+    if (file.alpha) {
+      document.getElementById("update-what").textContent =
+        "A test build before the first release: it may change or break. For iOS 18 or newer, signed with your own Apple ID.";
+    }
+    if (file.sha256) {
+      const sha = document.getElementById("update-sha");
+      sha.hidden = false;
+      sha.replaceChildren("SHA-256 ", el("code", {}, file.sha256));
+    }
+  } else if (source !== undefined && alpha !== undefined) {
+    comingSoon(button, label, meta, "The first iPhone version is on its way.");
+  }
+
+  const box = document.getElementById("versions-update");
+  if (versions && versions.versions && versions.versions.length) {
+    showChangelog(box, versions.versions, latest, "/changelog-ios.json");
+  } else if (builds.length) {
+    document.getElementById("changelog-note").textContent =
+      "Until the first release, the test builds: what each one changed.";
+    showChangelog(box, builds.map((b) => ({ version: b.name, changes: b.changes || [] })), latest, "/alpha/README.md");
+  } else {
+    showChangelog(box, null);
+  }
+}
+
 setUpSharing();
 setUpTabs();
 
-(async () => {
+if (document.body.dataset.page === "ios-update") setUpIosUpdate();
+else (async () => {
   const [release, versions] = await Promise.all([latestRelease(), json("/changelog.json")]);
   const latest = showRelease(release);
   showChangelog(document.getElementById("versions"), versions && versions.versions, latest, "/changelog.json");
 })();
 
-(async () => {
+if (document.body.dataset.page !== "ios-update") (async () => {
   const [source, versions] = await Promise.all([json("/altstore.json"), json("/changelog-ios.json")]);
   const latest = showIosRelease(source);
   const box = document.getElementById("versions-ios");

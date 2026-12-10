@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Update Dashology for iPhone</title>
+  <meta name="description" content="The newest Dashology for iPhone, how to install it over the one you have with SideStore, AltStore or Sideloadly, and what changed.">
+  <meta name="theme-color" content="#0E1013">
+  <link rel="canonical" href="https://dashology.vercel.app/ios-update">
+  <meta property="og:site_name" content="Dashology">
+  <meta property="og:title" content="Update Dashology for iPhone">
+  <meta property="og:description" content="Turn-by-turn directions on your Kawasaki's TFT dash, rides recorded with the bike's own data, and a logbook for the bike. For Android and iPhone.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dashology.vercel.app/ios-update">
+  <meta property="og:image" content="https://dashology.vercel.app/img/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dashology: Google Maps turns, on your dash. The app's Home with a Kawasaki Z900 and the next turn.">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Update Dashology for iPhone">
+  <meta name="twitter:description" content="Turn-by-turn directions on your Kawasaki's TFT dash, rides recorded with the bike's own data, and a logbook for the bike. For Android and iPhone.">
+  <meta name="twitter:image" content="https://dashology.vercel.app/img/og.jpg">
+  <meta name="twitter:image:alt" content="Dashology: Google Maps turns, on your dash.">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/space_grotesk_bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter_regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body data-page="ios-update">
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/" aria-label="Dashology, home">
+        <img src="/icon.svg" alt="" width="32" height="32">
+        <span class="word">Dash<b>ology</b></span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#download">Download</a>
+        <a href="#how">How to update</a>
+        <a href="#changelog">Changelog</a>
+        <a href="/#iphone">Dashology</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero update-hero" id="download">
+      <div class="wrap update-grid">
+        <div>
+          <p class="eyebrow">Dashology for iPhone</p>
+          <h1>Update <span class="accent">Dashology.</span></h1>
+          <p class="lead">Download the newest version and install it over the one you have, with the same signing
+            app and Apple ID as before. Your rides, logbook, settings and the pairing with the bike stay.</p>
+        </div>
+        <div class="platform-card update-card" id="update-ios">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 5h3"/></svg><span id="update-title">The newest version</span></h3>
+          <p id="update-what">For iOS 18 or newer. Signed by you, with your own Apple ID.</p>
+          <a class="button" id="update-download" href="/download/ios-alpha">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+            <span id="update-label">Download the IPA</span>
+          </a>
+          <p class="meta" id="update-meta">Free · Installs over the Dashology you have</p>
+          <p class="meta sha" id="update-sha" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="band">
+      <div class="wrap">
+        <h2>How to update</h2>
+        <p class="sub">Use the signing app you installed Dashology with, and the same Apple ID. Never delete Dashology
+          to update it: its rides and settings live inside it.</p>
+        <div class="install">
+          <ol class="steps">
+            <li>
+              <h3>Download the new version</h3>
+              <p>On the iPhone, tap <strong>Download</strong> above in Safari and then <strong>Download</strong> again
+                when Safari asks; the IPA goes to Files → Downloads. With Sideloadly, download it on the computer
+                instead.</p>
+            </li>
+            <li>
+              <h3>Install it over the one you have</h3>
+              <div class="methods">
+                <details class="method" open>
+                  <summary><span class="v">SideStore</span><span class="n">On the iPhone, no computer</span></summary>
+                  <ol>
+                    <li>Be on Wi-Fi. Open <strong>LocalDevVPN</strong> and tap <strong>Connect</strong>.</li>
+                    <li>Open SideStore and go to <strong>My Apps</strong>.</li>
+                    <li>If Dashology came from its source, pull the list down: an <strong>Update</strong> button shows
+                      next to Dashology. Tap it, and you're done.</li>
+                    <li>Otherwise tap <strong>+</strong> (top left) and pick the IPA in Downloads. SideStore signs it and
+                      installs it over Dashology.</li>
+                    <li>If it asks about the app's extensions, keep them: that's the Live Activity.</li>
+                  </ol>
+                </details>
+                <details class="method">
+                  <summary><span class="v">AltStore</span><span class="n">On the iPhone, with AltServer running on your computer</span></summary>
+                  <ol>
+                    <li>Start AltServer on the computer, with the iPhone on the same Wi-Fi (or plugged in).</li>
+                    <li>Open AltStore and go to <strong>My Apps</strong>.</li>
+                    <li>If Dashology came from its source, pull the list down and tap <strong>Update</strong> next to
+                      Dashology.</li>
+                    <li>Otherwise tap <strong>+</strong> (top left) and pick the IPA in Downloads.</li>
+                    <li>If it asks about the app's extensions, keep them: that's the Live Activity.</li>
+                  </ol>
+                </details>
+                <details class="method">
+                  <summary><span class="v">Sideloadly</span><span class="n">From your computer</span></summary>
+                  <ol>
+                    <li>Plug the iPhone in (or have it on the same Wi-Fi, with Wi-Fi sync on) and unlock it.</li>
+                    <li>Open Sideloadly and drop the new IPA on it.</li>
+                    <li>Enter the same Apple ID as before and click <strong>Start</strong>. The new version replaces the
+                      old one.</li>
+                  </ol>
+                </details>
+              </div>
+            </li>
+            <li>
+              <h3>Open Dashology</h3>
+              <p>Settings → About shows the version you have. The bike connects as before; nothing needs to be paired
+                again.</p>
+            </li>
+          </ol>
+          <aside class="needs">
+            <h3>Good to know</h3>
+            <ul>
+              <li>Updating keeps your rides, logbook and settings. Deleting the app deletes them.</li>
+              <li>Use the <strong>same Apple ID</strong>: with another one, iOS sees a different app, and it starts
+                empty.</li>
+              <li>An update uses no new app IDs, and its 7 days start again from the update.</li>
+              <li>To be safe, back up first: Settings → Backup → Back up now in Dashology.</li>
+            </ul>
+            <h3>How you hear about updates</h3>
+            <p>Dashology checks this site at most every 6 hours. When a new version is out, Home shows a banner; tap it
+              to see what changed, and <strong>Update</strong> brings you here.</p>
+            <p><a href="/#iphone">First install and the weekly refresh</a></p>
+          </aside>
+        </div>
+        <div class="trouble">
+          <h3>If something goes wrong</h3>
+          <div class="history">
+            <details>
+              <summary><span class="v">There's no Update button in My Apps</span></summary>
+              <p>It shows only for apps installed from a source. Install the IPA with <strong>+</strong> instead; it
+                goes over the Dashology you have.</p>
+            </details>
+            <details>
+              <summary><span class="v">A second Dashology appeared, without my rides</span></summary>
+              <p>It was signed with a different Apple ID. Delete the new one, then install the IPA again with the
+                Apple ID you used first. Your rides are in the old one.</p>
+            </details>
+            <details>
+              <summary><span class="v">SideStore can't install it</span></summary>
+              <p>Be on Wi-Fi, open LocalDevVPN and tap Connect, then try again; switch off other VPNs and DNS ad
+                blockers. Still failing? Make a new pairing file with iloader (Manage Pairing File).</p>
+            </details>
+            <details>
+              <summary><span class="v">“Maximum number of apps” or no app IDs left</span></summary>
+              <p>Installing over Dashology needs neither. If you see it, the installed copy was signed with another
+                Apple ID: use the one it was installed with.</p>
+            </details>
+            <details>
+              <summary><span class="v">Dashology won't open after updating</span></summary>
+              <p>Check Settings → General → VPN &amp; Device Management: your Apple ID must be trusted. If it still
+                won't open, refresh it in the signing app.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="changelog">
+      <div class="wrap">
+        <h2>Changelog</h2>
+        <p class="sub" id="changelog-note">What changed in each version of Dashology for iPhone.</p>
+        <div class="versions" id="versions-update">
+          <p class="sub">Loading the changelog…</p>
+        </div>
+        <noscript><p class="sub"><a href="/alpha/README.md">The builds and their checksums</a></p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="safety"><strong>Safety:</strong> Dashology is a riding aid, not a safety system. Directions can
+        be late, missing or wrong. Always ride by what you see on the road and keep your eyes on it. Use it at
+        your own risk; there is no warranty.</p>
+      <p>Not affiliated with or endorsed by Kawasaki, Google or Apple. Kawasaki, Rideology, Google Maps, Apple Maps,
+        iPhone and the model names belong to their owners. Map data © OpenStreetMap contributors.</p>
+      <p>© 2026 Pavan Kalyan Neerukonda</p>
+    </div>
+  </footer>
+</body>
+</html>

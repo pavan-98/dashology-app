@@ -14,12 +14,17 @@
     },
     {
       "source": "/download/ios-alpha",
-      "destination": "/alpha/Dashology-ios-1.0.0-alpha.ipa",
+      "destination": "/alpha/Dashology-ios-1.0.0-alpha.2.ipa",
       "permanent": false
     },
     {
       "source": "/ios",
       "destination": "/#iphone",
+      "permanent": false
+    },
+    {
+      "source": "/update/ios",
+      "destination": "/ios-update",
       "permanent": false
     },
     {
@@ -102,16 +107,21 @@
       "source": "/alpha/(.*)",
       "headers": [
         {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/alpha/(.*\\.ipa)",
+      "headers": [
+        {
           "key": "Content-Type",
           "value": "application/octet-stream"
         },
         {
           "key": "Content-Disposition",
           "value": "attachment"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }

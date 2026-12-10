@@ -160,6 +160,11 @@ Wi-Fi (or tap Refresh All in My Apps), AltStore while AltServer runs on your com
 Sideloadly when the computer is on with it running. Refreshing and updating keep your rides; deleting the
 app deletes them. A free Apple ID runs 3 such apps at a time and makes 10 app IDs a week (Dashology uses 2).
 
+**Updates:** Dashology checks this site at most every 6 hours; when a new version is out, Home shows a
+banner, and tapping it shows what changed, with Update and Close. Update opens
+[dashology.vercel.app/ios-update](https://dashology.vercel.app/ios-update): the newest IPA, how to install it
+over the one you have (SideStore, AltStore or Sideloadly, with the same Apple ID) and the changelog.
+
 **On the ride:** pick a destination in Navigate (search, a recent place, or press and hold the map), choose
 a route and tap Go. The turns go to the dash and can be spoken; the Live Activity shows the next turn on
 the Lock Screen. If you swipe Dashology away, open it again before the ride.
@@ -174,9 +179,12 @@ This repository holds Dashology's releases and its website, not the app's code:
 - `changelog.json` (Android) and `changelog-ios.json` (iPhone): what changed in each version of each app,
   shown by the apps and by the website.
 - `altstore.json`: the source SideStore and AltStore install and update the iPhone app from.
-- `index.html`, `style.css`, `app.js`, `img/`, `fonts/`: the website, served by Vercel at
+- `index.html`, `ios-update.html`, `style.css`, `app.js`, `img/`, `fonts/`: the website, served by Vercel at
   [dashology.vercel.app](https://dashology.vercel.app) (`vercel.json` sends `/download` to the latest
-  APK, `/download/ios` to the newest IPA and `/ios` to the iPhone tabs).
+  APK, `/download/ios` to the newest IPA and `/ios` to the iPhone tabs). `/ios-update` is the iPhone
+  app's update page, where its update sheet leads.
+- `alpha/`: test builds of the iPhone app before its first release (`alpha.json` lists them for the
+  update page, `/download/ios-alpha` serves the newest).
 
 The releases, the changelogs and the AltStore source are published here by the apps' release workflow.
 

@@ -1,0 +1,25 @@
+{
+  "builds": [
+    {
+      "name": "1.0.0 alpha 2",
+      "version": "1.0.0",
+      "build": 10000,
+      "date": "2026-12-10T03:53:00Z",
+      "file": "/alpha/Dashology-ios-1.0.0-alpha.2.ipa",
+      "size": 3628157,
+      "sha256": "1cb8cbde44d1826c923c05cb939b76ffd6710a66b26c4d02074eeddd5b09b030",
+      "changes": [
+        "Tapping the update banner on Home (or in Settings → About) shows what's new, with Update and Close; Update opens the iPhone update page on the website"
+      ]
+    },
+    {
+      "name": "1.0.0 alpha",
+      "version": "1.0.0",
+      "build": 10000,
+      "date": "2026-12-09T00:00:00Z",
+      "changes": [
+        "The first test build of Dashology for iPhone: Apple Maps directions on the dash, the Live Activity, rides, the bike's data and logbook, and backups shared with the Android app"
+      ]
+    }
+  ]
+}
