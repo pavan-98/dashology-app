@@ -16,6 +16,11 @@
 // The feedback forms post to /api/feedback, which keeps each message in a private Vercel Blob store.
 "use strict";
 
+// Vercel Web Analytics (its script is /_vercel/insights/script.js in each page): the queue it reads
+// events from until it has loaded, as Vercel's guide for plain HTML sites has it inline (the site's
+// Content-Security-Policy allows no inline scripts).
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+
 const REPO = "pavan-98/dashology-app";
 
 function el(tag, attrs, ...children) {

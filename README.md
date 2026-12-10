@@ -189,6 +189,8 @@ This repository holds Dashology's releases and its website, not the app's code:
   changes; `alpha/alpha.json` lists the builds (newest first, only the newest with its file), and
   `/download/ios-alpha` serves the newest. The builds' changes also show, without a download, in the
   iPhone changelog on the home and update pages.
+- Visits are counted with Vercel Web Analytics (Vercel → the project → Analytics): each page loads
+  `/_vercel/insights/script.js`; no cookies. The footer says so.
 - `api/feedback.js` (with `package.json`): the forms (ideas and feedback on the home page, problems on the
   alpha page) post here, and each message is kept as a JSON file in the private Vercel Blob store
   `dashology-feedback` (Vercel → Storage), under `feedback/<form>/<date>/`. Only what the form asks for
