@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "version": "2.0.2",
+      "changes": [
+        "The tab bar at the bottom is now liquid glass, as on the iPhone: the page shows through it, blurred, as you scroll",
+        "Switching tabs is instant, and the highlight in the tab bar slides from one tab to the next, as on the iPhone",
+        "Tapping the tab you are on takes you back to its first page, such as from a section of Settings back to Settings, or to its top"
+      ]
+    },
+    {
       "version": "2.0.1",
       "changes": [
         "The tab bar at the bottom is now liquid glass, as on the iPhone: the page shows through it, blurred, as you scroll",
