@@ -183,7 +183,7 @@ This repository holds Dashology's releases and its website, not the app's code:
   [dashology.vercel.app](https://dashology.vercel.app) (`vercel.json` sends `/download` to the latest
   APK, `/download/ios` to the newest IPA and `/ios` to the iPhone tabs). `/ios-update` is the iPhone
   app's update page, where its update sheet leads.
-- `alpha.html` and `alpha/`: the iPhone app's test builds before its first release. The page
+- `alpha/` (`index.html` is the page): the iPhone app's test builds before its first release. The page
   ([dashology.vercel.app/alpha](https://dashology.vercel.app/alpha), linked from nowhere, shared with testers)
   offers the newest build with install and update steps, a form to report problems, and the builds'
   changes; `alpha/alpha.json` lists the builds (newest first, only the newest with its file), and
