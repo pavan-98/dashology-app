@@ -1,6 +1,20 @@
 {
   "versions": [
     {
+      "version": "2.0.0",
+      "changes": [
+        "Navigate, a new tab in beta: Dashology now navigates by itself, with no Google Maps and no mobile data on the ride. Find a place as you type, or drop a pin, pick the fastest, a curvy or an extra curvy route, and each turn shows on the dash",
+        "Offline maps, in Navigate or Settings → Navigation: browse and search the list, from a continent to your country to its states or zones, or tap your way in on a world map that comes with the app, and download a whole country (all of India too) or only the parts you ride in; update or delete them later",
+        "Search places without the internet too: towns, stations, fuel, food, stays, sights and streets come from your offline maps, and online search is used when you have the internet",
+        "Places you save with the star and recent ones are a tap away, and while you ride the map shows your speed against the road's limit",
+        "While Dashology navigates, Home shows the next turn with Open and End, Google Maps waits greyed out, and a notification shows the turn and when you arrive, also on the lock screen",
+        "The turns can be spoken in the helmet, and you can leave out motorways, tolls or gravel",
+        "Google Maps on the dash works as before; while Dashology navigates, its own turns take the dash",
+        "The chosen option in a row of tabs, such as Live and Diary on the Bike tab, now stands out in your colour",
+        "The offline maps and navigation are inspired by KawaNav by Darthbob and jackyes and reworked for Dashology: maps convert from the phone's storage instead of its memory, so a region of any size fits, and the region browser, place search, route choice and the screens on the ride are all new"
+      ]
+    },
+    {
       "version": "1.0.6",
       "changes": [
         "On Android 16 with Live Updates and newer, a ride being recorded shows as a Live Update: its time ticks in the status bar and on the lock screen, with Pause, Continue and Stop ride buttons",
