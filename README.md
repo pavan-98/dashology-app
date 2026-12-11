@@ -55,7 +55,8 @@ The two apps have their own versions and changelogs; rides and backups move betw
   battery over time with a warning when it weakens, and a maintenance log with reminders of your own.
   Kilometres or miles, °C or °F: as in your country, or as you pick.
 - 📸 **Share a ride.** A picture made for stories, posts or link previews: the track on a map or a plain
-  background, your bike, and the figures you pick, in the order you pick them.
+  background, your bike, and the figures you pick, in the order you pick them. On Android also your
+  bike's own name and look, and your ride's data (speed, lean, revs or throttle) in place of the track.
 - 🔑 **Starts with the bike.** Switch the bike on and Dashology connects by itself, also with the phone
   locked. The dash shows the phone's battery and incoming calls (on Android also your headset and
   messages). On the iPhone, a Live Activity keeps the next turn and the bike's range on the Lock Screen.
