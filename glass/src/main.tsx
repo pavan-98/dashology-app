@@ -4,7 +4,7 @@
 // them through React portals (the glass's canvas becomes a child of the element, which the kit
 // calls its host). A download button turns the page (the kit's sweepPage): the page leans in
 // towards it while the download starts, a wave of lime crosses the screen, the button says the
-// download has started, and the page goes on to that phone's install steps. Without WebGL2, with reduced motion or without JavaScript, the site's own
+// download has started, and the page fades over to that phone's install steps. Without WebGL2, with reduced motion or without JavaScript, the site's own
 // CSS look stays and the buttons are plain links. Built into /glass.js by build.mjs; the kit's
 // files in liquid-glass/ are copied verbatim from https://github.com/bilalgursen/liquid-glass
 // (MIT, see liquid-glass/LICENSE).
@@ -38,7 +38,7 @@ const TABS = '.tabs[role="tablist"]'
 
 // The download buttons that turn the page, and the install steps the page then goes to, with the
 // tab of that phone picked. Behind the wave the button says the download has started; once the
-// wave has gone, the page scrolls to the steps. (Not behind the wave: the kit ends a turn on any
+// wave has gone, the page fades over to the steps. (Not behind the wave: the kit ends a turn on any
 // scroll.)
 const TURNS: { selector: string; to: string; pick?: 'android' | 'ios' }[] = [
   { selector: '#download', to: '#install', pick: 'android' },
@@ -51,7 +51,10 @@ const STARTED = 'Download started'
 const STARTED_FOR = 6000
 /** After the transition, the time the wave's colour takes to fade from the edges (and "Download started" to be read), ms. */
 const FADE = 900
-/** A beat before the page scrolls, ms; and the longest a turn is waited for. */
+/** The fade out of the page and back in again around the jump to the steps, ms. */
+const JUMP_OUT = 200
+const JUMP_IN = 260
+/** A beat before the page goes to the steps, ms; and the longest a turn is waited for. */
 const SETTLE = 250
 const TURN_AT_MOST = 10000
 
@@ -183,6 +186,31 @@ function afterTurn(then: () => void) {
   const limit = setTimeout(() => finish(0), TURN_AT_MOST)
 }
 
+/**
+ * Goes to `el` without running through the page in between: the page fades to its own colour
+ * (under the header, which stays), `first` is done and the page is moved there, and it fades back.
+ * At once under reduced motion.
+ */
+function jumpTo(el: HTMLElement, first: () => void) {
+  const go = () => {
+    first()
+    el.scrollIntoView({ block: 'start', behavior: 'instant' })
+  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return go()
+  const veil = document.createElement('div')
+  veil.className = 'glass-veil'
+  document.body.append(veil)
+  const fade = (from: number, to: number, ms: number) =>
+    veil.animate({ opacity: [from, to] }, { duration: ms, easing: 'ease-in-out', fill: 'forwards' }).finished
+  fade(0, 1, JUMP_OUT)
+    .then(() => {
+      go()
+      return fade(1, 0, JUMP_IN)
+    })
+    .catch(go)
+    .finally(() => veil.remove())
+}
+
 /** The download buttons: the page turns as the download starts, then goes to the install steps. */
 function setUpTurns() {
   let warmed = false
@@ -199,9 +227,10 @@ function setUpTurns() {
     /** To the install steps of that phone, unless the rider has scrolled away meanwhile. */
     const toSteps = (from: number) => {
       if (!steps || Math.abs(scrollY - from) > 40) return
-      if (pick) steps.querySelector<HTMLElement>(`[data-pick="${pick}"]`)?.click()
-      // Smooth, or at once under reduced motion (style.css's scroll-behavior).
-      steps.scrollIntoView({ block: 'start' })
+      // The tab is picked out of sight: app.js moves the page to keep a picked tab in its place.
+      jumpTo(steps, () => {
+        if (pick) steps.querySelector<HTMLElement>(`[data-pick="${pick}"]`)?.click()
+      })
     }
     button.addEventListener('click', (e) => {
       const href = button.getAttribute('href')
