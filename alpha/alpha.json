@@ -1,13 +1,22 @@
 {
   "builds": [
     {
+      "name": "1.0.0 alpha 8",
+      "version": "1.0.0",
+      "build": 10000,
+      "date": "2026-12-11T20:00:00Z",
+      "file": "/alpha/Dashology-ios-1.0.0-alpha.8.ipa",
+      "size": 3944747,
+      "sha256": "3ab82f5eb88424fac924d25593a4221b78d254930a028a111fdff34702764fcc",
+      "changes": [
+        "Settings → About → Planned features lists what is planned for later versions"
+      ]
+    },
+    {
       "name": "1.0.0 alpha 7",
       "version": "1.0.0",
       "build": 10000,
       "date": "2026-12-11T17:30:00Z",
-      "file": "/alpha/Dashology-ios-1.0.0-alpha.7.ipa",
-      "size": 3936114,
-      "sha256": "fe513179897b53c56ea3d3179ee7d7df2d1a4edaa4fa6ac7c1efc12719900c90",
       "changes": [
         "Settings → About → What's new lists what each test build changed, newest first, also without internet"
       ]
