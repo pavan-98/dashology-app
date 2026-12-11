@@ -1,6 +1,17 @@
 {
   "versions": [
     {
+      "version": "2.1.0",
+      "changes": [
+        "Share a ride: a new Bike tab sets how your bike looks on the picture: on its studio grey, on the dark card, on your colour or big across a story, with the photo on either side",
+        "Share a ride: pick the words above your bike's name (My ride, My bike, My machine or none) and the line under it (its colour, model, model year or the odometer at the ride's end)",
+        "Share a ride: square and wide pictures now show your bike as a small badge clear of the track, and your own photo of the bike is cropped to fill its card",
+        "Share a ride: the picture can show your ride data in place of the track and map: your speed, lean, revs or throttle over the ride, with the highest point marked, and nothing of where you rode",
+        "Share a ride: a ride recorded without GPS shows its ride data on the picture in place of the track",
+        "Give your bike a name of your own, under its photo or on the share screen: Home, the Bike tab, Settings and the share card show it, with the model under it"
+      ]
+    },
+    {
       "version": "2.0.2",
       "changes": [
         "The tab bar at the bottom is now liquid glass, as on the iPhone: the page shows through it, blurred, as you scroll",
