@@ -1,13 +1,28 @@
 {
   "builds": [
     {
+      "name": "1.0.0 alpha 4",
+      "version": "1.0.0",
+      "build": 10000,
+      "date": "2026-12-11T10:42:00Z",
+      "file": "/alpha/Dashology-ios-1.0.0-alpha.4.ipa",
+      "size": 3839328,
+      "sha256": "8cd9b7c677c843cf37e675c7ad938390e304b4034eb2089fefc4e5bc1e6828a9",
+      "changes": [
+        "Give your bike a name (under its photo, or on the share screen): Home, the Bike tab, Settings, the Live Activity and the share card show it, with the model under it",
+        "Share cards have a Bike tab: four looks (Studio, Dark, Colour, Large), the photo's side, the name, a label above it and a line under it (colour, model, year or odometer)",
+        "Share a ride without the map: the Map tab offers Ride data, a chart of your speed, lean, revs or throttle over the ride",
+        "Star a place in Navigate to keep it under Saved places; recent places show how far away they are",
+        "On arrival, Navigate shows how far you rode and how long it took",
+        "The Live Activity has buttons: Pause, Continue and Stop ride while recording, End route while navigating",
+        "Saved and recent places, the share card's choices and the bike's name now go into the backup in the same form as the Android app's"
+      ]
+    },
+    {
       "name": "1.0.0 alpha 3",
       "version": "1.0.0",
       "build": 10000,
       "date": "2026-12-10T05:21:00Z",
-      "file": "/alpha/Dashology-ios-1.0.0-alpha.3.ipa",
-      "size": 3699221,
-      "sha256": "c02d71daf3cd19ae3bf6ee6a5393d9a9a6befbffc7a207bc58ff23eac63a5530",
       "changes": [
         "Save a route while you have signal (Save, next to Go) and ride it later without any: Navigate → Saved routes",
         "With no signal, leaving the route no longer leaves the dash blank: it points you back to the route with the distance, until a new route can be had",
