@@ -244,6 +244,32 @@ async function showIosChangelog(box, latest) {
   }
 }
 
+// --- planned features: planned.json (copied here from the apps' repository by the release workflow), a
+// card each with the phones it is planned for
+
+const PLATFORM_NAMES = { android: "Android", ios: "iPhone" };
+
+async function showPlanned(box) {
+  if (!box) return;
+  const planned = await json("/planned.json");
+  const features = ((planned && planned.features) || []).filter((f) => f.title && f.text);
+  box.replaceChildren();
+  if (!features.length) {
+    box.append(el("p", { class: "sub" }, planned
+      ? "Nothing is planned right now: send an idea below."
+      : "The planned features couldn't be loaded."));
+    return;
+  }
+  for (const f of features) {
+    const tags = (f.platforms || []).filter((p) => PLATFORM_NAMES[p])
+      .map((p) => el("span", { class: "platform" }, PLATFORM_NAMES[p]));
+    box.append(el("article", { class: "card" },
+      el("h3", {}, f.title),
+      el("p", { class: "for" }, ...tags),
+      el("p", {}, f.text)));
+  }
+}
+
 // --- sharing: the phone's own share sheet where the browser has one, and copying the link
 
 function setUpSharing() {
@@ -382,6 +408,8 @@ if (PAGE === "home") (async () => {
   const latest = showRelease(release);
   showChangelog(document.getElementById("versions"), versions && versions.versions, latest, "/changelog.json");
 })();
+
+if (PAGE === "home") showPlanned(document.getElementById("planned-list"));
 
 if (PAGE === "home") (async () => {
   const latest = showIosRelease(await json("/altstore.json"));

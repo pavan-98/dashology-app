@@ -1,0 +1,23 @@
+{
+  "_comment": "The planned features riders see: Settings → About → Planned features in both apps (built in, filtered by platform: android, ios) and the website's Planned section (copied there as planned.json). Keep it in step with 'Upcoming features' in CLAUDE.md: only what the owner decided to show, in short sentences for the rider. Remove a feature once it ships (its changelog line takes over).",
+  "features": [
+    {
+      "id": "curve-warnings",
+      "title": "Curve warnings",
+      "text": "Between Google Maps' turns, the next bend of the road shows on the dash for a moment, from 300 m before it: off, sharp bends only, or every bend. The roads come from the offline maps you download once, so nothing is fetched on the ride.",
+      "platforms": ["android"]
+    },
+    {
+      "id": "offline-navigation-iphone",
+      "title": "Offline maps and navigation",
+      "text": "Download a region's roads once and plan routes on the iPhone without signal, as the Android app does, with places searched offline too.",
+      "platforms": ["ios"]
+    },
+    {
+      "id": "bike-profiles",
+      "title": "More than one bike",
+      "text": "A profile for each bike, with its own values, logbook, photo, name and riding-mode presets, and a switch between them; each ride remembers the bike it was ridden on.",
+      "platforms": ["android", "ios"]
+    }
+  ]
+}

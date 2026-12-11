@@ -186,6 +186,8 @@ This repository holds Dashology's releases and its website, not the app's code:
 - `changelog.json` (Android) and `changelog-ios.json` (iPhone): what changed in each version of each app,
   shown by the apps and by the website.
 - `altstore.json`: the source SideStore and AltStore install and update the iPhone app from.
+- `planned.json`: the planned features (title, text, platforms `android` / `ios`), shown in the home page's
+  "Planned features" section and built into both apps (Settings → About → Planned features).
 - `index.html`, `ios-update.html`, `style.css`, `app.js`, `img/`, `fonts/`: the website, served by Vercel at
   [dashology.vercel.app](https://dashology.vercel.app) (`vercel.json` sends `/download` to the latest
   APK, `/download/ios` to the newest IPA and `/ios` to the iPhone tabs). `/ios-update` is the iPhone
@@ -208,7 +210,8 @@ This repository holds Dashology's releases and its website, not the app's code:
   `dashology-feedback` (Vercel → Storage), under `feedback/<form>/<date>/`. Only what the form asks for
   is kept.
 
-The releases, the changelogs and the AltStore source are published here by the apps' release workflow.
+The releases, the changelogs, the planned features and the AltStore source are published here by the apps'
+release workflow.
 
 ## Safety
 
