@@ -71,8 +71,9 @@ The two apps have their own versions and changelogs; rides and backups move betw
 
 No account, no advertising, no analytics and no server of its own. Rides, the bike's data and the
 logbook stay on the phone. On Android, the map pictures under a ride's track come from OpenStreetMap, and
-you can switch them off; offline maps come from Geofabrik and place search from Android's or
-OpenStreetMap's, each only once you allow it; on the iPhone the maps are Apple's, and a destination you search for goes to
+you can switch them off; offline maps come from Geofabrik, place search from Android's or
+OpenStreetMap's, and a route planned online where no map is downloaded from OpenStreetMap's routing server
+(only the start and destination), each only once you allow it; on the iPhone the maps are Apple's, and a destination you search for goes to
 Apple Maps to plan the route. Both apps check this site for new versions.
 
 ### What it doesn't do

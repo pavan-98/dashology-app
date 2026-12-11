@@ -16,7 +16,8 @@
 - Price: free to download and use. No account, no advertising.
 - Privacy: rides, the bike's data and the logbook stay on the phone. On Android, map pictures under a
   ride's track come from OpenStreetMap (can be switched off); on iPhone, a searched destination goes to
-  Apple Maps to plan the route; on Android, offline maps (Geofabrik) and place search are fetched only
+  Apple Maps to plan the route; on Android, offline maps (Geofabrik), place search and online routes
+  where no map is downloaded (OpenStreetMap's routing server, start and destination only) are fetched only
   once allowed. Both apps check the website for new versions.
 - Directions on the dash: Kawasaki Z900 / Z900 SE (2025 and newer), Z1100 / Z1100 SE (2026 and newer),
   Ninja ZX-10R / ZX-10RR (2026 and newer): any Kawasaki whose dash shows Rideology's turn-by-turn
