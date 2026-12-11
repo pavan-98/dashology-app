@@ -199,6 +199,9 @@ This repository holds Dashology's releases and its website, not the app's code:
   `/download/ios-alpha` serves the newest. The builds' changes also show, without a download, in the
   iPhone changelog on the home and update pages.
 - `404.html`: the page for addresses that don't exist.
+- `glass.js`: Liquid Glass on the website's buttons and Android / iPhone tabs, built from `glass/` (React
+  and four files of the [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) kit, MIT; see
+  `glass/README.md`). The pages stay plain HTML; without WebGL2 or with reduced motion they keep their CSS look.
 - For search engines and AI assistants: `robots.txt` (everyone may read the site, `/api/` excepted),
   `sitemap.xml` (the home and update pages), `llms.txt` (the facts about Dashology in plain text, for
   AI assistants), and structured data in `index.html` (the apps and the questions, schema.org JSON-LD)
