@@ -1,13 +1,26 @@
 {
   "builds": [
     {
+      "name": "1.0.0 alpha 6",
+      "version": "1.0.0",
+      "build": 10000,
+      "date": "2026-12-11T16:10:00Z",
+      "file": "/alpha/Dashology-ios-1.0.0-alpha.6.ipa",
+      "size": 3922185,
+      "sha256": "08e66ebe22977f4209150c696e8904e07489ec91d51ab52dd45ea6fbad52ea1a",
+      "changes": [
+        "On an Apple Watch, the Live Activity shows in the Smart Stack: the next turn and its distance, or the ride you are recording",
+        "While navigating, Save sits next to Stop, and a line under the arrival time says whether the dash has the arrows, with Ahead to open the turns",
+        "Your starred places (or recent ones) sit under Where to?, one tap away",
+        "Navigate's map fills the screen behind the panel, and a drag anywhere on the panel moves it; pull the list down from its top to lower it",
+        "The time left shows in hours and minutes on long routes"
+      ]
+    },
+    {
       "name": "1.0.0 alpha 5",
       "version": "1.0.0",
       "build": 10000,
       "date": "2026-12-11T12:30:00Z",
-      "file": "/alpha/Dashology-ios-1.0.0-alpha.5.ipa",
-      "size": 3863550,
-      "sha256": "d7d368bd920ab4d037030b459a1e8ffa2e241efa88e6e2f3b5fa3cb31db01a70",
       "changes": [
         "Navigate's panel follows your finger when you pull it up or down, stays put when the keyboard opens, and reaches the bottom of the screen under the tabs",
         "Name your bike in Settings → Your bike, under its photo (or on the share screen)",

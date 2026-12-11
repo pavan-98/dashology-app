@@ -59,7 +59,8 @@ The two apps have their own versions and changelogs; rides and backups move betw
   bike's own name and look, and your ride's data (speed, lean, revs or throttle) in place of the track.
 - 🔑 **Starts with the bike.** Switch the bike on and Dashology connects by itself, also with the phone
   locked. The dash shows the phone's battery and incoming calls (on Android also your headset and
-  messages). On the iPhone, a Live Activity keeps the next turn and the bike's range on the Lock Screen.
+  messages). On the iPhone, a Live Activity keeps the next turn and the bike's range on the Lock Screen and on an
+  Apple Watch.
 - ☁️ **Backup.** One file in Google Drive, iCloud Drive or any folder you choose, updated after each ride.
   On a new phone, Android or iPhone, restore it from the first page and you're back where you were.
 

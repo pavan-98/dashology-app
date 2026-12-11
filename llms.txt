@@ -32,7 +32,8 @@
   reminders; riding mode, power, KTRC, quick shifter and shift lamp changed from the phone; fuel economy
   in km/L, L/100 km or MPG; ride share pictures; connects by itself when the bike is switched on and
   shows the phone's battery and calls on the dash; backup to Google Drive, iCloud Drive or any folder,
-  which moves between Android and iPhone; on iPhone a Live Activity on the Lock Screen.
+  which moves between Android and iPhone; on iPhone a Live Activity on the Lock Screen and an Apple
+  Watch's Smart Stack.
 - Not offered: curve or speed camera warnings, languages other than English.
 
 ## Pages

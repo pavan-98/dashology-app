@@ -6,7 +6,7 @@ link.
 
 | Build | File | SHA-256 |
 | --- | --- | --- |
-| 1.0.0 alpha 5 (build 10000), iOS 18 or newer | [Dashology-ios-1.0.0-alpha.5.ipa](https://dashology.vercel.app/download/ios-alpha) | `d7d368bd920ab4d037030b459a1e8ffa2e241efa88e6e2f3b5fa3cb31db01a70` |
+| 1.0.0 alpha 6 (build 10000), iOS 18 or newer | [Dashology-ios-1.0.0-alpha.6.ipa](https://dashology.vercel.app/download/ios-alpha) | `08e66ebe22977f4209150c696e8904e07489ec91d51ab52dd45ea6fbad52ea1a` |
 
 Install it with your own free Apple ID through SideStore, AltStore or Sideloadly, as on
 [the website](https://dashology.vercel.app/#iphone). Already have Dashology on the iPhone? Install this over
