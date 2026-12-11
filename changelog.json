@@ -1,6 +1,12 @@
 {
   "versions": [
     {
+      "version": "2.2.1",
+      "changes": [
+        "Settings → About → Planned features lists what is planned for later versions"
+      ]
+    },
+    {
       "version": "2.2.0",
       "changes": [
         "Navigate without downloading a map: with the internet, a place can have its routes planned online on OpenStreetMap's routing server (it asks first, and only the start and destination are sent), or be handed to Google Maps, whose turns reach the dash as usual"
