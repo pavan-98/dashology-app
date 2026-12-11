@@ -1,28 +1,56 @@
-// Liquid Glass on the website's own buttons and tabs, without changing their markup or app.js.
+// Liquid Glass on the website's own buttons, chips and tabs, without changing their markup or app.js.
 //
 // The pages stay plain HTML: this script finds the elements below and puts the kit's glass under
 // them through React portals (the glass's canvas becomes a child of the element, which the kit
-// calls its host). Without WebGL2, with reduced motion or without JavaScript, the site's own CSS
-// look stays. Built into /glass.js by build.mjs; the kit's files in liquid-glass/ are copied
-// verbatim from https://github.com/bilalgursen/liquid-glass (MIT, see liquid-glass/LICENSE).
+// calls its host). A download button turns the page (the kit's sweepPage): the page leans in
+// towards it while the download starts, a wave of lime crosses the screen, and the button says
+// the download has started. Without WebGL2, with reduced motion or without JavaScript, the site's own
+// CSS look stays and the buttons are plain links. Built into /glass.js by build.mjs; the kit's
+// files in liquid-glass/ are copied verbatim from https://github.com/bilalgursen/liquid-glass
+// (MIT, see liquid-glass/LICENSE).
 
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 
-import { GlassLayer, type GlassMaterial } from './liquid-glass/glass-layer'
+import { GlassLayer, type GlassMaterial, type GlassOptics } from './liquid-glass/glass-layer'
 import { GlassLens } from './liquid-glass/glass-lens'
+import { SWEEP, sweepFrom, sweepPage, warmSweep } from './liquid-glass/glass-sweep'
 
-// Buttons, and the glass each gets: `tinted` paints the glass in the button's own colour (the lime
-// buttons, the share buttons on the dark surface); `clear` bends the page behind the outlined ones.
-const BUTTONS: { selector: string; material: GlassMaterial; tint?: number }[] = [
+// Painted glass that keeps the button's own colour as bright as the flat button was: the kit's top
+// reflection and inner shading darken a lime pill to olive on a dark page, so they are off, and
+// more light falls on the glass and its rim.
+const BRIGHT: GlassOptics = { reflection: 0, inner: 0, light: 1.6, rim: 1.4 }
+
+// Buttons and chips, and the glass each gets: `tinted` paints the glass in the element's own
+// colour (the lime buttons, the dark share buttons and chips); `clear` bends the page behind the
+// outlined ones. `trigger`: where the pointer is felt, when something lies over the element (a
+// chip's radio input covers its label's text).
+const GLASS: { selector: string; material: GlassMaterial; tint?: number; trigger?: string }[] = [
   { selector: '.button:not(.ghost)', material: 'tinted' },
   { selector: '.button.ghost', material: 'clear', tint: 0.08 },
   { selector: '.share-btn', material: 'tinted' },
+  { selector: '.chips label > span', material: 'tinted', trigger: 'label' },
 ]
 
 // The Android / iPhone tab bars (app.js keeps them in step through aria-selected).
 const TABS = '.tabs[role="tablist"]'
+
+// The download buttons that turn the page. Behind the wave the button says the download has
+// started. (The page stays where it is: the kit ends a turn on any scroll, so it cannot move the
+// page to the install steps behind the wave.)
+const TURNS = ['#download', '#download-ios', '#update-download', '#alpha-download']
+const STARTED = 'Download started'
+/** How long the button says so before it reads as before, ms. */
+const STARTED_FOR = 6000
+
+// The wave: a ring of the site's lime that opens from the button (deep, vivid, light, pale), with
+// the numbers the kit's own landing page turns with.
+const TURN = {
+  from: 'center' as const,
+  colors: ['#2E6B14', '#78BE20', '#B5E36B', '#EAF7D4'],
+  tune: { edge: 30, tones: 0.15, linger: 0.3 },
+}
 
 /** The attribute values of `el` that `read` looks at, again whenever one of `attributes` changes. */
 function useAttributes<T>(el: Element, attributes: string[], read: () => T, subtree = false): T {
@@ -35,14 +63,6 @@ function useAttributes<T>(el: Element, attributes: string[], read: () => T, subt
   return value
 }
 
-function ButtonGlass({ host, material, tint }: { host: HTMLElement; material: GlassMaterial; tint?: number }) {
-  // A "Coming soon" button (app.js) is aria-disabled and keeps its flat look.
-  const off = useAttributes(host, ['aria-disabled', 'disabled', 'hidden'], () =>
-    host.getAttribute('aria-disabled') === 'true' || host.hasAttribute('disabled') || host.hidden,
-  )
-  return createPortal(<GlassLayer material={material} tint={tint} disabled={off} pull={false} />, host)
-}
-
 /** Whether `el` is on the screen or close to it. */
 function useOnScreen(el: Element): boolean {
   const [on, setOn] = useState(false)
@@ -52,6 +72,17 @@ function useOnScreen(el: Element): boolean {
     return () => io.disconnect()
   }, [el])
   return on
+}
+
+function ElementGlass({ host, material, tint, trigger }: { host: HTMLElement; material: GlassMaterial; tint?: number; trigger?: string }) {
+  // A "Coming soon" button (app.js) is aria-disabled and keeps its flat look.
+  const off = useAttributes(host, ['aria-disabled', 'disabled', 'hidden'], () =>
+    host.getAttribute('aria-disabled') === 'true' || host.hasAttribute('disabled') || host.hidden,
+  )
+  return createPortal(
+    <GlassLayer material={material} tint={tint} disabled={off} pull={false} trigger={trigger} optics={material === 'tinted' ? BRIGHT : undefined} />,
+    host,
+  )
 }
 
 function TabsGlass({ host }: { host: HTMLElement }) {
@@ -74,14 +105,14 @@ function TabsGlass({ host }: { host: HTMLElement }) {
 }
 
 function Glass() {
-  const buttons = BUTTONS.flatMap(({ selector, material, tint }) =>
-    [...document.querySelectorAll<HTMLElement>(selector)].map((host) => ({ host, material, tint })),
+  const hosts = GLASS.flatMap(({ selector, ...glass }) =>
+    [...document.querySelectorAll<HTMLElement>(selector)].map((host) => ({ host, ...glass })),
   )
   const tabs = [...document.querySelectorAll<HTMLElement>(TABS)]
   return (
     <>
-      {buttons.map(({ host, material, tint }, i) => (
-        <ButtonGlass key={`b${i}`} host={host} material={material} tint={tint} />
+      {hosts.map(({ host, ...glass }, i) => (
+        <ElementGlass key={`g${i}`} host={host} {...glass} />
       ))}
       {tabs.map((host, i) => (
         <TabsGlass key={`t${i}`} host={host} />
@@ -90,16 +121,78 @@ function Glass() {
   )
 }
 
+/** A chip's colour changes with its radio, which the glass is not told of: tell it. */
+function followChips() {
+  const measure = (form: Element) => {
+    for (const chip of form.querySelectorAll('.chips label > span')) chip.dispatchEvent(new Event('glass-measure'))
+  }
+  for (const form of document.querySelectorAll('form')) {
+    if (!form.querySelector('.chips')) continue
+    form.addEventListener('change', () => measure(form))
+    // app.js resets the form after sending; the radios change after the event.
+    form.addEventListener('reset', () => setTimeout(() => measure(form)))
+  }
+}
+
+/** The download buttons: the page turns as the download starts. */
+function setUpTurns() {
+  let warmed = false
+  for (const selector of TURNS) {
+    const button = document.querySelector<HTMLAnchorElement>(selector)
+    if (!button) continue
+    // The wave's programs and the first picture of the page are made ahead, while the page is idle.
+    if (!warmed) {
+      warmed = true
+      setTimeout(() => warmSweep(button, TURN.from), SWEEP.warm)
+    }
+    let restore = 0
+    button.addEventListener('click', (e) => {
+      const href = button.getAttribute('href')
+      if (!href || button.getAttribute('aria-disabled') === 'true') return
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      // app.js writes the label (the version); it is put back as it was.
+      const label = button.querySelector('span[id$="-label"]')
+      // The page leans in for as long as the kit's lean takes; the download starts at once.
+      const work = new Promise((leaned) => setTimeout(leaned, SWEEP.gather))
+      const played = sweepPage({
+        ...sweepFrom(button, TURN.from),
+        colors: TURN.colors,
+        tune: TURN.tune,
+        work,
+        change: () => {
+          if (!label) return
+          const was = label.getAttribute('data-was') ?? label.textContent ?? ''
+          label.setAttribute('data-was', was)
+          label.textContent = STARTED
+          clearTimeout(restore)
+          restore = window.setTimeout(() => {
+            label.textContent = was
+            label.removeAttribute('data-was')
+          }, STARTED_FOR)
+        },
+      })
+      // Nothing plays (reduced motion, no WebGL, no view transitions): the link does as it always did.
+      if (!played) return
+      e.preventDefault()
+      location.assign(href)
+    })
+  }
+}
+
 function start() {
   // The kit reads the page's theme from this class; the site is dark only.
   document.documentElement.classList.add('dark')
-  for (const { selector } of BUTTONS) for (const el of document.querySelectorAll(selector)) el.setAttribute('data-glass-host', '')
+  for (const { selector } of GLASS) for (const el of document.querySelectorAll(selector)) el.setAttribute('data-glass-host', '')
   for (const el of document.querySelectorAll(TABS)) el.setAttribute('data-glass-host', '')
+  // The page turns under the sticky header, which stays as it is.
+  document.querySelector('header.top')?.setAttribute('data-sweep-above', '')
   const root = document.createElement('div')
   root.hidden = true
   root.id = 'glass-root'
   document.body.append(root)
   createRoot(root).render(<Glass />)
+  followChips()
+  setUpTurns()
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true })
