@@ -1,6 +1,15 @@
 {
   "versions": [
     {
+      "version": "2.2.2",
+      "changes": [
+        "Curvy and Extra curvy routes now work on long trips with offline maps: beyond about 120 km they are planned in stages along the fastest way, on ordinary roads beside it rather than the motorway, instead of giving up",
+        "The map shows the whole route as soon as the chosen kind is planned, instead of waiting for every kind",
+        "Routes planned online now offer real curvy and extra curvy choices: Dashology asks for the server's other ways too and picks the windiest ones itself, and says so when there is no curvier way than the fastest",
+        "The highlight in the tab bar can be dragged with a finger, as on the iPhone: let go over a tab to open it"
+      ]
+    },
+    {
       "version": "2.2.1",
       "changes": [
         "Settings → About → Planned features lists what is planned for later versions"
