@@ -49,9 +49,11 @@ const TURNS: { selector: string; to: string; pick?: 'android' | 'ios' }[] = [
 const STARTED = 'Download started'
 /** How long the button says so before it reads as before, ms. */
 const STARTED_FOR = 6000
-/** After the wave, a beat before the page scrolls, ms; and the longest a turn is waited for. */
+/** After the transition, the time the wave's colour takes to fade from the edges (and "Download started" to be read), ms. */
+const FADE = 900
+/** A beat before the page scrolls, ms; and the longest a turn is waited for. */
 const SETTLE = 250
-const TURN_AT_MOST = 8000
+const TURN_AT_MOST = 10000
 
 // The wave: a ring of the site's lime that opens from the button (deep, vivid, light, pale), with
 // the numbers the kit's own landing page turns with.
@@ -143,24 +145,42 @@ function followChips() {
   }
 }
 
-/** Calls `then` once the page turn on the screen has ended (the kit marks it on <html>). */
+/**
+ * Calls `then` once the page turn on the screen has ended and its colour has gone. The kit ends its
+ * transition as soon as the wave's front has left the screen (`data-sweep` on <html> goes); the
+ * colour it leaves on the edges fades over about `FADE` ms more. (Its canvas, on top of everything
+ * at `z-index: 2147483000`, stays a few seconds longer, clear: waiting for it to go was a pause in
+ * which nothing moved. If it goes sooner, that is the end.)
+ */
 function afterTurn(then: () => void) {
   const html = document.documentElement
+  const isWave = (n: Node) => n instanceof HTMLCanvasElement && n.style.zIndex === '2147483000'
+  let wave = [...document.body.children].find(isWave) ?? null
   let seen = html.hasAttribute('data-sweep')
   let done = false
-  const finish = () => {
+  let faded = 0
+  const finish = (after: number) => {
     if (done) return
     done = true
     mo.disconnect()
     clearTimeout(limit)
-    setTimeout(then, SETTLE)
+    clearTimeout(faded)
+    setTimeout(then, after)
   }
-  const mo = new MutationObserver(() => {
-    if (html.hasAttribute('data-sweep')) seen = true
-    else if (seen) finish()
+  const mo = new MutationObserver((records) => {
+    for (const r of records) {
+      if (r.type === 'attributes') {
+        if (html.hasAttribute('data-sweep')) seen = true
+        else if (seen && !faded) faded = window.setTimeout(() => finish(0), FADE)
+        continue
+      }
+      for (const n of r.addedNodes) if (isWave(n)) wave = n as HTMLCanvasElement
+      for (const n of r.removedNodes) if (n === wave) finish(SETTLE)
+    }
   })
+  mo.observe(document.body, { childList: true })
   mo.observe(html, { attributes: true, attributeFilter: ['data-sweep'] })
-  const limit = setTimeout(finish, TURN_AT_MOST)
+  const limit = setTimeout(() => finish(0), TURN_AT_MOST)
 }
 
 /** The download buttons: the page turns as the download starts, then goes to the install steps. */
