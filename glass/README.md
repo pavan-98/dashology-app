@@ -4,9 +4,10 @@
 and its Android / iPhone tab bars (`.tabs`), with React portals: the pages and `app.js` stay as they are,
 and without WebGL2, with reduced motion or without JavaScript the CSS look in `style.css` stays. The big
 download buttons turn the page as the download starts (the kit's `sweepPage`: the page leans in, a lime
-wave crosses it, and the button says "Download started"); without WebGL2, view transitions or with
-reduced motion they are plain links. The page can't move to the install steps behind the wave: the kit
-ends a turn on any scroll.
+wave crosses it, and the button says "Download started"), then, once the wave has gone, scroll to that
+phone's install steps (`TURNS` in `main.tsx`: the home page's Android or iPhone tab, the update page's
+steps). Not behind the wave: the kit ends a turn on any scroll. Without WebGL2, view transitions or with
+reduced motion they are plain links, and the page goes to the steps at once.
 
 - `src/main.tsx`: which elements get glass, and how.
 - `src/liquid-glass/`: `engine.ts`, `dom-snapshot.ts`, `glass-layer.tsx`, `glass-lens.tsx` and the page

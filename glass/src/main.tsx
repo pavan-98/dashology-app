@@ -3,8 +3,8 @@
 // The pages stay plain HTML: this script finds the elements below and puts the kit's glass under
 // them through React portals (the glass's canvas becomes a child of the element, which the kit
 // calls its host). A download button turns the page (the kit's sweepPage): the page leans in
-// towards it while the download starts, a wave of lime crosses the screen, and the button says
-// the download has started. Without WebGL2, with reduced motion or without JavaScript, the site's own
+// towards it while the download starts, a wave of lime crosses the screen, the button says the
+// download has started, and the page goes on to that phone's install steps. Without WebGL2, with reduced motion or without JavaScript, the site's own
 // CSS look stays and the buttons are plain links. Built into /glass.js by build.mjs; the kit's
 // files in liquid-glass/ are copied verbatim from https://github.com/bilalgursen/liquid-glass
 // (MIT, see liquid-glass/LICENSE).
@@ -36,13 +36,22 @@ const GLASS: { selector: string; material: GlassMaterial; tint?: number; trigger
 // The Android / iPhone tab bars (app.js keeps them in step through aria-selected).
 const TABS = '.tabs[role="tablist"]'
 
-// The download buttons that turn the page. Behind the wave the button says the download has
-// started. (The page stays where it is: the kit ends a turn on any scroll, so it cannot move the
-// page to the install steps behind the wave.)
-const TURNS = ['#download', '#download-ios', '#update-download', '#alpha-download']
+// The download buttons that turn the page, and the install steps the page then goes to, with the
+// tab of that phone picked. Behind the wave the button says the download has started; once the
+// wave has gone, the page scrolls to the steps. (Not behind the wave: the kit ends a turn on any
+// scroll.)
+const TURNS: { selector: string; to: string; pick?: 'android' | 'ios' }[] = [
+  { selector: '#download', to: '#install', pick: 'android' },
+  { selector: '#download-ios', to: '#install', pick: 'ios' },
+  { selector: '#update-download', to: '#how' },
+  { selector: '#alpha-download', to: '#install' },
+]
 const STARTED = 'Download started'
 /** How long the button says so before it reads as before, ms. */
 const STARTED_FOR = 6000
+/** After the wave, a beat before the page scrolls, ms; and the longest a turn is waited for. */
+const SETTLE = 250
+const TURN_AT_MOST = 8000
 
 // The wave: a ring of the site's lime that opens from the button (deep, vivid, light, pale), with
 // the numbers the kit's own landing page turns with.
@@ -134,11 +143,32 @@ function followChips() {
   }
 }
 
-/** The download buttons: the page turns as the download starts. */
+/** Calls `then` once the page turn on the screen has ended (the kit marks it on <html>). */
+function afterTurn(then: () => void) {
+  const html = document.documentElement
+  let seen = html.hasAttribute('data-sweep')
+  let done = false
+  const finish = () => {
+    if (done) return
+    done = true
+    mo.disconnect()
+    clearTimeout(limit)
+    setTimeout(then, SETTLE)
+  }
+  const mo = new MutationObserver(() => {
+    if (html.hasAttribute('data-sweep')) seen = true
+    else if (seen) finish()
+  })
+  mo.observe(html, { attributes: true, attributeFilter: ['data-sweep'] })
+  const limit = setTimeout(finish, TURN_AT_MOST)
+}
+
+/** The download buttons: the page turns as the download starts, then goes to the install steps. */
 function setUpTurns() {
   let warmed = false
-  for (const selector of TURNS) {
+  for (const { selector, to, pick } of TURNS) {
     const button = document.querySelector<HTMLAnchorElement>(selector)
+    const steps = document.querySelector<HTMLElement>(to)
     if (!button) continue
     // The wave's programs and the first picture of the page are made ahead, while the page is idle.
     if (!warmed) {
@@ -146,10 +176,18 @@ function setUpTurns() {
       setTimeout(() => warmSweep(button, TURN.from), SWEEP.warm)
     }
     let restore = 0
+    /** To the install steps of that phone, unless the rider has scrolled away meanwhile. */
+    const toSteps = (from: number) => {
+      if (!steps || Math.abs(scrollY - from) > 40) return
+      if (pick) steps.querySelector<HTMLElement>(`[data-pick="${pick}"]`)?.click()
+      // Smooth, or at once under reduced motion (style.css's scroll-behavior).
+      steps.scrollIntoView({ block: 'start' })
+    }
     button.addEventListener('click', (e) => {
       const href = button.getAttribute('href')
       if (!href || button.getAttribute('aria-disabled') === 'true') return
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const from = scrollY
       // app.js writes the label (the version); it is put back as it was.
       const label = button.querySelector('span[id$="-label"]')
       // The page leans in for as long as the kit's lean takes; the download starts at once.
@@ -171,10 +209,15 @@ function setUpTurns() {
           }, STARTED_FOR)
         },
       })
-      // Nothing plays (reduced motion, no WebGL, no view transitions): the link does as it always did.
-      if (!played) return
-      e.preventDefault()
-      location.assign(href)
+      if (played) {
+        e.preventDefault()
+        location.assign(href)
+        afterTurn(() => toSteps(from))
+      } else {
+        // Nothing plays (reduced motion, no WebGL, no view transitions): the link downloads as it
+        // always did, and the page goes to the steps.
+        setTimeout(() => toSteps(from), SETTLE)
+      }
     })
   }
 }
