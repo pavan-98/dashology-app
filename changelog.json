@@ -1,6 +1,12 @@
 {
   "versions": [
     {
+      "version": "2.2.0",
+      "changes": [
+        "Navigate without downloading a map: with the internet, a place can have its routes planned online on OpenStreetMap's routing server (it asks first, and only the start and destination are sent), or be handed to Google Maps, whose turns reach the dash as usual"
+      ]
+    },
+    {
       "version": "2.1.0",
       "changes": [
         "Share a ride: a new Bike tab sets how your bike looks on the picture: on its studio grey, on the dark card, on your colour or big across a story, with the photo on either side",
