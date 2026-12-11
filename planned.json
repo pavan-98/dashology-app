@@ -18,6 +18,12 @@
       "title": "More than one bike",
       "text": "A profile for each bike, with its own values, logbook, photo, name and riding-mode presets, and a switch between them; each ride remembers the bike it was ridden on.",
       "platforms": ["android", "ios"]
+    },
+    {
+      "id": "find-riders",
+      "title": "Find other riders",
+      "text": "Find other Dashology riders near you and meet up for a ride. It stays off until you switch it on, and you choose what others can see.",
+      "platforms": ["android", "ios"]
     }
   ]
 }
