@@ -1,13 +1,23 @@
 {
   "builds": [
     {
+      "name": "1.0.0 alpha 9",
+      "version": "1.0.0",
+      "build": 10000,
+      "date": "2026-12-12T06:03:00Z",
+      "file": "/alpha/Dashology-ios-1.0.0-alpha.9.ipa",
+      "size": 3967035,
+      "sha256": "415f1df30cdc0dcdde7f55a848d0adfb62fa0e078d187ecb62c5a74a578e5f26",
+      "changes": [
+        "A newer test build shows on Home and in Settings → About, and opens a sheet with what changed and Update, as on Android",
+        "What's new lists newer versions and test builds on top, marked New, above the one installed"
+      ]
+    },
+    {
       "name": "1.0.0 alpha 8",
       "version": "1.0.0",
       "build": 10000,
       "date": "2026-12-11T20:00:00Z",
-      "file": "/alpha/Dashology-ios-1.0.0-alpha.8.ipa",
-      "size": 3944747,
-      "sha256": "3ab82f5eb88424fac924d25593a4221b78d254930a028a111fdff34702764fcc",
       "changes": [
         "Settings → About → Planned features lists what is planned for later versions"
       ]
