@@ -1,0 +1,14 @@
+{
+  "name": "dashology-website-glass",
+  "private": true,
+  "type": "module",
+  "description": "The website's Liquid Glass: builds ../glass.js from src/ (React and four files of the Liquid Glass UI kit).",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

@@ -406,3 +406,19 @@ footer .wrap { display: grid; gap: 10px; max-width: 820px; margin-inline: auto; 
   html { scroll-behavior: auto; }
   .button, .shots img { transition: none; }
 }
+
+/* Liquid Glass (glass.js): the glass draws under these once it is ready; until then, and without
+   WebGL2 or with reduced motion, the looks above stay. */
+.tabs[data-glass-host] button { position: relative; isolation: isolate; }
+.tabs[data-glass-host] button[aria-selected="true"] { background: none; }
+.glass-highlight { position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--accent); }
+[data-glass-moving] .glass-highlight { opacity: 0; }
+[data-glass-traveling] button[aria-selected="true"] { color: var(--ink-3); }
+.button[data-glass-ready]:hover, .share-btn[data-glass-ready]:hover { transform: none; }
+/* The lime glow the flat button has, under the glass (which takes the button's own shadow off). */
+.button:not(.ghost):not(.off)[data-glass-ready]::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 8px 28px rgb(120 190 32 / 0.3);
+}
+/* The page's colour over the page, under the header, while a download button takes the page to the install steps. */
+.glass-veil { position: fixed; inset: 0; z-index: 9; background: var(--bg); opacity: 0; pointer-events: none; }
