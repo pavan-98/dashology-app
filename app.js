@@ -80,6 +80,11 @@ function pick(platform) {
   for (const panel of document.querySelectorAll("[role=tabpanel][data-platform]")) {
     panel.hidden = panel.dataset.platform !== platform;
   }
+  // after a link to one phone's install steps, the address follows the phone picked, so it can be
+  // copied and shared as it is
+  if (installFor(location.hash) && location.hash !== INSTALL_HASH[platform]) {
+    history.replaceState(null, "", INSTALL_HASH[platform]);
+  }
 }
 
 // the links to one phone's install steps
@@ -96,6 +101,15 @@ function openInstall(platform, smooth) {
   if (!section) return;
   pick(platform);
   section.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "instant" });
+  if (!smooth) return;
+  // pictures loading on the way can move the steps while the page glides there: once it stops, put
+  // them back at the top if they moved (browsers without scrollend skip this)
+  const at = section.getBoundingClientRect().top + scrollY;
+  addEventListener("scrollend", () => {
+    if (Math.abs(section.getBoundingClientRect().top + scrollY - at) > 4) {
+      section.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, { once: true });
 }
 
 function setUpTabs() {
@@ -105,8 +119,6 @@ function setUpTabs() {
       const before = tab.getBoundingClientRect().top;
       pick(tab.dataset.pick);
       window.scrollBy(0, tab.getBoundingClientRect().top - before);
-      // the address follows the phone picked, so it can be copied and shared as it is
-      if (installFor(location.hash)) history.replaceState(null, "", INSTALL_HASH[tab.dataset.pick]);
     });
     tab.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -127,7 +139,17 @@ function setUpTabs() {
     for (const type of ["wheel", "touchmove", "keydown"]) addEventListener(type, () => { moved = true; }, { once: true, passive: true });
     addEventListener("load", () => { if (!moved && installFor(location.hash)) openInstall(start, false); }, { once: true });
   }
-  // a link to them on this page (How to install on Android or iPhone)
+  // a link to them on this page (How to install on Android or iPhone), also when the address already
+  // has it and the browser would do nothing
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest?.("a[href^='#']");
+    const platform = link && installFor(link.getAttribute("href"));
+    if (!platform || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (location.hash !== INSTALL_HASH[platform]) history.pushState(null, "", INSTALL_HASH[platform]);
+    openInstall(platform, true);
+  });
+  // back and forward between them
   addEventListener("hashchange", () => {
     const platform = installFor(location.hash);
     if (platform) openInstall(platform, true);
