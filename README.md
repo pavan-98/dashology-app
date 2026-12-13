@@ -193,12 +193,15 @@ This repository holds Dashology's releases and its website, not the app's code:
   APK, `/download/ios` to the newest IPA, `/ios` to the iPhone tabs, and `/install/android` and
   `/install/iphone`, the links to share, to that phone's install steps). `/ios-update` is the iPhone
   app's update page, where its update sheet leads.
-- `alpha/` (`index.html` is the page): the iPhone app's test builds before its first release. The page
-  ([dashology.vercel.app/alpha](https://dashology.vercel.app/alpha), linked from nowhere, shared with testers)
-  offers the newest build with install and update steps, a form to report problems, and the builds'
-  changes; `alpha/alpha.json` lists the builds (newest first, only the newest with its file), and
-  `/download/ios-alpha` serves the newest. The builds' changes also show, without a download, in the
-  iPhone changelog on the home and update pages.
+- `beta/` (`index.html` is the page): the iPhone app's test builds before its first release (the alphas
+  until 2026-12-13, the beta since). The page ([dashology.vercel.app/beta](https://dashology.vercel.app/beta),
+  linked from the beta banner at the top of the home and update pages; `/alpha` leads there) offers the
+  newest build with install and update steps, a form to report problems, and the builds' changes;
+  `beta/beta.json` lists the builds (newest first, only the newest with its file; test builds of the app
+  read it to offer a newer one), and `/download/ios-beta` (and the old `/download/ios-alpha`) serves the
+  newest. The builds' changes also show, without a download, in the iPhone changelog on the home and
+  update pages. `alpha/alpha.json` is the list as it stood at the first beta, kept for the alpha builds,
+  which read it there and find the beta in it; remove it once no tester is on an alpha.
 - `404.html`: the page for addresses that don't exist.
 - `glass.js`: Liquid Glass on the website's buttons, chips and Android / iPhone tabs, and the page turn of
   the download buttons, built from `glass/` (React
@@ -207,11 +210,11 @@ This repository holds Dashology's releases and its website, not the app's code:
 - For search engines and AI assistants: `robots.txt` (everyone may read the site, `/api/` excepted),
   `sitemap.xml` (the home and update pages), `llms.txt` (the facts about Dashology in plain text, for
   AI assistants), and structured data in `index.html` (the apps and the questions, schema.org JSON-LD)
-  next to its visible "Questions" section. The alpha page and the API answer with `noindex`.
+  next to its visible "Questions" section. The beta page and the API answer with `noindex`.
 - Visits are counted with Vercel Web Analytics (Vercel → the project → Analytics): each page loads
   `/_vercel/insights/script.js`; no cookies. The footer says so.
 - `api/feedback.js` (with `package.json`): the forms (ideas and feedback on the home page, problems on the
-  alpha page) post here, and each message is kept as a JSON file in the private Vercel Blob store
+  beta page, form `beta-release`; `alpha-release` was its name before) post here, and each message is kept as a JSON file in the private Vercel Blob store
   `dashology-feedback` (Vercel → Storage), under `feedback/<form>/<date>/`. Only what the form asks for
   is kept.
 

@@ -12,8 +12,8 @@
 // /download/ios.
 // The iPhone update page (/ios-update, where the app's update sheet leads) shows the newest IPA from
 // altstore.json and, below the steps, changelog-ios.json; until the first iPhone release, "Coming soon".
-// The alpha page (/alpha, shared with testers, linked from nowhere) offers the newest test build from
-// alpha/alpha.json. The test builds' changes also show, without a download, in the iPhone changelogs of
+// The beta page (/beta, linked from the beta banner at the top of the home and update pages; /alpha leads
+// there) offers the newest test build from beta/beta.json. The test builds' changes also show, without a download, in the iPhone changelogs of
 // the home and update pages, so everyone sees what's in the works.
 // The feedback forms post to /api/feedback, which keeps each message in a private Vercel Blob store.
 "use strict";
@@ -271,23 +271,23 @@ function showChangelog(box, versions, latest, file) {
 }
 
 // the test builds, newest first, as changelog entries
-function alphaVersions(alpha) {
-  return ((alpha && alpha.builds) || []).map((b) => ({ version: b.name, changes: b.changes || [], date: b.date }));
+function betaVersions(beta) {
+  return ((beta && beta.builds) || []).map((b) => ({ version: b.name, changes: b.changes || [], date: b.date }));
 }
 
 // the iPhone's changelog on the home and update pages: the test builds (while there are any) above the
 // releases
 async function showIosChangelog(box, latest) {
-  const [versions, alpha] = await Promise.all([json("/changelog-ios.json"), json("/alpha/alpha.json")]);
-  const builds = alphaVersions(alpha);
+  const [versions, beta] = await Promise.all([json("/changelog-ios.json"), json("/beta/beta.json")]);
+  const builds = betaVersions(beta);
   const released = versions && versions.versions && versions.versions.length ? versions.versions : null;
   box.replaceChildren();
   if (builds.length) {
     const part = el("div", { class: "versions" });
-    showChangelog(part, builds, { version: builds[0].version, published: builds[0].date, tag: "In testing" }, null);
+    showChangelog(part, builds, { version: builds[0].version, published: builds[0].date, tag: "Beta" }, null);
     box.append(el("p", { class: "meta lead-in" }, released
-      ? "In testing for the next version:"
-      : "The first iPhone version is in testing. What the test builds changed so far:"), part);
+      ? "In beta for the next version:"
+      : "The first iPhone version is in beta. What the test builds changed so far:"), part);
   }
   if (released) {
     const part = el("div", { class: "versions" });
@@ -403,27 +403,27 @@ async function setUpIosUpdate() {
   await showIosChangelog(document.getElementById("versions-update"), latest);
 }
 
-// --- the alpha page: the newest test build, and the test builds' changes
+// --- the beta page: the newest test build, and the test builds' changes
 
-async function setUpAlpha() {
-  const alpha = await json("/alpha/alpha.json");
-  const builds = (alpha && alpha.builds) || [];
+async function setUpBeta() {
+  const beta = await json("/beta/beta.json");
+  const builds = (beta && beta.builds) || [];
   const build = builds.find((b) => b.file);
   if (build) {
-    document.getElementById("alpha-title").textContent = `Dashology ${build.name}`;
-    document.getElementById("alpha-download").href = build.file;
-    document.getElementById("alpha-label").textContent = `Download ${build.name}`;
+    document.getElementById("beta-title").textContent = `Dashology ${build.name}`;
+    document.getElementById("beta-download").href = build.file;
+    document.getElementById("beta-label").textContent = `Download ${build.name}`;
     const size = build.size ? `${megabytes(build.size)} · ` : "";
-    document.getElementById("alpha-meta").textContent = `${size}Built ${date(build.date)} · Installs over the Dashology you have`;
+    document.getElementById("beta-meta").textContent = `${size}Built ${date(build.date)} · Installs over the Dashology you have`;
     if (build.sha256) {
-      const sha = document.getElementById("alpha-sha");
+      const sha = document.getElementById("beta-sha");
       sha.hidden = false;
       sha.replaceChildren("SHA-256 ", el("code", {}, build.sha256));
     }
     for (const input of document.querySelectorAll("[data-build]")) if (!input.value) input.value = build.name;
   }
-  const versions = alphaVersions(alpha);
-  const box = document.getElementById("versions-alpha");
+  const versions = betaVersions(beta);
+  const box = document.getElementById("versions-beta");
   if (versions.length) {
     showChangelog(box, versions, { version: versions[0].version, published: versions[0].date, tag: "Newest" }, null);
   } else {
@@ -481,7 +481,7 @@ setUpForms();
 
 const PAGE = document.body.dataset.page || "home";
 if (PAGE === "ios-update") setUpIosUpdate();
-if (PAGE === "alpha") setUpAlpha();
+if (PAGE === "beta") setUpBeta();
 
 if (PAGE === "home") (async () => {
   const [release, versions] = await Promise.all([latestRelease(), json("/changelog.json")]);

@@ -11,7 +11,7 @@
 - Android: Android 13 or newer. The arrows come from Google Maps' navigation on the phone (Waze can't be
   read), or from Dashology's own navigation on offline maps downloaded from Geofabrik (beta). Installed from the APK on the website, not the Play Store; it updates itself.
 - iPhone: iOS 18 or newer. Directions are planned inside the app with Apple Maps (iPhone apps can't read
-  Google Maps). The first iPhone version is in testing. It isn't on the App Store: riders sign it with
+  Google Maps). The iPhone app is in beta: test builds of the first version are on the beta page. It isn't on the App Store: riders sign it with
   their own free Apple ID through SideStore, AltStore or Sideloadly.
 - Price: free to download and use. No account, no advertising.
 - Privacy: rides, the bike's data and the logbook stay on the phone. On Android, map pictures under a
@@ -45,6 +45,8 @@
   [on iPhone](https://dashology.vercel.app/install/iphone): the home page's install steps for that phone.
 - [Update Dashology for iPhone](https://dashology.vercel.app/ios-update): the newest iPhone version and
   how to install it over the one you have.
+- [Dashology for iPhone, beta](https://dashology.vercel.app/beta): the newest test build of the iPhone
+  app, how to install and update it, a form to report problems, and what each test build changed.
 
 ## Downloads and changelogs
 

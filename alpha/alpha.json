@@ -1,13 +1,24 @@
 {
   "builds": [
     {
+      "name": "1.0.0 beta 1",
+      "version": "1.0.0",
+      "build": 10000,
+      "date": "2026-12-13T12:00:00Z",
+      "file": "/beta/Dashology-ios-1.0.0-beta.1.ipa",
+      "size": 3975573,
+      "sha256": "7d837a7558c15f58df13d829497bc57ed0b81c5a118015c7276c4b9d3b0f2d3c",
+      "changes": [
+        "Dashology for iPhone is now in beta: the test builds are on the website's beta page, and the app offers a newer one",
+        "Status and Logbook on the Bike tab, and every other row of choices, show the one picked in your colour",
+        "The KMSense card on the Bike tab's Logbook looks as on Android, with KMSense's logo and buttons for fuel, services and everything"
+      ]
+    },
+    {
       "name": "1.0.0 alpha 9",
       "version": "1.0.0",
       "build": 10000,
       "date": "2026-12-12T06:03:00Z",
-      "file": "/alpha/Dashology-ios-1.0.0-alpha.9.ipa",
-      "size": 3967035,
-      "sha256": "415f1df30cdc0dcdde7f55a848d0adfb62fa0e078d187ecb62c5a74a578e5f26",
       "changes": [
         "A newer test build shows on Home and in Settings → About, and opens a sheet with what changed and Update, as on Android",
         "What's new lists newer versions and test builds on top, marked New, above the one installed"
