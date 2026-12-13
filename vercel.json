@@ -23,6 +23,21 @@
       "permanent": false
     },
     {
+      "source": "/install/android",
+      "destination": "/#install-android",
+      "permanent": false
+    },
+    {
+      "source": "/install/iphone",
+      "destination": "/#install-iphone",
+      "permanent": false
+    },
+    {
+      "source": "/install/ios",
+      "destination": "/#install-iphone",
+      "permanent": false
+    },
+    {
       "source": "/update/ios",
       "destination": "/ios-update",
       "permanent": false

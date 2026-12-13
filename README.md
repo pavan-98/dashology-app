@@ -190,7 +190,8 @@ This repository holds Dashology's releases and its website, not the app's code:
   "Planned features" section and built into both apps (Settings → About → Planned features).
 - `index.html`, `ios-update.html`, `style.css`, `app.js`, `img/`, `fonts/`: the website, served by Vercel at
   [dashology.vercel.app](https://dashology.vercel.app) (`vercel.json` sends `/download` to the latest
-  APK, `/download/ios` to the newest IPA and `/ios` to the iPhone tabs). `/ios-update` is the iPhone
+  APK, `/download/ios` to the newest IPA, `/ios` to the iPhone tabs, and `/install/android` and
+  `/install/iphone`, the links to share, to that phone's install steps). `/ios-update` is the iPhone
   app's update page, where its update sheet leads.
 - `alpha/` (`index.html` is the page): the iPhone app's test builds before its first release. The page
   ([dashology.vercel.app/alpha](https://dashology.vercel.app/alpha), linked from nowhere, shared with testers)
