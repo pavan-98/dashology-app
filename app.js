@@ -5,7 +5,9 @@
 //    changelog-ios.json. Both are written here by the app's release workflow; until the first iPhone
 //    release they are missing and the iPhone button says "Coming soon".
 // The tabs (Android / iPhone) are kept in step across the sections. They start on the iPhone on an
-// iPhone or with /#iphone (where /ios leads), otherwise on Android.
+// iPhone or with /#iphone (where /ios leads), otherwise on Android. /#install-android and
+// /#install-iphone (where /install/android and /install/iphone lead, the links to share) open that
+// phone's install steps, whatever phone reads them.
 // Without JavaScript the Android tabs show and the download buttons still point at /download and
 // /download/ios.
 // The iPhone update page (/ios-update, where the app's update sheet leads) shows the newest IPA from
@@ -78,6 +80,36 @@ function pick(platform) {
   for (const panel of document.querySelectorAll("[role=tabpanel][data-platform]")) {
     panel.hidden = panel.dataset.platform !== platform;
   }
+  // after a link to one phone's install steps, the address follows the phone picked, so it can be
+  // copied and shared as it is
+  if (installFor(location.hash) && location.hash !== INSTALL_HASH[platform]) {
+    history.replaceState(null, "", INSTALL_HASH[platform]);
+  }
+}
+
+// the links to one phone's install steps
+const INSTALL_FOR = { "#install-android": "android", "#install-iphone": "ios", "#install-ios": "ios" };
+const INSTALL_HASH = { android: "#install-android", ios: "#install-iphone" };
+
+function installFor(hash) {
+  return INSTALL_FOR[hash.toLowerCase()];
+}
+
+// picks the phone and brings its install steps to the top, under the header
+function openInstall(platform, smooth) {
+  const section = document.getElementById("install");
+  if (!section) return;
+  pick(platform);
+  section.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "instant" });
+  if (!smooth) return;
+  // pictures loading on the way can move the steps while the page glides there: once it stops, put
+  // them back at the top if they moved (browsers without scrollend skip this)
+  const at = section.getBoundingClientRect().top + scrollY;
+  addEventListener("scrollend", () => {
+    if (Math.abs(section.getBoundingClientRect().top + scrollY - at) > 4) {
+      section.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, { once: true });
 }
 
 function setUpTabs() {
@@ -96,8 +128,32 @@ function setUpTabs() {
     });
   }
   const hash = location.hash.toLowerCase();
-  const start = hash === "#iphone" || hash === "#ios" ? "ios" : hash === "#android" ? "android" : IPHONE ? "ios" : "android";
+  const start = installFor(hash)
+    || (hash === "#iphone" || hash === "#ios" ? "ios" : hash === "#android" ? "android" : IPHONE ? "ios" : "android");
   pick(start);
+  if (installFor(hash) && document.getElementById("install")) {
+    // no element has these ids, so the browser doesn't scroll by itself: open the steps now, and once
+    // more when the page has loaded (fonts and pictures can move it), unless the reader has scrolled
+    openInstall(start, false);
+    let moved = false;
+    for (const type of ["wheel", "touchmove", "keydown"]) addEventListener(type, () => { moved = true; }, { once: true, passive: true });
+    addEventListener("load", () => { if (!moved && installFor(location.hash)) openInstall(start, false); }, { once: true });
+  }
+  // a link to them on this page (How to install on Android or iPhone), also when the address already
+  // has it and the browser would do nothing
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest?.("a[href^='#']");
+    const platform = link && installFor(link.getAttribute("href"));
+    if (!platform || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (location.hash !== INSTALL_HASH[platform]) history.pushState(null, "", INSTALL_HASH[platform]);
+    openInstall(platform, true);
+  });
+  // back and forward between them
+  addEventListener("hashchange", () => {
+    const platform = installFor(location.hash);
+    if (platform) openInstall(platform, true);
+  });
   if (start === "ios") {
     document.getElementById("platforms")?.classList.add("ios-first");
     const shot = document.getElementById("hero-shot");
@@ -296,6 +352,29 @@ function setUpSharing() {
   }
 }
 
+// the install steps' own links: the share sheet on a phone, else copied
+function setUpStepLinks() {
+  for (const button of document.querySelectorAll("[data-share-steps]")) {
+    const label = button.querySelector("span");
+    const text = label.textContent;
+    button.addEventListener("click", async () => {
+      const url = button.dataset.shareSteps;
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+        navigator.share({ title: button.dataset.shareTitle, url }).catch(() => {});
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        label.textContent = "Link copied";
+      } catch {
+        label.textContent = url;
+      }
+      button.classList.add("done");
+      setTimeout(() => { label.textContent = text; button.classList.remove("done"); }, 2500);
+    });
+  }
+}
+
 // --- the iPhone update page: the newest version from altstore.json, its changelog below the steps
 
 async function setUpIosUpdate() {
@@ -397,6 +476,7 @@ function setUpForms() {
 
 setUpSharing();
 setUpTabs();
+setUpStepLinks();
 setUpForms();
 
 const PAGE = document.body.dataset.page || "home";

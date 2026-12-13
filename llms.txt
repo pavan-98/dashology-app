@@ -41,6 +41,8 @@
 - [Home](https://dashology.vercel.app/): what Dashology does, the bikes, the downloads, install steps
   for Android and iPhone, how it works on the ride, both changelogs, the planned features, and a form for
   ideas and feedback.
+- [How to install on Android](https://dashology.vercel.app/install/android) and
+  [on iPhone](https://dashology.vercel.app/install/iphone): the home page's install steps for that phone.
 - [Update Dashology for iPhone](https://dashology.vercel.app/ios-update): the newest iPhone version and
   how to install it over the one you have.
 
