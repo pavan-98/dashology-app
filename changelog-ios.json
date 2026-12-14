@@ -1,0 +1,21 @@
+{
+  "versions": [
+    {
+      "version": "1.0.0",
+      "changes": [
+        "Dashology for iPhone: plan a route with Apple Maps and each turn shows on your Kawasaki's dash, also with the phone locked in your pocket",
+        "The dash's arrows match the route: U-turns stay U-turns until you have turned round, and sharp turns, exits, ramps, merges and each roundabout exit get their own arrow, in the app too",
+        "Navigate is a full-screen map with a panel you drag up and down: search as you type, your starred and recent places one tap away, press and hold the map to drop a pin, and up to three routes to pick from",
+        "Spoken turns, map styles, the route's colour, and no motorways or tolls, in Settings → Navigation",
+        "Save a route to ride it later without signal; with no signal, the dash points you back to the route when you leave it",
+        "A Live Activity on the Lock Screen and in the Dynamic Island: the next turn, the bike's range and the ride you are recording, with buttons to pause, stop or end the route",
+        "On an Apple Watch, the Live Activity shows in the Smart Stack: the next turn and its distance, or the ride you are recording",
+        "Rides recorded with the bike's own data: the track on Apple Maps, charts, bends, records, and share cards with your bike in four looks, or your speed and lean in place of the map",
+        "Give your bike a name in Settings → Your bike: Home, the Bike tab, the Live Activity and the share card show it",
+        "The bike's values and settings, a logbook of refuels, battery readings and maintenance (with KMSense one tap away), and where you parked",
+        "Rides and backups move between the iPhone and the Android app, raw ride files included",
+        "A new version shows on Home and in Settings → About, with what changed and how to install it; What's new and Planned features are in Settings → About"
+      ]
+    }
+  ]
+}
