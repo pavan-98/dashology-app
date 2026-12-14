@@ -23,12 +23,22 @@
       "permanent": true
     },
     {
+      "source": "/beta/",
+      "destination": "/#iphone",
+      "permanent": true
+    },
+    {
       "source": "/beta/:path*",
       "destination": "/#iphone",
       "permanent": true
     },
     {
       "source": "/alpha",
+      "destination": "/#iphone",
+      "permanent": true
+    },
+    {
+      "source": "/alpha/",
       "destination": "/#iphone",
       "permanent": true
     },
