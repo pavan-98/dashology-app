@@ -1,6 +1,15 @@
 {
   "versions": [
     {
+      "version": "2.2.3",
+      "changes": [
+        "Dashology's own navigation shows a U-turn through a gap in the divider as a U-turn on the dash, not as a left or right turn, and keeps showing it until you have turned round",
+        "Sharp turns and the turn after a U-turn get the right arrow: each turn is measured along the road, not from its first few metres",
+        "Merges point to the side you move to, the same with offline maps and online routes, and a fork where the route keeps straight on is announced",
+        "The sharp-turn arrows in the app point the right way up"
+      ]
+    },
+    {
       "version": "2.2.2",
       "changes": [
         "Curvy and Extra curvy routes now work on long trips with offline maps: beyond about 120 km they are planned in stages along the fastest way, on ordinary roads beside it rather than the motorway, instead of giving up",
