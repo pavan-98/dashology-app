@@ -1,0 +1,49 @@
+{
+  "name": "Dashology",
+  "identifier": "io.github.pavan98.dashology.source",
+  "subtitle": "Directions on your Kawasaki's dash",
+  "website": "https://dashology.vercel.app",
+  "iconURL": "https://dashology.vercel.app/img/icon-ios.png",
+  "tintColor": "78BE20",
+  "apps": [
+    {
+      "name": "Dashology",
+      "bundleIdentifier": "io.github.pavan98.dashology",
+      "developerName": "Pavan Kalyan Neerukonda",
+      "subtitle": "Directions on your Kawasaki's dash",
+      "localizedDescription": "Apple Maps directions on the TFT dash of Kawasaki motorcycles over Bluetooth, ride recording, the bike's data and a logbook. Dashology © 2026 Pavan Kalyan Neerukonda.",
+      "iconURL": "https://dashology.vercel.app/img/icon-ios.png",
+      "tintColor": "78BE20",
+      "category": "navigation",
+      "screenshots": [
+        "https://dashology.vercel.app/img/ios-home.webp",
+        "https://dashology.vercel.app/img/ios-ride.webp",
+        "https://dashology.vercel.app/img/ios-live.webp",
+        "https://dashology.vercel.app/img/ios-watch.webp",
+        "https://dashology.vercel.app/img/ios-navigate.webp",
+        "https://dashology.vercel.app/img/ios-bike.webp"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "10000",
+          "date": "2026-12-14T20:04:06Z",
+          "localizedDescription": "• Dashology for iPhone: plan a route with Apple Maps and each turn shows on your Kawasaki's dash, also with the phone locked in your pocket\n• The dash's arrows match the route: U-turns stay U-turns until you have turned round, and sharp turns, exits, ramps, merges and each roundabout exit get their own arrow, in the app too\n• Navigate is a full-screen map with a panel you drag up and down: search as you type, your starred and recent places one tap away, press and hold the map to drop a pin, and up to three routes to pick from\n• Spoken turns, map styles, the route's colour, and no motorways or tolls, in Settings → Navigation\n• Save a route to ride it later without signal; with no signal, the dash points you back to the route when you leave it\n• A Live Activity on the Lock Screen and in the Dynamic Island: the next turn, the bike's range and the ride you are recording, with buttons to pause, stop or end the route\n• On an Apple Watch, the Live Activity shows in the Smart Stack: the next turn and its distance, or the ride you are recording\n• Rides recorded with the bike's own data: the track on Apple Maps, charts, bends, records, and share cards with your bike in four looks, or your speed and lean in place of the map\n• Give your bike a name in Settings → Your bike: Home, the Bike tab, the Live Activity and the share card show it\n• The bike's values and settings, a logbook of refuels, battery readings and maintenance (with KMSense one tap away), and where you parked\n• Rides and backups move between the iPhone and the Android app, raw ride files included\n• A new version shows on Home and in Settings → About, with what changed and how to install it; What's new and Planned features are in Settings → About",
+          "downloadURL": "https://github.com/pavan-98/dashology-app/releases/download/ios-v1.0.0/Dashology-ios-v1.0.0.ipa",
+          "size": 3939151,
+          "sha256": "710cf362f4a7ef6679ce5b73fbc3c895a0c342fc7fb982daf91b9fc6edec22ac",
+          "minOSVersion": "18.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "Dashology connects to your Kawasaki's dash to show directions, the phone's battery and calls on it, and to read the bike's data.",
+          "NSLocationWhenInUseUsageDescription": "Dashology uses GPS to give directions and to record your rides. It stays on the phone.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Dashology uses GPS to give directions and record rides while the phone is locked in your pocket. It stays on the phone."
+        }
+      }
+    }
+  ],
+  "news": []
+}
