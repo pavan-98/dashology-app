@@ -14,18 +14,33 @@
     },
     {
       "source": "/download/ios-beta",
-      "destination": "/beta/Dashology-ios-1.0.0-beta.1.ipa",
-      "permanent": false
+      "destination": "/download/ios",
+      "permanent": true
     },
     {
       "source": "/download/ios-alpha",
-      "destination": "/download/ios-beta",
-      "permanent": false
+      "destination": "/download/ios",
+      "permanent": true
+    },
+    {
+      "source": "/beta",
+      "destination": "/#iphone",
+      "permanent": true
+    },
+    {
+      "source": "/beta/:path*",
+      "destination": "/#iphone",
+      "permanent": true
     },
     {
       "source": "/alpha",
-      "destination": "/beta",
-      "permanent": false
+      "destination": "/#iphone",
+      "permanent": true
+    },
+    {
+      "source": "/alpha/:path*",
+      "destination": "/#iphone",
+      "permanent": true
     },
     {
       "source": "/ios",
@@ -151,46 +166,6 @@
       ]
     },
     {
-      "source": "/beta/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/beta/(.*\\.ipa)",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/octet-stream"
-        },
-        {
-          "key": "Content-Disposition",
-          "value": "attachment"
-        }
-      ]
-    },
-    {
-      "source": "/beta",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
-    },
-    {
-      "source": "/beta/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
-    },
-    {
       "source": "/api/(.*)",
       "headers": [
         {
@@ -205,19 +180,6 @@
         {
           "key": "Content-Type",
           "value": "text/plain; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/alpha/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
         }
       ]
     }

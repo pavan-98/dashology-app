@@ -67,13 +67,6 @@ nav a {
 }
 nav a:hover { background: var(--surface); color: var(--ink); }
 
-/* the beta banner above the header (home and update pages) */
-.beta-banner { background: rgb(245 165 36 / 0.1); border-bottom: 1px solid rgb(245 165 36 / 0.35); }
-.beta-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; font-size: 0.9rem; }
-.beta-row p { flex: 1; color: var(--ink-2); }
-.tag.beta { background: rgb(245 165 36 / 0.18); color: var(--amber); flex: none; }
-.beta-link { color: var(--amber); font-weight: 600; white-space: nowrap; text-decoration: none; }
-.beta-link:hover { text-decoration: underline; }
 
 /* hero */
 .hero {
@@ -254,16 +247,9 @@ code { font-size: 0.86em; color: var(--ink-2); background: var(--surface-2); pad
 .update-card { padding: 26px; }
 .update-card .sha { font-size: 0.78rem; }
 
-/* the alpha page's warning */
-.callout {
-  margin-top: 28px; padding: 18px 20px; border-radius: var(--radius);
-  border: 1px solid rgb(245 165 36 / 0.45); background: rgb(245 165 36 / 0.08);
-}
-.callout h3 { color: var(--amber); font-size: 1rem; margin-bottom: 8px; }
-.callout ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--ink-2); font-size: 0.93rem; }
 .update-card h3 .tag { margin-left: auto; }
 
-/* forms: feedback on the home page, problems on the alpha page */
+/* forms: feedback on the home page */
 .feedback { display: grid; gap: 18px; max-width: 760px; }
 .feedback .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .field { display: grid; gap: 6px; font-size: 0.9rem; font-weight: 600; color: var(--ink-2); }
@@ -395,8 +381,6 @@ footer .wrap { display: grid; gap: 10px; max-width: 820px; margin-inline: auto; 
   .trouble { max-width: none; }
 }
 @media (max-width: 620px) {
-  .beta-row { flex-wrap: wrap; row-gap: 4px; }
-  .beta-row p { flex-basis: calc(100% - 70px); }
   .platforms { grid-template-columns: 1fr; }
   .gallery {
     display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px;

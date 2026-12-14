@@ -12,9 +12,8 @@
 // /download/ios.
 // The iPhone update page (/ios-update, where the app's update sheet leads) shows the newest IPA from
 // altstore.json and, below the steps, changelog-ios.json; until the first iPhone release, "Coming soon".
-// The beta page (/beta, linked from the beta banner at the top of the home and update pages; /alpha leads
-// there) offers the newest test build from beta/beta.json. The test builds' changes also show, without a download, in the iPhone changelogs of
-// the home and update pages, so everyone sees what's in the works.
+// The iPhone's test builds (alpha and beta) ended with its first release, 1.0.0: /beta and /alpha lead to
+// /#iphone.
 // The feedback forms post to /api/feedback, which keeps each message in a private Vercel Blob store.
 "use strict";
 
@@ -270,30 +269,16 @@ function showChangelog(box, versions, latest, file) {
   if (file) box.append(el("p", { class: "meta" }, el("a", { href: file }, "The changelog as a file")));
 }
 
-// the test builds, newest first, as changelog entries
-function betaVersions(beta) {
-  return ((beta && beta.builds) || []).map((b) => ({ version: b.name, changes: b.changes || [], date: b.date }));
-}
-
-// the iPhone's changelog on the home and update pages: the test builds (while there are any) above the
-// releases
+// the iPhone's changelog on the home and update pages
 async function showIosChangelog(box, latest) {
-  const [versions, beta] = await Promise.all([json("/changelog-ios.json"), json("/beta/beta.json")]);
-  const builds = betaVersions(beta);
+  const versions = await json("/changelog-ios.json");
   const released = versions && versions.versions && versions.versions.length ? versions.versions : null;
   box.replaceChildren();
-  if (builds.length) {
-    const part = el("div", { class: "versions" });
-    showChangelog(part, builds, { version: builds[0].version, published: builds[0].date, tag: "Beta" }, null);
-    box.append(el("p", { class: "meta lead-in" }, released
-      ? "In beta for the next version:"
-      : "The first iPhone version is in beta. What the test builds changed so far:"), part);
-  }
   if (released) {
     const part = el("div", { class: "versions" });
     showChangelog(part, released, latest, "/changelog-ios.json");
     box.append(part);
-  } else if (!builds.length) {
+  } else {
     box.append(el("p", { class: "sub" }, versions === null
       ? "The first iPhone version is on its way; its changes will show here."
       : "The changelog couldn't be loaded."));
@@ -403,34 +388,6 @@ async function setUpIosUpdate() {
   await showIosChangelog(document.getElementById("versions-update"), latest);
 }
 
-// --- the beta page: the newest test build, and the test builds' changes
-
-async function setUpBeta() {
-  const beta = await json("/beta/beta.json");
-  const builds = (beta && beta.builds) || [];
-  const build = builds.find((b) => b.file);
-  if (build) {
-    document.getElementById("beta-title").textContent = `Dashology ${build.name}`;
-    document.getElementById("beta-download").href = build.file;
-    document.getElementById("beta-label").textContent = `Download ${build.name}`;
-    const size = build.size ? `${megabytes(build.size)} · ` : "";
-    document.getElementById("beta-meta").textContent = `${size}Built ${date(build.date)} · Installs over the Dashology you have`;
-    if (build.sha256) {
-      const sha = document.getElementById("beta-sha");
-      sha.hidden = false;
-      sha.replaceChildren("SHA-256 ", el("code", {}, build.sha256));
-    }
-    for (const input of document.querySelectorAll("[data-build]")) if (!input.value) input.value = build.name;
-  }
-  const versions = betaVersions(beta);
-  const box = document.getElementById("versions-beta");
-  if (versions.length) {
-    showChangelog(box, versions, { version: versions[0].version, published: versions[0].date, tag: "Newest" }, null);
-  } else {
-    showChangelog(box, null);
-  }
-}
-
 // --- feedback forms
 
 function setUpForms() {
@@ -481,7 +438,6 @@ setUpForms();
 
 const PAGE = document.body.dataset.page || "home";
 if (PAGE === "ios-update") setUpIosUpdate();
-if (PAGE === "beta") setUpBeta();
 
 if (PAGE === "home") (async () => {
   const [release, versions] = await Promise.all([latestRelease(), json("/changelog.json")]);

@@ -1,13 +1,10 @@
-// Saves a message from one of the website's forms ("feedback" on the home page, "beta-release" on the
-// beta page; "alpha-release" was the page's name before) as a JSON file in the private Vercel Blob store "dashology-feedback", under
+// Saves a message from the website's form ("feedback" on the home page) as a JSON file in the private Vercel Blob store "dashology-feedback", under
 // feedback/<form>/<date>/. Read them in Vercel: Storage → dashology-feedback → Browser.
 // Only what the form asks for is kept: no IP address, no browser details.
 import { put } from "@vercel/blob";
 
 const FORMS = {
   feedback: { kinds: ["improvement", "feature", "other"], apps: ["android", "iphone", "both"] },
-  "beta-release": { kinds: ["problem", "idea", "other"], apps: ["iphone"] },
-  "alpha-release": { kinds: ["problem", "idea", "other"], apps: ["iphone"] },
 };
 const ORIGINS = [/^https:\/\/dashology\.vercel\.app$/, /^https:\/\/dashology-[a-z0-9-]+-pavans-projects-992f60a2\.vercel\.app$/];
 const FIELDS = { device: 120, bike: 120, build: 60, contact: 160 };
