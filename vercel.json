@@ -8,11 +8,6 @@
       "permanent": false
     },
     {
-      "source": "/download/ios",
-      "destination": "/#iphone",
-      "permanent": false
-    },
-    {
       "source": "/download/ios-beta",
       "destination": "/beta/Dashology-ios-1.0.0-beta.1.ipa",
       "permanent": false
@@ -55,6 +50,11 @@
     {
       "source": "/releases",
       "destination": "https://github.com/pavan-98/dashology-app/releases",
+      "permanent": false
+    },
+    {
+      "source": "/download/ios",
+      "destination": "https://github.com/pavan-98/dashology-app/releases/download/ios-v1.0.0/Dashology-ios-v1.0.0.ipa",
       "permanent": false
     }
   ],
