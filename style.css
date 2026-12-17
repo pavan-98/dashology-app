@@ -3,6 +3,7 @@
 @font-face { font-family: "Space Grotesk"; font-weight: 600; font-display: swap; src: url("/fonts/space_grotesk_semibold.woff2") format("woff2"); }
 @font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url("/fonts/space_grotesk_bold.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("/fonts/inter_regular.woff2") format("woff2"); }
+@font-face { font-family: "Cookie"; font-weight: 400; font-display: swap; src: url("/fonts/cookie_regular.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("/fonts/inter_semibold.woff2") format("woff2"); }
 
 :root {
@@ -371,14 +372,16 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 /* Buy me a coffee: the header's and footer's button, and the popup (#support, app.js's setUpSupport) */
 .coffee-btn {
   display: inline-flex; align-items: center; gap: 8px; flex: none;
-  padding: 8px 16px; border-radius: 999px; text-decoration: none;
-  font: 600 0.92rem var(--text); color: #1A1200; background: #FFDD00;
-  box-shadow: 0 6px 22px rgb(255 221 0 / 0.18);
+  height: 42px; padding: 0 16px 0 12px; border-radius: 10px; text-decoration: none;
+  font: 400 1.6rem/1 "Cookie", cursive; color: #0D0C22; background: #FFDD00;
+  box-shadow: 0 6px 22px rgb(255 221 0 / 0.16);
   transition: transform 0.15s, box-shadow 0.15s;
 }
+.coffee-btn span { padding-top: 2px; }
 .coffee-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgb(255 221 0 / 0.3); }
-.coffee-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.coffee-btn.big { padding: 13px 24px; font-size: 1rem; }
+.coffee-btn img { width: auto; height: 25px; flex: none; }
+.coffee-btn.big { height: 54px; padding: 0 22px 0 16px; font-size: 2rem; border-radius: 12px; }
+.coffee-btn.big img { height: 32px; }
 .top .coffee-btn { margin-left: auto; }
 .support-note {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px;
@@ -392,16 +395,16 @@ dialog.support {
   background: var(--surface); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line-strong), 0 30px 80px rgb(0 0 0 / 0.55);
   text-align: center;
 }
-dialog.support:focus-visible { outline: none; }
+dialog.support:focus-visible, dialog.support h2:focus { outline: none; }
+/* the floating Buy Me a Coffee widget (its own script) is kept clear of: the footer has room under it */
 dialog.support[open] { animation: support-in 0.28s ease-out; }
 dialog.support::backdrop { background: rgb(5 6 8 / 0.68); backdrop-filter: blur(4px); }
 dialog.support h2 { font-size: 1.45rem; line-height: 1.2; margin: 14px 0 12px; }
 dialog.support p { font-size: 0.95rem; margin-bottom: 10px; }
 .support-cup {
-  width: 64px; height: 64px; margin: 0 auto; display: grid; place-items: center; border-radius: 50%;
-  background: rgb(255 221 0 / 0.12); color: #FFDD00;
+  width: 72px; height: 72px; margin: 0 auto; display: grid; place-items: center; border-radius: 50%;
+  background: #FFDD00; box-shadow: 0 10px 30px rgb(255 221 0 / 0.2);
 }
-.support-cup svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .support-actions { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 20px; }
 .support-later, .support-close {
   border: 0; background: none; cursor: pointer; font: 600 0.92rem var(--text); color: var(--ink-3);
@@ -416,12 +419,12 @@ dialog.support p { font-size: 0.95rem; margin-bottom: 10px; }
 .support-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 @keyframes support-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
 
-footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 0.88rem; color: var(--ink-3); }
+footer { border-top: 1px solid var(--line); padding: 40px 0 104px; font-size: 0.88rem; color: var(--ink-3); }
 footer .wrap { display: grid; gap: 10px; max-width: 820px; margin-inline: auto; }
 .safety { color: var(--ink-2); }
 
 @media (max-width: 1200px) and (min-width: 881px) {
-  .top .coffee-btn { padding: 9px; }
+  .top .coffee-btn { padding: 0 11px; }
   .top .coffee-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (max-width: 1040px) and (min-width: 881px) {
@@ -449,7 +452,8 @@ footer .wrap { display: grid; gap: 10px; max-width: 820px; margin-inline: auto; 
   .gallery figure { flex: 0 0 72%; scroll-snap-align: center; }
   .hero-visual { padding: 0 18% 150px 0; }
   .hero-phone { width: 46%; top: 28%; }
-  .top .coffee-btn { padding: 7px 14px; font-size: 0.86rem; }
+  .top .coffee-btn { height: 38px; padding: 0 12px 0 10px; font-size: 1.4rem; }
+  .top .coffee-btn img { height: 22px; }
   .hero { padding: 48px 0 64px; }
   section { padding: 64px 0; }
   .cards, .cards.planned { grid-template-columns: 1fr; }
@@ -459,7 +463,8 @@ footer .wrap { display: grid; gap: 10px; max-width: 820px; margin-inline: auto; 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button, .shots img, .coffee-btn { transition: none; }
-  dialog.support:focus-visible { outline: none; }
+  dialog.support:focus-visible, dialog.support h2:focus { outline: none; }
+/* the floating Buy Me a Coffee widget (its own script) is kept clear of: the footer has room under it */
 dialog.support[open] { animation: none; }
 }
 
