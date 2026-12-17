@@ -142,7 +142,7 @@
         "name": "Why isn't it on the Play Store?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Dashology is installed from the APK on this website, and it updates itself when a new version is out."
+          "text": "Dashology is installed from the APK on this website, and it updates itself when a new version is out. Putting it on Google Play and the App Store needs a paid developer account with each; you can help cover them at https://buymeacoffee.com/nrkpavank."
         }
       },
       {
@@ -176,6 +176,9 @@
         <a href="#faq">FAQ</a>
         <a href="#feedback">Ideas</a>
       </nav>
+      <a class="coffee-btn" href="https://buymeacoffee.com/nrkpavank" target="_blank" rel="noopener" aria-label="Buy me a coffee" title="Buy me a coffee">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/><path d="M3 21.5h16"/></svg><span>Buy me a coffee</span>
+      </a>
     </div>
   </header>
 
@@ -832,7 +835,9 @@
             </details>
             <details>
               <summary><span class="v">Why isn't it on the Play Store?</span></summary>
-              <p>Dashology is installed from the APK on this website, and it updates itself when a new version is out.</p>
+              <p>Dashology is installed from the APK on this website, and it updates itself when a new version is out.
+                Putting it on Google Play and the App Store needs a paid developer account with each; you can help
+                cover them with a <a href="https://buymeacoffee.com/nrkpavank" target="_blank" rel="noopener">coffee</a>.</p>
             </details>
             <details>
               <summary><span class="v">Is Dashology made by Kawasaki?</span></summary>
@@ -920,8 +925,28 @@
       <p>Not affiliated with or endorsed by Kawasaki, Google or Apple. Kawasaki, Rideology, Google Maps, Apple Maps,
         iPhone and the model names belong to their owners. Map data © OpenStreetMap contributors.</p>
       <p>Visits to this site are counted with Vercel Web Analytics: no cookies, and nothing that identifies you.</p>
+      <div class="support-note">
+        <p>Dashology is free. A coffee helps pay the developer accounts that bring it to the Play Store and the App Store.</p>
+        <a class="coffee-btn" href="https://buymeacoffee.com/nrkpavank" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/><path d="M3 21.5h16"/></svg><span>Buy me a coffee</span></a>
+      </div>
       <p>© 2026 Pavan Kalyan Neerukonda</p>
     </div>
   </footer>
+
+  <dialog class="support" id="support" aria-labelledby="support-title">
+    <button class="support-close" type="button" data-support-close aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="support-cup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/><path d="M3 21.5h16"/></svg></div>
+    <h2 id="support-title">Help bring Dashology to the Play Store and the App Store</h2>
+    <p>Dashology is free, and made by one rider. To put it on Google Play and Apple's App Store, it needs
+      a developer account with each: a one-time fee for Google Play and a yearly one for Apple.</p>
+    <p>A coffee goes towards those charges, so you can install and update Dashology from the stores like
+      any other app.</p>
+    <div class="support-actions">
+      <a class="coffee-btn big" href="https://buymeacoffee.com/nrkpavank" target="_blank" rel="noopener" data-support-give><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c-.6.8-.6 1.7 0 2.5M12 3.5c-.6.8-.6 1.7 0 2.5"/><path d="M3 21.5h16"/></svg><span>Buy me a coffee</span></a>
+      <button class="support-later" type="button" data-support-close>Maybe later</button>
+    </div>
+  </dialog>
 </body>
 </html>

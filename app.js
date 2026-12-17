@@ -431,6 +431,46 @@ function setUpForms() {
   }
 }
 
+// The Buy me a coffee popup (#support): once a visitor has spent 25 s on the home page, at most once a
+// month; not again for half a year once they have followed its link. Kept in
+// localStorage, nothing leaves the browser. /#support opens it at once.
+function setUpSupport() {
+  const dialog = document.getElementById("support");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+  const KEY = "dashology-support";
+  const DAY = 86400000;
+  const read = () => {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+  };
+  const save = (state) => {
+    try { localStorage.setItem(KEY, JSON.stringify({ ...read(), ...state })); } catch { /* private mode */ }
+  };
+  const open = () => {
+    if (dialog.open || document.querySelector("dialog[open]")) return;
+    dialog.showModal();
+    save({ shown: Date.now() });
+  };
+  for (const button of dialog.querySelectorAll("[data-support-close]")) {
+    button.addEventListener("click", () => dialog.close());
+  }
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.querySelector("[data-support-give]").addEventListener("click", () => {
+    save({ gave: Date.now() });
+    dialog.close();
+  });
+  for (const link of document.querySelectorAll(".coffee-btn:not([data-support-give])")) {
+    link.addEventListener("click", () => save({ gave: Date.now() }));
+  }
+
+  if (location.hash === "#support") { open(); return; }
+  const state = read();
+  const now = Date.now();
+  if (state.gave && now - state.gave < 180 * DAY) return;
+  if (state.shown && now - state.shown < 30 * DAY) return;
+  // Only by time: the download buttons scroll the page to the install steps, where it shouldn't jump in.
+  setTimeout(open, 25000);
+}
+
 setUpSharing();
 setUpTabs();
 setUpStepLinks();
@@ -444,6 +484,8 @@ if (PAGE === "home") (async () => {
   const latest = showRelease(release);
   showChangelog(document.getElementById("versions"), versions && versions.versions, latest, "/changelog.json");
 })();
+
+if (PAGE === "home") setUpSupport();
 
 if (PAGE === "home") showPlanned(document.getElementById("planned-list"));
 
