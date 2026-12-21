@@ -25,6 +25,16 @@
       ],
       "versions": [
         {
+          "version": "1.0.1",
+          "buildVersion": "10001",
+          "date": "2026-12-21T05:20:43Z",
+          "localizedDescription": "• Settings → About has a Buy me a coffee button, for anyone who would like to support Dashology",
+          "downloadURL": "https://github.com/pavan-98/dashology-app/releases/download/ios-v1.0.1/Dashology-ios-v1.0.1.ipa",
+          "size": 3983531,
+          "sha256": "6821af0c817ec1e04046036fe240e437b6e5e6872c0cbfb865038be3578a5a09",
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "1.0.0",
           "buildVersion": "10000",
           "date": "2026-12-14T20:04:06Z",
