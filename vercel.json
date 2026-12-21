@@ -79,7 +79,7 @@
     },
     {
       "source": "/download/ios",
-      "destination": "https://github.com/pavan-98/dashology-app/releases/download/ios-v1.0.0/Dashology-ios-v1.0.0.ipa",
+      "destination": "https://github.com/pavan-98/dashology-app/releases/download/ios-v1.0.1/Dashology-ios-v1.0.1.ipa",
       "permanent": false
     }
   ],
