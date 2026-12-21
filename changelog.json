@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "version": "2.2.4",
+      "changes": [
+        "When Google Maps starts with \"Head toward …\", the dash shows the straight-ahead arrow instead of staying blank until the first turn",
+        "Dashology connects to the bike at once when it is in range, instead of waiting for Android's slow background search, which could take minutes after the bridge was stopped and started again",
+        "Settings → About has a Buy me a coffee button, for anyone who would like to support Dashology"
+      ]
+    },
+    {
       "version": "2.2.3",
       "changes": [
         "Dashology's own navigation shows a U-turn through a gap in the divider as a U-turn on the dash, not as a left or right turn, and keeps showing it until you have turned round",
