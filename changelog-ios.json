@@ -1,6 +1,12 @@
 {
   "versions": [
     {
+      "version": "1.0.1",
+      "changes": [
+        "Settings → About has a Buy me a coffee button, for anyone who would like to support Dashology"
+      ]
+    },
+    {
       "version": "1.0.0",
       "changes": [
         "Dashology for iPhone: plan a route with Apple Maps and each turn shows on your Kawasaki's dash, also with the phone locked in your pocket",
