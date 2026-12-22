@@ -1,6 +1,15 @@
 {
   "versions": [
     {
+      "version": "1.0.2",
+      "changes": [
+        "\"Use the right lane to turn left\" shows a left turn: the lane to use no longer changes the arrow",
+        "Roundabouts named only by their junction (\"At Diamond Park Jct, take the 3rd exit\") show that exit's number instead of a motorway exit",
+        "A place or signpost with \"left\" or \"right\" in its name no longer changes the arrow",
+        "With miles, the distance on the dash is in steps of 10 ft (330 ft instead of 328)"
+      ]
+    },
+    {
       "version": "1.0.1",
       "changes": [
         "Settings → About has a Buy me a coffee button, for anyone who would like to support Dashology"
