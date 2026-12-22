@@ -25,6 +25,16 @@
       ],
       "versions": [
         {
+          "version": "1.0.2",
+          "buildVersion": "10002",
+          "date": "2026-12-22T18:11:25Z",
+          "localizedDescription": "• \"Use the right lane to turn left\" shows a left turn: the lane to use no longer changes the arrow\n• Roundabouts named only by their junction (\"At Diamond Park Jct, take the 3rd exit\") show that exit's number instead of a motorway exit\n• A place or signpost with \"left\" or \"right\" in its name no longer changes the arrow\n• With miles, the distance on the dash is in steps of 10 ft (330 ft instead of 328)",
+          "downloadURL": "https://github.com/pavan-98/dashology-app/releases/download/ios-v1.0.2/Dashology-ios-v1.0.2.ipa",
+          "size": 3984923,
+          "sha256": "e6704d22eb02ea6a4ccd76eeddba87191a7b0a82aa917047fc83bd1106e02bee",
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "1.0.1",
           "buildVersion": "10001",
           "date": "2026-12-21T05:20:43Z",
