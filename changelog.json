@@ -1,6 +1,19 @@
 {
   "versions": [
     {
+      "version": "2.2.5",
+      "changes": [
+        "The distance on the dash is the same as in Google Maps on the phone, instead of running ahead of it between Maps' updates",
+        "After waiting at a red light, the distance to the next turn no longer drops by up to a few hundred metres and jumps back",
+        "When Google Maps says \"Join with …\" or \"Merge\" without a side, the dash's merge arrow points right where traffic keeps left (India), and left elsewhere",
+        "Roundabouts that Google Maps only names by their junction (\"At Diamond Park Jct, take the 3rd exit\") always show that exit's number",
+        "A road's name no longer changes the arrow or the distance: \"Turn left onto Right Canal Rd\" shows a left turn, and \"100 Ft Rd\" is not taken for the distance",
+        "\"Use the right lane to turn left\" shows a left turn: the lane Google Maps recommends no longer changes the arrow",
+        "Exits and ramps are shown on the left where traffic keeps left when Google Maps names no side",
+        "Dashology's own navigation (beta): long Curvy and Extra curvy routes on offline maps no longer announce a U-turn in the middle of a road"
+      ]
+    },
+    {
       "version": "2.2.4",
       "changes": [
         "When Google Maps starts with \"Head toward …\", the dash shows the straight-ahead arrow instead of staying blank until the first turn",
