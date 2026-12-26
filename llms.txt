@@ -18,8 +18,7 @@
   ride's track come from OpenStreetMap (can be switched off); on iPhone, a searched destination goes to
   Apple Maps to plan the route; on Android, offline maps (Geofabrik), place search and online routes
   where no map is downloaded (OpenStreetMap's routing server, start and destination only) are fetched only
-  once allowed. Both apps check the website for new versions. A usage log
-  (phone and bike models, app version, a name if given, what was used, never where) is sent once a day only by riders who say yes.
+  once allowed. Both apps check the website for new versions.
 - Directions on the dash: Kawasaki Z900 / Z900 SE (2025 and newer), Z1100 / Z1100 SE (2026 and newer),
   Ninja ZX-10R / ZX-10RR (2026 and newer): any Kawasaki whose dash shows Rideology's turn-by-turn
   navigation (the BLE5 meter).
