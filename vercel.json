@@ -176,7 +176,7 @@
       ]
     },
     {
-      "source": "/admin",
+      "source": "/usage",
       "headers": [
         {
           "key": "X-Robots-Tag",

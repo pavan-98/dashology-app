@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dashology</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0E1013">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/usage.css">
+  <script src="/usage.js" defer></script>
+</head>
+<body class="usage">
+  <main class="gate" id="gate">
+    <form id="login" class="gate-card" hidden>
+      <img src="/icon.svg" alt="" width="52" height="52">
+      <h1>Dashology</h1>
+      <input class="trap" type="text" name="username" value="dashology" autocomplete="username" tabindex="-1" aria-hidden="true">
+      <label class="field"><span>Password</span>
+        <input id="password" type="password" name="password" autocomplete="current-password" required></label>
+      <button class="button" id="enter" type="submit">Open</button>
+      <p class="gate-error" id="login-error" role="alert"></p>
+    </form>
+    <div id="wait" class="gate-card">
+      <p id="wait-text" role="status">Loading…</p>
+      <button class="button" id="retry" type="button" hidden>Try again</button>
+    </div>
+  </main>
+
+  <div id="board" hidden>
+    <header class="bar">
+      <div class="wrap bar-row">
+        <img src="/icon.svg" alt="" width="30" height="30">
+        <nav class="views" id="views" aria-label="Views"></nav>
+        <details class="menu" id="menu">
+          <summary aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></summary>
+          <div class="menu-list">
+            <button type="button" id="refresh">Read the sheet again</button>
+            <a id="sheet" target="_blank" rel="noopener noreferrer" hidden>Open the Google Sheet</a>
+            <label><input type="checkbox" id="debug">Count debug builds</label>
+            <button type="button" id="logout">Sign out</button>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main class="wrap page">
+      <div class="scope">
+        <div class="seg" id="period" role="group" aria-label="Period"></div>
+        <div class="seg" id="app" role="group" aria-label="App"></div>
+        <p class="read" id="read" role="status"></p>
+      </div>
+      <div id="notes"></div>
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="rider" aria-labelledby="rider-name"></dialog>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+</body>
+</html>
