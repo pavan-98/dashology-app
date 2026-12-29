@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "version": "1.1.0",
+      "changes": [
+        "Merging from the left lane into the road on your right (India) shows the matching merge picture on the dash instead of its mirror image",
+        "Once a day, Dashology sends a small usage log to its maker: your iPhone and bike models, the app's version and which features you use, never where you ride. Settings → About has the switch",
+        "The log you share now starts with your iPhone's details, your settings and everything read from your bike, so a problem can be found faster"
+      ]
+    },
+    {
       "version": "1.0.2",
       "changes": [
         "\"Use the right lane to turn left\" shows a left turn: the lane to use no longer changes the arrow",
