@@ -212,6 +212,10 @@ This repository holds Dashology's releases and its website, not the app's code:
   `dashology-feedback` (Vercel → Storage), under `feedback/<form>/<date>/`. Only what the form asks for
   is kept.
 
+- `/admin` (`admin.html`, `admin.js`, `admin.css`, `api/admin/[action].js`): the owner's page, behind Sign in with Vercel; linked from
+  nowhere and `noindex`. Its secrets are the Vercel project's environment variables, named at the top of the function; without
+  them nobody gets in. Tests: `node --test test/admin.test.mjs`.
+
 The releases, the changelogs, the planned features and the AltStore source are published here by the apps'
 release workflow.
 

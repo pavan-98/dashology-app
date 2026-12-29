@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashology admin</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0E1013">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body class="admin">
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/" aria-label="Dashology, home">
+        <img src="/icon.svg" alt="" width="32" height="32">
+        <span class="word">Dash<b>ology</b></span>
+      </a>
+      <div class="actions" id="actions" hidden>
+        <a class="small-btn" id="sheet" target="_blank" rel="noopener noreferrer">Open the sheet</a>
+        <button class="small-btn" id="refresh" type="button">Refresh</button>
+        <button class="small-btn" id="logout" type="button">Sign out</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="gate" id="gate">
+      <h1>Usage</h1>
+      <p id="gate-text" role="status">Loading…</p>
+      <a class="button" id="login" href="/api/admin/login" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M12 4 22 20H2z"/></svg>Sign in with Vercel</a>
+      <button class="button" id="retry" type="button" hidden>Try again</button>
+    </section>
+    <div id="board" hidden>
+      <div class="head">
+        <h1>Usage</h1>
+        <p class="meta" id="as-of" role="status"></p>
+      </div>
+      <form class="filters" id="filters">
+        <fieldset class="chips"><legend class="trap">Period</legend>
+          <label><input type="radio" name="period" value="7"><span>7 days</span></label>
+          <label><input type="radio" name="period" value="30" checked><span>30 days</span></label>
+          <label><input type="radio" name="period" value="90"><span>90 days</span></label>
+          <label><input type="radio" name="period" value="0"><span>All</span></label>
+        </fieldset>
+        <fieldset class="chips"><legend class="trap">App</legend>
+          <label><input type="radio" name="app" value="" checked><span>Both apps</span></label>
+          <label><input type="radio" name="app" value="Android"><span>Android</span></label>
+          <label><input type="radio" name="app" value="iPhone"><span>iPhone</span></label>
+        </fieldset>
+        <fieldset class="chips"><legend class="trap">Debug builds</legend>
+          <label><input type="checkbox" name="debug"><span>Count debug builds</span></label>
+        </fieldset>
+      </form>
+      <div id="view"></div>
+    </div>
+  </main>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+</body>
+</html>

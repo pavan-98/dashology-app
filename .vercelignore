@@ -1,2 +1,4 @@
 # The glass's sources and their packages: only the built /glass.js is served.
 glass/
+# Tests, not served.
+test/
