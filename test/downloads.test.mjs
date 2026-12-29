@@ -6,11 +6,17 @@ import handler from "../api/downloads.js";
 
 function store() {
   let body = null, etag = 0;
+  class BlobNotFoundError extends Error {}
   return {
-    puts: 0,
+    puts: 0, BlobNotFoundError,
+    async head(path) {
+      assert.equal(path, "downloads/development.json");
+      if (body === null) throw new BlobNotFoundError();
+      return { etag: `"${etag}"` };
+    },
     async get(path, o) {
       assert.deepEqual([path, o], ["downloads/development.json", { access: "private", useCache: false }]);
-      return body === null ? null : { statusCode: 200, stream: new Response(body).body, blob: { etag: `"${etag}"` } };
+      return body === null ? null : { statusCode: 200, stream: new Response(body).body, blob: { etag: `W/"${etag}"` } };
     },
     async put(path, text, o) {
       await new Promise((r) => setTimeout(r, 5));

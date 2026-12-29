@@ -8,13 +8,22 @@ const file = () => `downloads/${process.env.VERCEL_ENV || "development"}.json`;
 
 async function stored(blob) {
   const found = await blob.get(file(), { access: "private", useCache: false });
-  if (!found) return { days: {}, etag: null };
-  return { days: JSON.parse(await new Response(found.stream).text()), etag: found.blob.etag };
+  return found ? JSON.parse(await new Response(found.stream).text()) : {};
+}
+
+/** The stored file's version, null without one. From head(), as get()'s may be a weak one, which a write doesn't take. */
+async function version(blob) {
+  try {
+    return (await blob.head(file())).etag;
+  } catch (e) {
+    if (e instanceof blob.BlobNotFoundError) return null;
+    throw e;
+  }
 }
 
 /** The days counted so far. */
 export async function counted(blob) {
-  return (await stored(blob || await import("@vercel/blob"))).days;
+  return stored(blob || await import("@vercel/blob"));
 }
 
 /** One more for an app; false when the day is full. Two at the same moment: the later one reads again and adds to it. */
@@ -23,7 +32,8 @@ export async function count(app, now = new Date(), blob) {
   const store = blob || await import("@vercel/blob");
   const day = now.toISOString().slice(0, 10);
   for (let left = 3; ; left--) {
-    const { days, etag } = await stored(store);
+    // the version before the contents: a change in between makes the write fail, never lose a count
+    const etag = await version(store), days = await stored(store);
     const today = { ...days[day] };
     if (APPS.reduce((n, a) => n + (today[a] || 0), 0) >= DAY_MAX) return false;
     today[app] = (today[app] || 0) + 1;
