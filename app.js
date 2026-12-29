@@ -22,6 +22,17 @@
 // Content-Security-Policy allows no inline scripts).
 window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 
+// A tap on a download button adds one to the website's own count (/api/downloads): a number a day, nothing about who tapped.
+const counted = new Set();
+document.addEventListener("click", (e) => {
+  const link = e.target instanceof Element && e.target.closest("a[data-download], a[data-download-ios], a#update-download");
+  if (!link || !link.hasAttribute("href")) return;
+  const app = link.hasAttribute("data-download") ? "android" : "iphone";
+  if (counted.has(app)) return;
+  counted.add(app);
+  if (navigator.sendBeacon) navigator.sendBeacon("/api/downloads", JSON.stringify({ app }));
+});
+
 const REPO = "pavan-98/dashology-app";
 
 function el(tag, attrs, ...children) {

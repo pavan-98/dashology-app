@@ -7,9 +7,10 @@ const SVG = "http://www.w3.org/2000/svg";
 const DAY = 86400000;
 const VIEWS = [
   ["overview", "Overview", "M4 20V11M10 20V4M16 20v-7M21 20H3"],
+  ["downloads", "Downloads", "M12 4v11M7 11l5 5 5-5M4 20h16"],
   ["features", "Features", "M4 6h16M4 12h10M4 18h6"],
   ["riders", "Riders", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6"],
-  ["devices", "Phones & bikes", "M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2"],
+  ["devices", "Devices", "M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2"],
 ];
 // what a counter belongs to; one that is not here yet still shows, without it
 const AREAS = {
@@ -23,7 +24,8 @@ const AREA = Object.fromEntries(Object.entries(AREAS).flatMap(([a, keys]) => key
 const REACH = [["all", "All", () => true], ["popular", "Popular", (r) => r >= 0.5], ["some", "Some riders", (r) => r >= 0.1 && r < 0.5],
   ["rare", "Rare", (r) => r > 0 && r < 0.1], ["never", "Never used", (r) => r === 0]];
 
-let data = null, newest = {};
+const REPO = "pavan-98/dashology-app";
+let data = null, newest = {}, files = null, asking = false;
 const state = { period: 30, app: "", debug: false, metric: "riders", kind: "do", reach: "all", find: "", rider: "", sort: "last" };
 try { Object.assign(state, JSON.parse(localStorage.getItem("usage") || "{}")); } catch { /* as it starts */ }
 function remember() {
@@ -192,12 +194,17 @@ function chart(s, metric, size) {
     for (const [i, d] of mine) { const v = m.slot(p, d); slots[i].n[css(p.app)] += v; slots[i].sum += v; }
   }
   const say = (v) => (m.unit === "h" ? `${Math.round(v * 10) / 10}` : count(v));
-  const e = svg("svg", { class: "chart" + (size ? " " + size : ""), role: "group", "aria-label": m.label });
-  new ResizeObserver(() => columns(e, slots, shown, m, say)).observe(e);
+  const e = plot(slots, shown, m, say, size);
   const table = !size && el("details", { class: "day-table" }, el("summary", {}, "As a table"), el("div", {}, el("table", {},
     el("thead", {}, el("tr", {}, el("th", {}, step === 7 ? "Week" : "Day"), shown.map(([name]) => el("th", {}, name)))),
     el("tbody", {}, slots.slice().reverse().map((x) => el("tr", {}, el("td", {}, x.name), shown.map(([, c]) => el("td", {}, say(x.n[c])))))))));
   return { e, table, step };
+}
+
+function plot(slots, shown, m, say, size) {
+  const e = svg("svg", { class: "chart" + (size ? " " + size : ""), role: "group", "aria-label": m.label });
+  new ResizeObserver(() => columns(e, slots, shown, m, say)).observe(e);
+  return e;
 }
 
 function columns(e, slots, shown, m, say) {
@@ -230,7 +237,7 @@ function columns(e, slots, shown, m, say) {
     }
     parts.push(svg("rect", { class: "hit", x: left + band * i, y: top, width: band, height: h - top - bottom, tabindex: "0", role: "img",
       "aria-label": `${x.name}: ${say(x.sum)} ${m.unit}`,
-      tip: () => [el("b", {}, x.name), ...shown.map(([name, c]) => el("div", {}, el("i", { class: c }), el("strong", {}, say(x.n[c]) + (m.unit === "h" ? " h" : "")), name))] }));
+      tip: () => [el("b", {}, x.name), ...shown.map(([name, c]) => el("div", {}, el("i", { class: c }), el("strong", {}, say(x.n[c]) + (m.unit === "h" ? " h" : "")), name)), x.more && el("div", {}, x.more)].filter(Boolean) }));
   });
   e.setAttribute("viewBox", `0 0 ${w} ${h}`);
   e.replaceChildren(...parts);
@@ -342,6 +349,69 @@ function deviceView(s) {
     list("Phones", (p) => p.phone || "Not known"), list("Android and iOS versions", (p) => p.system || "Not known")];
 }
 
+/** GitHub's count of every release file, asked from this browser, and the website's own count of its buttons. */
+async function askDownloads() {
+  asking = true;
+  const site = fetch("/api/usage/downloads", { cache: "no-store" }).then(async (r) => (r.ok ? (await r.json()).days : null)).catch(() => null);
+  try {
+    const releases = [];
+    for (let page = 1; page < 20; page++) {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100&page=${page}`, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" });
+      if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? "GitHub has had too many questions from this connection. Try again in an hour." : "GitHub didn't answer.");
+      const some = await r.json();
+      releases.push(...some);
+      if (some.length < 100) break;
+    }
+    files = { site: await site, releases: releases.filter((r) => !r.draft && /^(ios-)?v\d/.test(r.tag_name)).map((r) => {
+      const of = (test) => r.assets.filter((a) => test(a.name)).reduce((t, a) => t + a.download_count, 0);
+      return { app: r.tag_name.startsWith("ios-") ? "iPhone" : "Android", version: r.tag_name.replace(/^(ios-)?v/, ""), at: Date.parse(r.published_at),
+        n: of((name) => /\.(apk|ipa)$/.test(name) && !name.includes("-debug")), debug: of((name) => /-debug\.apk$/.test(name)) };
+    }).sort((a, b) => a.at - b.at) };
+  } catch (e) {
+    const text = e instanceof TypeError ? "GitHub didn't answer. Check the internet connection." : e.message;
+    files = { error: text };
+  }
+  asking = false;
+  if (data && current() === "downloads") show();
+}
+
+function downloadView() {
+  if (!files) {
+    if (!asking) askDownloads();
+    return [box("all", null, null, el("p", { class: "empty" }, "Counting on GitHub…"))];
+  }
+  if (files.error) return [box("all", "No numbers", "", el("p", { class: "empty" }, files.error), el("button", { type: "button", class: "link", click: () => { files = null; show(); } }, "Try again"))];
+  const shown = APPS.filter(([name]) => !state.app || state.app === name);
+  const list = files.releases.filter((r) => !state.app || r.app === state.app).map((r) => ({ ...r, n: r.n + (state.debug ? r.debug : 0) }));
+  const total = (name) => list.filter((r) => !name || r.app === name).reduce((t, r) => t + r.n, 0);
+  const debug = list.reduce((t, r) => t + r.debug, 0);
+  const days = Object.entries(files.site || {}).sort(([a], [b]) => a.localeCompare(b));
+  const taps = days.reduce((t, [, d]) => t + shown.reduce((s, [, c]) => s + (d[c] || 0), 0), 0);
+  const figure = (label, value, under) => el("div", { class: "figure" }, el("span", { class: "label" }, label), el("span", { class: "value" }, value), el("span", { class: "delta" }, under));
+  const of = (n) => `${Math.round(100 * n / (total() || 1))}% of all`;
+  const sofar = Object.fromEntries(shown.map(([, c]) => [c, 0]));
+  const slots = list.map((r) => {
+    sofar[css(r.app)] += r.n;
+    return { t: r.at, name: `Up to ${r.app} ${r.version}, ${nice(r.at, true)}`, n: { ...sofar }, sum: Object.values(sofar).reduce((a, b) => a + b, 0), more: `${count(r.n)} of ${r.app} ${r.version}` };
+  });
+  const versions = ([name, c]) => {
+    const mine = list.filter((r) => r.app === name).reverse(), most = Math.max(1, ...mine.map((r) => r.n));
+    return box(shown.length === 1 ? "all" : "", `${name} versions`, plural(total(name), "download"), el("ul", { class: "rows" }, mine.map((r, i) => el("li", { class: "row-main" },
+      el("span", { class: "what" }, r.version, el("small", {}, nice(r.at, true) + (i ? "" : " · newest"))), el("span", { class: "many" }, el("b", {}, count(r.n))),
+      el("span", { class: "meter", "aria-hidden": "true" }, r.n > 0 && el("i", { class: c, style: `width:${100 * r.n / most}%` }))))));
+  };
+  return [
+    box("all", null, null,
+      el("div", { class: `figures still n${shown.length + (shown.length > 1 ? 2 : 1)}` }, figure(shown.length > 1 ? "All downloads" : `${shown[0][0]} downloads`, count(total()), `since ${nice(list[0].at, true)}`),
+        shown.length > 1 && shown.map(([name]) => figure(name, count(total(name)), of(total(name)))),
+        figure("From the website", files.site ? count(taps) : "–", !files.site ? "can't be read just now" : days.length ? `button taps since ${nice(at(days[0][0]))}` : "button taps, from now on")),
+      el("div", { class: "chart-head" }, el("span", {}, "Running total by release"), legend()), plot(slots, shown, { label: "Running total of downloads", unit: "download" }, count),
+      el("p", { class: "about" }, "All files are on GitHub, so its count has every download, the website's included: its buttons and links, updates from inside the app, SideStore and AltStore. A rider who updates counts once per version."),
+      debug > 0 && el("p", { class: "about" }, state.debug ? `${count(debug)} of these are debug APKs. ` : `${plural(debug, "debug APK download")} left out. `, el("button", { type: "button", class: "link", click: () => { state.debug = !state.debug; remember(); show(); } }, state.debug ? "Leave them out" : "Count them"))),
+    ...shown.map(versions),
+  ];
+}
+
 function openRider(id) {
   const p = scope().phones.find((x) => x.id === id);
   if (!p) return;
@@ -381,6 +451,12 @@ function show() {
   $("app").replaceChildren(...buttons([["", "Both"], ["Android", "Android"], ["iPhone", "iPhone"]], state.app, pick("app")));
   $("debug").checked = state.debug;
   $("read").textContent = `Read at ${new Date(data.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+  $("period").hidden = view === "downloads";
+  if (view === "downloads") {
+    $("notes").replaceChildren();
+    $("view").replaceChildren(...downloadView());
+    return;
+  }
   const s = scope();
   const notes = [];
   if (s.hidden) {
@@ -451,7 +527,7 @@ $("login").addEventListener("submit", async (e) => {
   }
 });
 $("retry").addEventListener("click", () => { gate("Loading…"); load(); });
-$("refresh").addEventListener("click", () => { $("menu").open = false; load(true); });
+$("refresh").addEventListener("click", () => { $("menu").open = false; files = null; load(true); });
 $("debug").addEventListener("change", () => { state.debug = $("debug").checked; remember(); show(); });
 $("logout").addEventListener("click", async () => {
   $("menu").open = false;

@@ -34,6 +34,10 @@ test("guessing is stopped after five wrong ones, for that address only", async (
   assert.equal((await login(PASSWORD, { ip: "4.4.4.4" })).status, 200);
 });
 
+test("the website's own count needs a session too", async () => {
+  assert.equal((await call("downloads", { method: "GET" })).status, 401);
+});
+
 test("the data needs a session, and a new password ends it", async () => {
   const cookie = await session();
   const real = globalThis.fetch;

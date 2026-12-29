@@ -1,15 +1,17 @@
 // The API behind usage.html: a password, and the usage log read from the Google Sheet's script.
 //   POST /api/usage/login   { password }
 //   GET  /api/usage/data    with a session only
+//   GET  /api/usage/downloads the website's own count of its download buttons, with a session only
 //   POST /api/usage/logout
 // From the project's environment variables (Vercel → Settings → Environment Variables); without all three nobody gets in:
 //   USAGE_PASSWORD                at least 12 characters
 //   SHEET_URL, SHEET_READ_TOKEN   the script's address, and its secret word for reading
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { counted } from "../_downloads.js";
 
 const NEEDED = ["USAGE_PASSWORD", "SHEET_URL", "SHEET_READ_TOKEN"];
 const HOSTS = [/^dashology\.vercel\.app$/, /^dashology-[a-z0-9-]+-pavans-projects-992f60a2\.vercel\.app$/];
-const METHODS = { login: "POST", logout: "POST", data: "GET" };
+const METHODS = { login: "POST", logout: "POST", data: "GET", downloads: "GET" };
 const COOKIE = "__Host-usage";
 const SESSION_S = 30 * 24 * 3600;
 const SHORTEST = 12;
@@ -114,6 +116,14 @@ export default async function handler(req, res) {
   }
 
   if (!signedIn(req)) return res.status(401).json({ error: "Enter the password first." });
+  if (action === "downloads") {
+    try {
+      return res.status(200).json({ days: await counted() });
+    } catch (e) {
+      console.error("usage: the website's count could not be read:", e && e.message);
+      return res.status(502).json({ error: "The website's own count can't be read just now." });
+    }
+  }
   const problem = await sheet(req.query.fresh);
   if (problem) return res.status(502).json({ error: problem });
   return res.status(200).json({ ...kept.data, at: kept.at });

@@ -1,0 +1,38 @@
+// The website's own count of downloads started from its buttons: one small JSON file in the private Blob store the feedback goes to,
+// { "2026-12-29": { "android": 3, "iphone": 1 } }. Only numbers. The files are on GitHub, whose count has these downloads too.
+const APPS = ["android", "iphone"];
+/** Writes a day at most: the store's free allowance is shared with the feedback form. */
+const DAY_MAX = 50;
+
+const file = () => `downloads/${process.env.VERCEL_ENV || "development"}.json`;
+
+async function stored(blob) {
+  const found = await blob.get(file(), { access: "private", useCache: false });
+  if (!found) return { days: {}, etag: null };
+  return { days: JSON.parse(await new Response(found.stream).text()), etag: found.blob.etag };
+}
+
+/** The days counted so far. */
+export async function counted(blob) {
+  return (await stored(blob || await import("@vercel/blob"))).days;
+}
+
+/** One more for an app; false when the day is full. Two at the same moment: the later one reads again and adds to it. */
+export async function count(app, now = new Date(), blob) {
+  if (!APPS.includes(app)) throw new TypeError("Unknown app");
+  const store = blob || await import("@vercel/blob");
+  const day = now.toISOString().slice(0, 10);
+  for (let left = 3; ; left--) {
+    const { days, etag } = await stored(store);
+    const today = { ...days[day] };
+    if (APPS.reduce((n, a) => n + (today[a] || 0), 0) >= DAY_MAX) return false;
+    today[app] = (today[app] || 0) + 1;
+    try {
+      await store.put(file(), JSON.stringify({ ...days, [day]: today }), { access: "private", contentType: "application/json", ...(etag ? { ifMatch: etag } : { allowOverwrite: false }) });
+      return true;
+    } catch (e) {
+      if (!left) throw e;
+      await new Promise((done) => setTimeout(done, 100 + Math.random() * 300));
+    }
+  }
+}
