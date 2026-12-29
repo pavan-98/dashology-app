@@ -1,6 +1,21 @@
 {
   "versions": [
     {
+      "version": "2.3.0",
+      "changes": [
+        "After a break of up to 2 hours, Dashology connects again by itself when you switch the bike on; before, it stopped after 5 minutes and could miss the bike for the whole next stretch",
+        "Tapping Stop after you have parked no longer keeps Dashology from starting by itself when you switch the bike on again",
+        "While Dashology looks for the bike, Home says what helps: switch the ignition off and on again, without pairing the bike again",
+        "Merging from the left lane into the road on your right (India) shows the matching merge picture on the dash instead of its mirror image, with Google Maps and with Dashology's own navigation",
+        "The dash no longer goes blank in the middle of a Google Maps route, for up to two minutes at a time, when Maps empties its notification for a moment",
+        "While you drive round a roundabout, the dash keeps the exit it announced (the 3rd) instead of changing to the 2nd",
+        "When Google Maps stops updating its distance, the dash goes on counting down instead of jumping back up",
+        "Send a bug report writes the whole log as one file, and the log says when the bike's pairing is lost",
+        "Once a day, Dashology sends a small usage log to its maker: your phone and bike models, the app's version and which features you use, never where you ride. Settings → About has the switch",
+        "A bug report now has your phone's details, your settings and everything read from your bike, so a problem can be found faster"
+      ]
+    },
+    {
       "version": "2.2.5",
       "changes": [
         "The distance on the dash is the same as in Google Maps on the phone, instead of running ahead of it between Maps' updates",
