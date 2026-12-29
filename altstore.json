@@ -25,6 +25,16 @@
       ],
       "versions": [
         {
+          "version": "1.1.0",
+          "buildVersion": "10100",
+          "date": "2026-12-29T10:02:06Z",
+          "localizedDescription": "• Merging from the left lane into the road on your right (India) shows the matching merge picture on the dash instead of its mirror image\n• Once a day, Dashology sends a small usage log to its maker: your iPhone and bike models, the app's version and which features you use, never where you ride. Settings → About has the switch\n• The log you share now starts with your iPhone's details, your settings and everything read from your bike, so a problem can be found faster",
+          "downloadURL": "https://github.com/pavan-98/dashology-app/releases/download/ios-v1.1.0/Dashology-ios-v1.1.0.ipa",
+          "size": 4044658,
+          "sha256": "11d4051fbf6434b15b65a87921223078224523cafdf085d8089f528e7b8cc2d1",
+          "minOSVersion": "18.0"
+        },
+        {
           "version": "1.0.2",
           "buildVersion": "10002",
           "date": "2026-12-22T18:11:25Z",
